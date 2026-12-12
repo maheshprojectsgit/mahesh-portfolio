@@ -9,6 +9,23 @@
   const range = $('#stage-range');
   const setPos = (v) => { stage.style.setProperty('--pos', v + '%'); range.value = v; };
   range.addEventListener('input', () => { cancelSweep(); setPos(+range.value); });
+  // Pointer drag on the whole stage: the range input stays for keyboard users.
+  const fromPointer = (e) => {
+    const r = stage.getBoundingClientRect();
+    return Math.round(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)) * 10) / 10;
+  };
+  let dragging = false;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    dragging = true; cancelSweep();
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add('dragging');
+    setPos(fromPointer(e));
+  });
+  stage.addEventListener('pointermove', (e) => { if (dragging) setPos(fromPointer(e)); });
+  const endDrag = () => { dragging = false; stage.classList.remove('dragging'); };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
   let raf = 0;
   const cancelSweep = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
   if (reduce) setPos(50);

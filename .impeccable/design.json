@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T04:12:10.104222+00:00",
+  "title": "Design System: Mahesh Chandra Kotapati, portfolio",
+  "extensions": {
+    "colorMeta": {
+      "table": {
+        "role": "neutral",
+        "displayName": "Table",
+        "canonical": "--table",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "--ink",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "--ink-2",
+        "tonalRamp": [
+          "#272625",
+          "#474543",
+          "#68635f",
+          "#87827d",
+          "#a5a19d",
+          "#c2bfbd",
+          "#dddbda",
+          "#f3f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "--muted",
+        "tonalRamp": [
+          "#272625",
+          "#474542",
+          "#68645f",
+          "#88837d",
+          "#a5a19d",
+          "#c2c0bc",
+          "#dddbda",
+          "#f3f2f2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "--line",
+        "tonalRamp": [
+          "#2a2723",
+          "#4e463c",
+          "#736554",
+          "#96846e",
+          "#b0a292",
+          "#c9c0b5",
+          "#e0dcd7",
+          "#f3f2f1"
+        ]
+      },
+      "hover-wash": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "literal #f4f1ec (nav link and set chip hover)",
+        "tonalRamp": [
+          "#2a2723",
+          "#4e463c",
+          "#736554",
+          "#96846e",
+          "#b0a292",
+          "#c9c0b5",
+          "#e0dcd7",
+          "#f3f2f1"
+        ]
+      },
+      "work-orange": {
+        "role": "primary",
+        "displayName": "Work Orange",
+        "canonical": "--orange",
+        "tonalRamp": [
+          "#371f16",
+          "#70321a",
+          "#b24115",
+          "#e45720",
+          "#eb8056",
+          "#f1a98d",
+          "#f2d2c5",
+          "#f8f0ed"
+        ]
+      },
+      "work-orange-deep": {
+        "role": "primary",
+        "displayName": "Work Orange Deep",
+        "canonical": "--orange-deep",
+        "tonalRamp": [
+          "#382015",
+          "#733417",
+          "#b74610",
+          "#eb5c1a",
+          "#f08452",
+          "#f5ac8a",
+          "#f3d3c3",
+          "#f8f0ec"
+        ]
+      },
+      "story-blue": {
+        "role": "secondary",
+        "displayName": "Story Blue",
+        "canonical": "--blue",
+        "tonalRamp": [
+          "#1c2430",
+          "#2a3f60",
+          "#335894",
+          "#4574bf",
+          "#7396ce",
+          "#a0b8de",
+          "#cdd8e9",
+          "#eff1f6"
+        ]
+      },
+      "story-blue-deep": {
+        "role": "secondary",
+        "displayName": "Story Blue Deep",
+        "canonical": "--blue-deep",
+        "tonalRamp": [
+          "#1b2331",
+          "#283e61",
+          "#305697",
+          "#4272c3",
+          "#7094d1",
+          "#9eb7e0",
+          "#cdd8ea",
+          "#eff1f6"
+        ]
+      },
+      "research-sun": {
+        "role": "tertiary",
+        "displayName": "Research Sun",
+        "canonical": "--sun",
+        "tonalRamp": [
+          "#382c14",
+          "#755315",
+          "#ba7e0d",
+          "#eea316",
+          "#f2ba4f",
+          "#f6d088",
+          "#f4e3c3",
+          "#f8f4ec"
+        ]
+      },
+      "research-sun-deep": {
+        "role": "tertiary",
+        "displayName": "Research Sun Deep",
+        "canonical": "--sun-deep",
+        "tonalRamp": [
+          "#382c15",
+          "#735317",
+          "#b67d11",
+          "#eaa31a",
+          "#efb952",
+          "#f4d08a",
+          "#f3e3c3",
+          "#f8f4ec"
+        ]
+      },
+      "card-back-cream": {
+        "role": "neutral",
+        "displayName": "Card Back Cream",
+        "canonical": "--cream-card",
+        "tonalRamp": [
+          "#3b2c11",
+          "#7c530e",
+          "#c77e00",
+          "#ffa305",
+          "#ffb942",
+          "#ffd080",
+          "#f8e3bf",
+          "#f9f4eb"
+        ]
+      },
+      "work-tint": {
+        "role": "primary",
+        "displayName": "Work Tint",
+        "canonical": "literal #fdeee6 (.tcard --tint, .extra--book)",
+        "tonalRamp": [
+          "#371f16",
+          "#70321a",
+          "#b24115",
+          "#e45720",
+          "#eb8056",
+          "#f1a98d",
+          "#f2d2c5",
+          "#f8f0ed"
+        ]
+      },
+      "story-tint": {
+        "role": "secondary",
+        "displayName": "Story Tint",
+        "canonical": "literal #e9f0fb (.tcard[data-set=story] --tint, .extra--edu)",
+        "tonalRamp": [
+          "#1c2430",
+          "#2a3f60",
+          "#335894",
+          "#4574bf",
+          "#7396ce",
+          "#a0b8de",
+          "#cdd8e9",
+          "#eff1f6"
+        ]
+      },
+      "research-tint": {
+        "role": "tertiary",
+        "displayName": "Research Tint",
+        "canonical": "literal #fdf3dc (.tcard[data-set=research] --tint, .extra--paper)",
+        "tonalRamp": [
+          "#382c14",
+          "#755315",
+          "#ba7e0d",
+          "#eea316",
+          "#f2ba4f",
+          "#f6d088",
+          "#f4e3c3",
+          "#f8f4ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "closing-display": {
+        "displayName": "Closing Display",
+        "purpose": "The closing call to pick him for the team."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and the case dialog title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 sub-heads such as the kit bag."
+      },
+      "card-name": {
+        "displayName": "Card Name",
+        "purpose": "Name in a trading card's top bar."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running prose; secondary prose uses Ink Soft."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Set chips, stickers, extras, case meta."
+      },
+      "stat-numeral": {
+        "displayName": "Stat Numeral",
+        "purpose": "Stat tiles on trading cards; counts up on reveal."
+      },
+      "runs-numeral": {
+        "displayName": "Runs Numeral",
+        "purpose": "Scorecard runs column, jersey-number style."
+      },
+      "numeral-label": {
+        "displayName": "Numeral Label",
+        "purpose": "Scorecard head, case section heads, card back-list keys."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-edge",
+        "value": "0 3px 0 #111111",
+        "purpose": "Every button at rest; hover 0 5px 0, active 0 0 0; nav button 0 2px 0."
+      },
+      {
+        "name": "sticker-edge",
+        "value": "0 3px 0 #111111",
+        "purpose": "Kit-bag stickers."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 22px 40px -20px rgba(17,17,17,0.45), 0 3px 0 #111111",
+        "purpose": "Trading card faces: table shadow plus ink edge."
+      },
+      {
+        "name": "fan-card-lift",
+        "value": "0 14px 30px -14px rgba(17,17,17,0.35)",
+        "purpose": "Background cards fanned behind the player card."
+      },
+      {
+        "name": "scorecard-edge",
+        "value": "0 4px 0 #111111",
+        "purpose": "Scorecard slab."
+      },
+      {
+        "name": "film-edge",
+        "value": "0 6px 0 #111111",
+        "purpose": "Intro film frame."
+      },
+      {
+        "name": "case-edge",
+        "value": "0 8px 0 #111111",
+        "purpose": "Case dialog (removed on the phone bottom sheet)."
+      },
+      {
+        "name": "brand-peek",
+        "value": "5px 1px 0 -1px #3d69b0",
+        "purpose": "Blue card peeking behind the brand mark."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "State changes: flip (700ms), button lift (180ms), hero rise (800ms), bar reveals (1000ms), phonebar (320ms)."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.34, 1.45, 0.64, 1)",
+        "purpose": "Arrivals with overshoot: deal (820ms, 90ms stagger), player drop (900ms), case open (420ms), sticker and play-disc hover (220ms)."
+      },
+      {
+        "name": "tilt-follow",
+        "value": "120ms linear",
+        "purpose": "Card inner transform while the pointer moves; up to 7deg rotateY, 6deg rotateX; fine pointers only."
+      },
+      {
+        "name": "foil-fade",
+        "value": "opacity 300ms",
+        "purpose": "Soft-light radial foil sheen following the pointer."
+      },
+      {
+        "name": "count-up",
+        "value": "1100ms, quartic ease-out (1 - (1 - t)^4)",
+        "purpose": "Stat numerals count from zero when a card enters view; skipped under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Disables deal, drop, rise, flip transition, bar reveals, tilt and count-up; case opens with a 160ms linear fade."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "deck-3col",
+        "value": "1100px"
+      },
+      {
+        "name": "tablet",
+        "value": "1000px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Primary action (Email me): Work Orange fill, ink border, hard ink edge.",
+      "html": "<a class=\"ds-btn ds-btn--go\" href=\"#\">Email me</a>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;border:2px solid #111111;font:700 1rem/1 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 #111111;transition:transform 180ms cubic-bezier(0.23,1,0.32,1),box-shadow 180ms cubic-bezier(0.23,1,0.32,1),background-color 160ms;} .ds-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #111111;} .ds-btn:active{transform:translateY(3px);box-shadow:0 0 0 #111111;} .ds-btn:focus-visible{outline:3px solid #3d69b0;outline-offset:3px;} .ds-btn--go{background:#c94a18;color:#fff;} .ds-btn--go:hover{background:#a8400f;}"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Secondary action (résumé, LinkedIn): white fill, ink border, hard ink edge.",
+      "html": "<a class=\"ds-btn ds-btn--plain\" href=\"#\">Download résumé</a>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;border:2px solid #111111;font:700 1rem/1 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 #111111;transition:transform 180ms cubic-bezier(0.23,1,0.32,1),box-shadow 180ms cubic-bezier(0.23,1,0.32,1),background-color 160ms;} .ds-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #111111;} .ds-btn:active{transform:translateY(3px);box-shadow:0 0 0 #111111;} .ds-btn:focus-visible{outline:3px solid #3d69b0;outline-offset:3px;} .ds-btn--plain{background:#fff;color:#111111;}"
+    },
+    {
+      "name": "Big Go Button",
+      "kind": "button",
+      "refersTo": "button-big",
+      "description": "The closing call to action.",
+      "html": "<a class=\"ds-btn ds-btn--go ds-btn--big\" href=\"#\">Email me</a>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;border:2px solid #111111;font:700 1rem/1 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 #111111;transition:transform 180ms cubic-bezier(0.23,1,0.32,1),box-shadow 180ms cubic-bezier(0.23,1,0.32,1),background-color 160ms;} .ds-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #111111;} .ds-btn:active{transform:translateY(3px);box-shadow:0 0 0 #111111;} .ds-btn:focus-visible{outline:3px solid #3d69b0;outline-offset:3px;} .ds-btn--go{background:#c94a18;color:#fff;} .ds-btn--go:hover{background:#a8400f;} .ds-btn--big{min-height:64px;padding:0 40px;font-size:1.25rem;border-radius:16px;}"
+    },
+    {
+      "name": "Set Chip",
+      "kind": "chip",
+      "refersTo": "set-chip",
+      "description": "Deck filter pill; active chip inverts to ink.",
+      "html": "<div class=\"ds-sets\"><button class=\"ds-set is-on\" type=\"button\">All</button><button class=\"ds-set\" type=\"button\">At work</button><button class=\"ds-set\" type=\"button\">Data stories</button></div>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-sets{display:flex;gap:8px;flex-wrap:wrap;} .ds-set{border:2px solid #111111;background:#fff;color:#111111;border-radius:999px;padding:8px 16px;font:600 0.9375rem/1.2 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color 160ms,color 160ms,transform 160ms cubic-bezier(0.23,1,0.32,1);} .ds-set:hover:not(.is-on){background:#f4f1ec;} .ds-set:active{transform:scale(0.96);} .ds-set:focus-visible{outline:3px solid #3d69b0;outline-offset:3px;} .ds-set.is-on{background:#111111;color:#fff;}"
+    },
+    {
+      "name": "Trading Card",
+      "kind": "card",
+      "refersTo": "trading-card-work",
+      "description": "Signature component: ink-framed 5:7 card in its set colour with art window and stat tiles; tilts toward the pointer.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card__top\"><span class=\"ds-card__name\">Operational reporting</span><span class=\"ds-card__no\">3/9</span></div><div class=\"ds-card__art\"></div><dl class=\"ds-stat\"><dt>−80%</dt><dd>manual reporting</dd></dl></div>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-card{--frame:#c94a18;--tint:#fdeee6;width:260px;aspect-ratio:5/7;border-radius:20px;border:3px solid #111111;background:var(--frame);padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 22px 40px -20px rgba(17,17,17,0.45),0 3px 0 #111111;font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;color:#fff;box-sizing:border-box;transition:transform 300ms cubic-bezier(0.23,1,0.32,1);} .ds-card:hover{transform:rotateY(-6deg) rotateX(4deg);} .ds-card--story{--frame:#3d69b0;--tint:#e9f0fb;} .ds-card--research{--frame:#f2b84b;--tint:#fdf3dc;color:#111111;} .ds-card__top{display:flex;justify-content:space-between;gap:8px;padding:2px 4px 0;} .ds-card__name{font-weight:800;font-size:1rem;line-height:1.1;letter-spacing:-0.015em;font-variation-settings:'wdth' 85;} .ds-card__no{font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.125rem;line-height:1;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,0.2);} .ds-card__art{flex:1;border-radius:12px;border:2.5px solid #111111;background:var(--tint);} .ds-stat{background:#fff;border:2px solid #111111;border-radius:10px;padding:5px 9px;display:flex;align-items:baseline;gap:8px;color:#111111;} .ds-stat dt{font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:900;font-size:1.625rem;line-height:0.95;font-variant-numeric:tabular-nums;} .ds-stat dd{margin:0;font-size:0.75rem;color:#4a4744;}"
+    },
+    {
+      "name": "Research Card",
+      "kind": "card",
+      "refersTo": "trading-card-research",
+      "description": "Research set: sun frame with ink type.",
+      "html": "<div class=\"ds-card ds-card--research\"><div class=\"ds-card__top\"><span class=\"ds-card__name\">Supply-chain research</span><span class=\"ds-card__no\">8/9</span></div><div class=\"ds-card__art\"></div><dl class=\"ds-stat\"><dt>90</dt><dd>country-commodity pairs</dd></dl></div>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-card{--frame:#c94a18;--tint:#fdeee6;width:260px;aspect-ratio:5/7;border-radius:20px;border:3px solid #111111;background:var(--frame);padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 22px 40px -20px rgba(17,17,17,0.45),0 3px 0 #111111;font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;color:#fff;box-sizing:border-box;transition:transform 300ms cubic-bezier(0.23,1,0.32,1);} .ds-card:hover{transform:rotateY(-6deg) rotateX(4deg);} .ds-card--story{--frame:#3d69b0;--tint:#e9f0fb;} .ds-card--research{--frame:#f2b84b;--tint:#fdf3dc;color:#111111;} .ds-card__top{display:flex;justify-content:space-between;gap:8px;padding:2px 4px 0;} .ds-card__name{font-weight:800;font-size:1rem;line-height:1.1;letter-spacing:-0.015em;font-variation-settings:'wdth' 85;} .ds-card__no{font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.125rem;line-height:1;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,0.2);} .ds-card__art{flex:1;border-radius:12px;border:2.5px solid #111111;background:var(--tint);} .ds-stat{background:#fff;border:2px solid #111111;border-radius:10px;padding:5px 9px;display:flex;align-items:baseline;gap:8px;color:#111111;} .ds-stat dt{font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:900;font-size:1.625rem;line-height:0.95;font-variant-numeric:tabular-nums;} .ds-stat dd{margin:0;font-size:0.75rem;color:#4a4744;} .ds-card--research .ds-card__no{background:rgba(0,0,0,0.1);}"
+    },
+    {
+      "name": "Scorecard",
+      "kind": "custom",
+      "refersTo": "scorecard-row",
+      "description": "Career scorecard: ink head row, ruled rows, jersey-numeral runs.",
+      "html": "<div class=\"ds-score\"><div class=\"ds-score__row ds-score__row--head\"><span>Years</span><span>Runs</span><span>Role</span></div><div class=\"ds-score__row\"><span class=\"ds-score__years\">2023–24</span><span class=\"ds-score__runs\">+22%</span><span class=\"ds-score__role\">Graduate assistant</span></div><div class=\"ds-score__row\"><span class=\"ds-score__years\">2020–22</span><span class=\"ds-score__runs ds-score__runs--blue\">−80%</span><span class=\"ds-score__role\">MIS analyst</span></div></div>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-score{border:3px solid #111111;border-radius:20px;overflow:hidden;box-shadow:0 4px 0 #111111;font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;color:#111111;max-width:560px;} .ds-score__row{display:grid;grid-template-columns:110px 96px 1fr;gap:20px;padding:16px 24px;align-items:baseline;border-top:2px solid #e7e3de;} .ds-score__row--head{background:#111111;color:#fff;border-top:0;padding-block:12px;font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.125rem;letter-spacing:0.04em;} .ds-score__years{font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;} .ds-score__runs{font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:900;font-size:2.5rem;line-height:0.9;color:#c94a18;font-variant-numeric:tabular-nums;} .ds-score__runs--blue{color:#3d69b0;} .ds-score__role{font-weight:700;line-height:1.3;}"
+    },
+    {
+      "name": "Sticker",
+      "kind": "chip",
+      "refersTo": "sticker",
+      "description": "Kit-bag tool badge: rotated pill with a hard ink edge that springs up on hover.",
+      "html": "<ul class=\"ds-stickers\"><li class=\"ds-sticker\"><span class=\"ds-sql\">SQL</span>SQL</li><li class=\"ds-sticker\">Power BI</li><li class=\"ds-sticker\">Python</li></ul>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-stickers{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0;} .ds-sticker{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;background:#fff;border:2px solid #111111;font:600 0.9375rem/1.2 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;color:#111111;box-shadow:0 3px 0 #111111;transition:transform 220ms cubic-bezier(0.34,1.45,0.64,1);} .ds-sticker:nth-child(3n+1){rotate:-2deg;} .ds-sticker:nth-child(3n+2){rotate:1.5deg;} .ds-sticker:hover{transform:translateY(-4px) rotate(-3deg);} .ds-sql{font-family:'Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:900;font-size:0.75rem;background:#3d69b0;color:#fff;border-radius:6px;padding:3px 5px;}"
+    },
+    {
+      "name": "Case Dialog Bar",
+      "kind": "custom",
+      "refersTo": "case-dialog",
+      "description": "Sticky set-coloured bar of the case dialog with its round close button.",
+      "html": "<div class=\"ds-case\"><div class=\"ds-case__bar\"><p class=\"ds-case__meta\">At work · KCP Industries</p><button class=\"ds-case__close\" type=\"button\" aria-label=\"Close case\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div><div class=\"ds-case__body\"><h2>Operational reporting</h2></div></div>",
+      "css": ":root{--table:#ffffff;--ink:#111111;--ink-2:#4a4744;--muted:#6b6762;--line:#e7e3de;--orange:#c94a18;--orange-deep:#a8400f;--blue:#3d69b0;--blue-deep:#2c4f8a;--sun:#f2b84b;--sun-deep:#9a6a0e;--cream-card:#fff8ec;--words:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--numbers:'Big Shoulders Display','Bricolage Grotesque',sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-spring:cubic-bezier(0.34,1.45,0.64,1);} .ds-case{max-width:560px;border:3px solid #111111;border-radius:22px;background:#fff;color:#111111;overflow:hidden;box-shadow:0 8px 0 #111111;font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;} .ds-case__bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 14px 28px;background:#c94a18;color:#fff;border-bottom:3px solid #111111;} .ds-case__meta{margin:0;font-weight:700;font-size:0.9375rem;} .ds-case__close{width:42px;height:42px;border-radius:50%;border:2px solid #111111;background:#fff;color:#111111;cursor:pointer;display:grid;place-items:center;transition:transform 200ms cubic-bezier(0.23,1,0.32,1);} .ds-case__close:active{transform:scale(0.92);} .ds-case__close:focus-visible{outline:3px solid #3d69b0;outline-offset:3px;} .ds-case__body{padding:28px;} .ds-case__body h2{margin:0;font-weight:700;font-size:2.2rem;line-height:1.02;letter-spacing:-0.025em;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Card Table",
+    "overview": "The page is a white table with a deck of collectible, cricket-style trading cards dealt on it. Each project is a card with a thick ink frame in its set colour, art in a bordered window, and real stats in white tiles. The visitor meets cartoon Mahesh as the player card, flips cards to read the case on the back, scans his career as a match scorecard, and picks him for their team. Everything physical about a card is honoured: it has a front and a back, it tilts toward the pointer, foil catches the light, it lands with a little bounce when dealt, and it casts a hard ink edge on the table.\n\nThe table itself stays quiet. White ground, ink type, a single hairline (`line`) for separation; colour lives only on the cards, the chips and the numerals. Words are set in Bricolage Grotesque; every number that is a stat is set in Big Shoulders Display, like a jersey number. Rejected: the minimal analyst résumé page with a project grid, and the plain corporate white page with nothing on it.",
+    "keyCharacteristics": [
+      "White table (`#ffffff`), ink (`#111111`) frames and type, colour reserved for card sets.",
+      "Three sets, three frame colours: work orange, story blue, research sun.",
+      "Thick ink borders (2 to 3px) on every object that sits on the table.",
+      "Hard ink offset shadows under pressable and framed objects, with spring easing on arrivals.",
+      "Two families: Bricolage Grotesque for words, Big Shoulders Display for stat numerals.",
+      "Cards behave like cards: 3D flip, pointer tilt with foil, count-up stats, a slight resting rotation."
+    ],
+    "rules": [
+      {
+        "name": "The Set Colour Rule",
+        "body": "On a card, colour means set: orange is work, blue is data stories, yellow is research. A card's frame, back-list labels, dashed back border and case bar all take the colour of its set. Off the cards the three colours keep fixed jobs: orange is action (Go buttons, the play disc, link underlines, the \"now\" badge), blue is focus (the focus ring) and the SQL sticker, sun is selection and the film timer; the brand mark and close cards show all three as a little deck.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Sun Rule",
+        "body": "Anything set on Research Sun is ink, never white; white text on the yellow frame fails.",
+        "section": "colors"
+      },
+      {
+        "name": "The Jersey Number Rule",
+        "body": "A number that is a result (a percentage, a count, a run) is set in Big Shoulders Display at 800 to 900 with tabular figures. Prose never uses the numeral face, and numerals never sit in Bricolage when they are the point.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ink Edge Rule",
+        "body": "Anything framed in ink and sitting on the table casts a hard ink offset straight down, deeper for bigger objects (2px nav button to 8px case dialog). Pressing an object removes its edge. Soft shadow appears only paired with or beneath cards, as the table shadow of a physical card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** frame every object on the table in solid ink (#111111): 3px for cards and slabs, 2px for buttons, chips, tiles and stickers.",
+      "**Do** give pressable and framed objects a hard ink offset shadow straight down with zero blur, and remove it on press.",
+      "**Do** colour a card, its back labels, dashed keyline and case bar by its set: Work Orange (#c94a18), Story Blue (#3d69b0), Research Sun (#f2b84b).",
+      "**Do** set every result number in Big Shoulders Display at 800 to 900 with tabular figures.",
+      "**Do** use the spring curve `cubic-bezier(0.34, 1.45, 0.64, 1)` for things arriving on the table (deal, drop, case open, sticker hover) and `cubic-bezier(0.23, 1, 0.32, 1)` for state changes (flip, button lift, reveals).",
+      "**Do** keep the page ground white (#ffffff) and let colour live on the cards.",
+      "**Do** honour reduced motion: no deal, drop, flip transition, tilt or count-up."
+    ],
+    "donts": [
+      "**Don't** put white text on Research Sun (#f2b84b); use ink.",
+      "**Don't** frame a card in a colour that is not its set's, or give a set colour a new off-card job beyond those named in The Set Colour Rule.",
+      "**Don't** use blurred, ambient shadows alone on buttons, chips, stickers or slabs; soft shadow belongs only under cards.",
+      "**Don't** set prose or labels in Big Shoulders Display, or stat numbers in Bricolage Grotesque.",
+      "**Don't** print a number on a card that is not traceable to content.js.",
+      "**Don't** tint or texture the table; no gradients or patterns behind the cards."
+    ]
+  }
+}

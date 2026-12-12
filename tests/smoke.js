@@ -37,22 +37,27 @@ const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
     assert(bg === 'rgb(255, 255, 255)', bg);
   });
 
-  await test('hero names the work and fits one screen', async () => {
-    const h1 = (await page.textContent('h1')).replace(/\s+/g, ' ').trim();
-    assert(/^I build (dashboards|automations|KPI systems|data models)$/.test(h1), 'headline: ' + h1);
-    const b = await page.$eval('.hero', (e) => e.getBoundingClientRect().height);
-    assert(Math.abs(b - 900) < 2, 'hero height ' + b);
-    const foot = await page.$eval('.hero__foot', (e) => e.getBoundingClientRect().bottom);
-    assert(foot <= 900, 'hero foot below fold: ' + foot);
+  await test('hero headline and player card fit one screen', async () => {
+    assert(/messy business data/.test(await page.textContent('h1')), 'headline');
+    await page.waitForTimeout(1800);
+    const r = await page.$eval('#player', (e) => e.getBoundingClientRect().bottom);
+    assert(r <= 900, 'player card below fold: ' + r);
+    assert((await page.$$('.fan__card')).length === 4, 'fan');
   });
 
-  await test('live word rotates without moving the line', async () => {
-    const w0 = await page.$eval('#live-word', (e) => e.getBoundingClientRect().width);
-    const seen = new Set();
-    for (let i = 0; i < 12; i++) { seen.add(await page.textContent('.live__slot')); await page.waitForTimeout(400); }
-    const w1 = await page.$eval('#live-word', (e) => e.getBoundingClientRect().width);
-    assert(seen.size >= 2, 'word did not change: ' + [...seen]);
-    assert(Math.abs(w0 - w1) < 1, `slot width moved ${w0} -> ${w1}`);
+  await test('player stats count up to the real values', async () => {
+    await page.waitForTimeout(1400);
+    const t = await page.$$eval('#player .stats dt', (d) => d.map((x) => x.textContent.trim()));
+    assert(t.join('|') === '−80%|+22%|45+|≈20%', t.join('|'));
+  });
+
+  await test('player card flips with its button and back', async () => {
+    await page.click('#player .face--front .flip');
+    await page.waitForTimeout(750);
+    assert(await page.$eval('#player', (c) => c.classList.contains('is-flipped')), 'not flipped');
+    assert(await page.isVisible('#player .back__title'), 'back hidden');
+    await page.click('#player .face--back .flip');
+    assert(!(await page.$eval('#player', (c) => c.classList.contains('is-flipped'))), 'still flipped');
   });
 
   await test('main action reads "Email me" and is a mailto everywhere', async () => {
@@ -66,75 +71,54 @@ const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
     assert(!/@gmail\.com/.test(txt), 'email printed');
   });
 
-  await test('two data stories with real images', async () => {
-    assert((await page.$$('.story')).length === 2, 'stories');
-    await jump(page, '#stories');
-    await page.waitForTimeout(500);
-    const ok = await page.$$eval('.story img', (i) => i.every((x) => x.complete && x.naturalWidth > 0));
-    assert(ok, 'story image not loaded');
+  await test('deck: eight cards, stats count to content values', async () => {
+    assert((await page.$$('#deck-grid .tcard')).length === 8, 'cards');
+    await jump(page, '#deck-grid');
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 3));
+    await page.waitForTimeout(1600);
+    const v = await page.$eval('#deck-grid li:first-child .stats dt', (d) => d.textContent.trim());
+    assert(v === '≈20%', v);
+    const ok = await page.$$eval('#deck-grid img', (i) => i.length === 2 && i.every((x) => x.complete && x.naturalWidth > 0));
+    assert(ok, 'chart images');
   });
 
-  await test('work rows: five, each a case link', async () => {
-    const hrefs = await page.$$eval('#cases a', (a) => a.map((x) => x.getAttribute('href')));
-    assert(hrefs.length === 5 && hrefs.every((h) => h.startsWith('#case-')), hrefs.join());
+  await test('set filter shows only data stories, then all', async () => {
+    await page.click('.set[data-filter="story"]');
+    assert((await page.$$('#deck-grid > li:not([hidden])')).length === 2, 'stories');
+    await page.click('.set[data-filter="all"]');
+    assert((await page.$$('#deck-grid > li:not([hidden])')).length === 8, 'all');
   });
 
-  await test('flow diagram draws wires and packets reach the outputs', async () => {
-    await jump(page, '#flow');
-    assert((await page.$$('#wires path')).length === 7, 'wires');
-    await page.waitForSelector('.out.is-hit', { timeout: 4000 });
-  });
-
-  await test('statement lights word by word on scroll', async () => {
-    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.getElementById('method').offsetTop - innerHeight); });
-    await page.waitForTimeout(100);
-    const before = await page.$$eval('#statement .w.on', (w) => w.length);
-    await page.evaluate(() => scrollTo(0, document.getElementById('method').offsetTop));
-    await page.waitForTimeout(100);
-    const after = await page.$$eval('#statement .w.on', (w) => w.length);
-    assert(after > before, `${before} -> ${after}`);
-  });
-
-  await test('six roles, the first marked now', async () => {
-    assert((await page.$$('.role')).length === 6, 'roles');
-    const t = await page.textContent('.role--now h3');
+  await test('scorecard has six roles, the first marked now', async () => {
+    assert((await page.$$('#score-rows .score__row')).length === 6, 'roles');
+    const t = await page.textContent('#score-rows .score__row:first-child .score__role');
     assert(/Founder's Office/.test(t), t);
   });
 
   await test('tool icons load', async () => {
-    await jump(page, '.tools');
+    await jump(page, '.stickers');
     await page.waitForTimeout(300);
-    const ok = await page.$$eval('.tools img', (i) => i.length === 9 && i.every((x) => x.complete && x.naturalWidth > 0));
+    const ok = await page.$$eval('.stickers img', (i) => i.length === 9 && i.every((x) => x.complete && x.naturalWidth > 0));
     assert(ok, 'icon missing');
   });
 
-  await test('case dialog opens from a row, closes and clears the hash', async () => {
-    await jump(page, '#cases');
-    await page.click('#cases a >> nth=0');
+  await test('flipped card opens its case; close clears the hash', async () => {
+    await jump(page, '#deck-grid li:nth-child(3) .tcard');
+    await page.click('#deck-grid li:nth-child(3) .face--front .flip');
+    await page.waitForTimeout(750);
+    await page.click('#deck-grid li:nth-child(3) .back__go');
     await page.waitForSelector('#case[open]');
-    assert(/Executive Business Intelligence/.test(await page.textContent('#case-title')), 'title');
-    assert(page.url().includes('#case-executive-bi-platform'), page.url());
+    assert(/Operational Reporting/.test(await page.textContent('#case-title')), 'title');
     await page.click('#case-close');
     await page.waitForFunction(() => !document.getElementById('case').open && !location.hash, null, { timeout: 2000 });
   });
 
-  await test('story opens with its chart gallery; Escape closes', async () => {
-    await jump(page, '.story');
-    await page.click('.story >> nth=0');
+  await test('story case shows its chart gallery; Escape closes', async () => {
+    await page.evaluate(() => { location.hash = '#case-europe-in-motion'; });
     await page.waitForSelector('#case[open]');
-    const n = await page.$$eval('.case__gallery img', (i) => i.length);
-    assert(n === 10, 'gallery images ' + n);
+    assert((await page.$$eval('.case__gallery img', (i) => i.length)) === 10, 'gallery');
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.getElementById('case').open);
-  });
-
-  await test('mega menu opens, lists cases, closes on Escape', async () => {
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.click('#work-trigger');
-    assert(await page.isVisible('#mega'), 'hidden');
-    assert((await page.$$('#mega-work a')).length === 5, 'work links');
-    await page.keyboard.press('Escape');
-    assert(!(await page.isVisible('#mega')), 'still open');
   });
 
   await test('intro film plays in place', async () => {
@@ -162,10 +146,10 @@ const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
   });
 
   const calm = await open({ reducedMotion: 'reduce' });
-  await test('reduced motion holds the first word and lights the statement', async () => {
-    await calm.waitForTimeout(2600);
-    assert((await calm.textContent('.live__slot')) === 'dashboards', 'word moved');
-    assert(await calm.$$eval('#statement .w', (w) => w.every((x) => x.classList.contains('on'))), 'statement dim');
+  await test('reduced motion shows final numbers at once', async () => {
+    await calm.waitForTimeout(300);
+    const t = await calm.$$eval('#player .stats dt', (d) => d.map((x) => x.textContent.trim()));
+    assert(t[0] === '−80%', t.join('|'));
   });
 
   for (const [w, h] of [[390, 844], [820, 1180]]) {
@@ -174,17 +158,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
       const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert(o <= 0, 'overflow ' + o);
     });
-    await test(`hero fits one screen at ${w}`, async () => {
-      const foot = await p.$eval('.hero__foot', (e) => e.getBoundingClientRect().bottom);
-      assert(foot <= h, 'foot at ' + foot);
-    });
     if (w === 390) {
-      await test('phone menu opens and links work', async () => {
-        await p.click('#menu-trigger');
-        assert(await p.isVisible('#mega'), 'menu hidden');
-        await p.click('#mega a[href="#experience"]');
-        assert(!(await p.isVisible('#mega')), 'menu still open');
-      });
       await test('phone bar appears after the hero and hides at the close', async () => {
         await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 1600); });
         await p.waitForTimeout(500);

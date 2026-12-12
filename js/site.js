@@ -4,241 +4,236 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const phone = matchMedia('(max-width: 720px)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const phone = matchMedia('(max-width: 640px)');
   const bySlug = Object.fromEntries(C.projects.map((p) => [p.slug, p]));
-  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const setOf = (p) => (p.personal ? 'story' : p.kind === 'research' ? 'research' : 'work');
+  const flipIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  const stories = C.projects.filter((p) => p.personal);
-  const work = C.projects.filter((p) => !p.personal);
+  /* ---------- Numbers: "−80%" -> prefix, value, suffix ---------- */
+  const parse = (v) => {
+    const m = String(v).match(/^([^\d]*?)(\d+(?:\.\d+)?)(.*)$/);
+    if (!m) return null;
+    return { pre: m[1], n: parseFloat(m[2]), dec: (m[2].split('.')[1] || '').length, post: m[3] };
+  };
+  const statHTML = (o) => {
+    const p = parse(o.value);
+    const val = p ? `${esc(p.pre)}<span data-count="${p.n}" data-dec="${p.dec}">${esc(p.n.toFixed(p.dec))}</span>${esc(p.post)}` : esc(o.value);
+    return `<div><dt>${val}</dt><dd>${esc(o.label)}</dd></div>`;
+  };
 
-  /* ---------- Contact ---------- */
+  /* ---------- Card art: small charts drawn from each project's real outcomes ---------- */
+  const F = 'var(--frame)';
+  const bar = (x, y, w, h, fill, d, extra = '') => `<rect class="bar" style="--d:${d}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="#111" stroke-width="2" ${extra}/>`;
+  const label = (x, y, t, a = 'middle', s = 15) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}">${esc(t)}</text>`;
+  const svg = (body, aria) => `<svg class="art" viewBox="0 0 200 150" role="img" aria-label="${esc(aria)}">${body}</svg>`;
+  const dots = (n, cols, r, gap, x0, y0, fill) => {
+    let s = '';
+    for (let i = 0; i < n; i++) s += `<circle class="dot" style="--d:${i}" cx="${x0 + (i % cols) * gap}" cy="${y0 + Math.floor(i / cols) * gap}" r="${r}" fill="${fill}" stroke="#111" stroke-width="1.2"/>`;
+    return s;
+  };
+  const beforeAfter = (pairs, aria) => {
+    // pairs: [label, afterPercentOfBefore]
+    const base = 122, H = 96; let b = `<line x1="14" x2="186" y1="${base}" y2="${base}" stroke="#111" stroke-width="2"/>`;
+    const slot = 172 / pairs.length;
+    pairs.forEach(([t, after], i) => {
+      const x = 14 + i * slot + slot / 2;
+      b += bar(x - 30, base - H, 26, H, '#fff', i * 2);
+      b += bar(x + 4, base - H * after / 100, 26, H * after / 100, F, i * 2 + 1);
+      b += label(x, base + 20, t, 'middle', 14);
+    });
+    return svg(b, aria);
+  };
+  const ART = {
+    'ai-business-automation': () => beforeAfter([['reports ≈−20%', 80], ['visuals ≈−50%', 50]], 'Bars: reporting time down about 20%, visual-building time down about 50%'),
+    'operational-reporting-mis': () => beforeAfter([['manual reporting −80%', 20]], 'Bar: manual reporting down 80%'),
+    'executive-bi-platform': () => {
+      let b = '';
+      ['CRM', 'ERP', 'Finance'].forEach((t, i) => { b += `<g>${bar(10, 16 + i * 40, 54, 30, '#fff', i, '')}${label(37, 36 + i * 40, t, 'middle', 12)}</g>`; });
+      b += `<path d="M66 31 C86 31 86 75 100 75 M66 71 H100 M66 111 C86 111 86 75 100 75" fill="none" stroke="#111" stroke-width="2"/>`;
+      for (let i = 0; i < 7; i++) b += bar(104 + (i % 4) * 22, 40 + Math.floor(i / 4) * 40, 18, 32, F, 3 + i);
+      b += label(148, 130, '7 pages', 'middle', 14);
+      return svg(b, 'Three sources, CRM, ERP and finance, joined into one model feeding a seven-page dashboard');
+    },
+    'product-analytics-experimentation': (p) => {
+      const mid = 70; let b = `<line x1="10" x2="190" y1="${mid}" y2="${mid}" stroke="#111" stroke-width="2"/>`;
+      p.outcomes.forEach((o, i) => {
+        const v = parseFloat(String(o.value).replace('−', '-').replace('+', ''));
+        const h = Math.abs(v) * 2.4, x = 18 + i * 44;
+        b += bar(x, v > 0 ? mid - h : mid, 30, h, v > 0 ? F : '#fff', i);
+        b += label(x + 15, v > 0 ? mid - h - 6 : mid + h + 16, o.value, 'middle', 14);
+      });
+      return svg(b, 'Bars: fulfilment efficiency +22%, utilisation +18%, variable costs −15%, process drop-offs −15%');
+    },
+    'vendor-operations-analytics': () => svg(dots(45, 9, 6, 17, 32, 20, F) + label(100, 120 + 22, '45+ vendors', 'middle', 15), 'Forty-five dots, one per vendor managed'),
+    'agricultural-supply-chain-research': () => svg(dots(90, 15, 4.4, 11.6, 19, 22, F) + label(100, 120 + 22, '90 country-commodity pairs', 'middle', 13), 'Ninety dots, one per country-commodity pair studied'),
+  };
+
+  /* ---------- Hero: the fan behind the player card ---------- */
+  const fanData = [
+    { c: 'var(--blue)', t: 'Europe in Motion', n: '+4.4%', x: '-185px', y: '-10px', r: '-16deg' },
+    { c: 'var(--sun)', t: 'Supply-chain research', n: '90', x: '-95px', y: '-75px', r: '-7deg', ink: true },
+    { c: 'var(--orange)', t: 'Operational reporting', n: '−80%', x: '105px', y: '-70px', r: '8deg' },
+    { c: 'var(--blue)', t: 'Flight fares', n: '2.3×', x: '185px', y: '5px', r: '17deg' },
+  ];
+  $('#fan').innerHTML = fanData.map((f, i) => `<div class="fan__card${f.ink ? ' fan__card--ink' : ''}" style="--c:${f.c};--x:${f.x};--y:${f.y};--r:${f.r};--i:${i}"><b>${esc(f.t)}</b><i></i><em>${esc(f.n)}</em></div>`).join('');
+
+  /* ---------- The deck ---------- */
+  const order = ['ai-business-automation', 'europe-in-motion', 'operational-reporting-mis', 'india-flight-fares', 'product-analytics-experimentation', 'executive-bi-platform', 'agricultural-supply-chain-research', 'vendor-operations-analytics'];
+  $('#deck-grid').innerHTML = order.map((slug, i) => {
+    const p = bySlug[slug]; const set = setOf(p);
+    const g = p.gallery && p.gallery[0];
+    const art = g
+      ? `<div class="tcard__art tcard__art--chart"><img src="${g.src}" alt="${esc(g.caption)}" loading="lazy" decoding="async" /></div>`
+      : `<div class="tcard__art">${(ART[slug] || (() => ''))(p)}</div>`;
+    const meta = p.personal ? p.period : `${p.org}, ${p.period}`;
+    return `<li data-set="${set}"><div class="tcard" data-set="${set}" style="--k:${i % 4}">
+      <div class="tcard__inner">
+        <div class="face face--front">
+          <div class="tcard__top"><span class="tcard__name">${esc(p.title)}</span><span class="tcard__no">${i + 2}/9</span></div>
+          <p class="tcard__meta">${esc(meta)}</p>
+          ${art}
+          <dl class="stats">${p.outcomes.slice(0, 2).map(statHTML).join('')}</dl>
+          <button class="flip" type="button" aria-label="Flip the ${esc(p.title)} card">${flipIcon}</button>
+        </div>
+        <div class="face face--back">
+          <p class="back__title">${esc(p.title)}</p>
+          <p class="back__text">${esc(p.summary)}</p>
+          <a class="btn btn--go back__go" href="#case-${slug}" tabindex="-1">Read the case</a>
+          <button class="flip" type="button" aria-label="Flip the ${esc(p.title)} card back" tabindex="-1">${flipIcon}</button>
+        </div>
+      </div>
+    </div></li>`;
+  }).join('');
+
+  /* ---------- Flipping ---------- */
+  const setFlipped = (card, on) => {
+    card.classList.toggle('is-flipped', on);
+    const [front, back] = $$('.face', card);
+    front.inert = on; back.inert = !on;
+    $$('a, button', back).forEach((el) => el.removeAttribute('tabindex'));
+  };
+  $$('.tcard').forEach((card) => {
+    $$('.face', card)[1].inert = true;
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const flipBtn = e.target.closest('.flip');
+      if (!flipBtn && !e.target.closest('.face')) return;
+      const on = !card.classList.contains('is-flipped');
+      setFlipped(card, on);
+      if (flipBtn) $('.flip', $$('.face', card)[on ? 1 : 0]).focus({ preventScroll: true });
+    });
+  });
+
+  /* ---------- Tilt and foil, fine pointers only ---------- */
+  $$('.tcard').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (!fine.matches || reduce.matches) return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.classList.add('is-tilting');
+      card.style.setProperty('--ry', `${(px - 0.5) * 14}deg`);
+      card.style.setProperty('--rx', `${(0.5 - py) * 12}deg`);
+      card.style.setProperty('--gx', `${px * 100}%`);
+      card.style.setProperty('--gy', `${py * 100}%`);
+      card.style.setProperty('--foil', '1');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('is-tilting');
+      ['--ry', '--rx', '--foil'].forEach((v) => card.style.removeProperty(v));
+    });
+  });
+
+  /* ---------- Count-up ---------- */
+  const countUp = (root) => {
+    $$('[data-count]', root).forEach((el) => {
+      if (el.dataset.done) return; el.dataset.done = '1';
+      const end = Math.abs(parseFloat(el.dataset.count)), dec = +(el.dataset.dec || 0);
+      if (reduce.matches) return;
+      const t0 = performance.now(), dur = 1100;
+      const tick = (now) => {
+        const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+        el.textContent = (end * e).toFixed(dec);
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = (0).toFixed(dec); requestAnimationFrame(tick);
+    });
+  };
+  // Player card numbers use the same data-count markup but carry the sign in their text.
+  $$('#player [data-count]').forEach((el) => { el.dataset.count = Math.abs(parseFloat(el.dataset.count)); });
+  $$('#player dt').forEach((dt) => {
+    const span = $('[data-count]', dt); if (!span) return;
+    const txt = span.textContent; const m = txt.match(/^([^\d]*)/); if (m && m[1]) { span.before(m[1]); span.textContent = txt.slice(m[1].length); }
+  });
+  setTimeout(() => countUp($('#player')), reduce.matches ? 0 : 1100);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); countUp(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.25 });
+  $$('.deck .tcard').forEach((c) => {
+    // Only cards still below the fold wait to draw; anything already on screen stays drawn.
+    if (!reduce.matches && c.getBoundingClientRect().top > innerHeight) c.classList.add('armed');
+    io.observe(c);
+  });
+
+  /* ---------- Filters ---------- */
+  $$('.set').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    $$('.set').forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+    $$('#deck-grid > li').forEach((li) => { li.hidden = !(f === 'all' || li.dataset.set === f); });
+    $$('#deck-grid > li:not([hidden]) .tcard').forEach((c) => { c.classList.add('is-in'); countUp(c); });
+  }));
+
+  /* ---------- Scorecard ---------- */
+  $('#score-rows').innerHTML = C.experience.map((r, i) => `<div class="score__row" role="row">
+    <span class="score__years" role="cell">${esc(r.when)}</span>
+    <span class="score__role" role="cell">${esc(r.role)}${i === 0 ? '<span class="now">Now</span>' : ''}</span>
+    <span class="score__team" role="cell">${esc(r.org)}</span>
+    <span class="score__best" role="cell">${esc(r.points[0])}</span>
+  </div>`).join('');
+
+  /* ---------- Intro, extras, contact ---------- */
+  $('#book-title').textContent = C.book.title;
+  $('#book-note').textContent = C.book.note;
+  $('#doi-link').href = C.doi;
+  $('#edu').innerHTML = C.education.map((e) => `<span>${esc(e.degree)}, ${esc(e.school)}, ${esc(e.when)}</span>`).join('');
+  $('#play-intro').addEventListener('click', () => {
+    const v = $('#intro-video'); $('#film').classList.add('is-playing'); v.controls = true; v.play().catch(() => {}); v.focus();
+  });
   const mail = 'mailto:' + C.profile.email;
   $$('[data-email]').forEach((a) => { a.href = mail; });
   $('#li-link').href = C.profile.linkedin;
   $('#copy-email').addEventListener('click', async () => {
     const out = $('#copied');
-    try { await navigator.clipboard.writeText(C.profile.email); out.textContent = 'Email address copied.'; }
-    catch { out.textContent = 'Copy failed. Use the Email me button instead.'; }
+    try { await navigator.clipboard.writeText(C.profile.email); out.textContent = 'Copied.'; }
+    catch { out.textContent = 'Copy failed. Use Email me instead.'; }
     clearTimeout(out._t); out._t = setTimeout(() => { out.textContent = ''; }, 2600);
   });
 
-  /* ---------- Stories (photo pair) ---------- */
-  $('#stories').innerHTML = stories.map((p) => {
-    const g = p.gallery[0];
-    const outs = p.outcomes.slice(0, 2).map((o) => `<div><dt>${esc(o.value)}</dt><dd>${esc(o.label)}</dd></div>`).join('');
-    return `<a class="story" href="#case-${p.slug}">
-      <span class="story__pic"><img src="${g.src}" alt="${esc(g.caption)}" loading="lazy" decoding="async" /></span>
-      <span class="story__text">
-        <p class="story__meta">${esc(p.period)}</p>
-        <h3>${esc(p.title)}</h3>
-        <p class="story__line">${esc(p.summary)}</p>
-        <dl class="story__facts">${outs}</dl>
-        <span class="story__more">Read the case ${arrow}</span>
-      </span>
-    </a>`;
-  }).join('');
-
-  /* ---------- Work rows ---------- */
-  $('#cases').innerHTML = work.filter((p) => p.slug !== 'ai-business-automation').map((p) => {
-    const o = p.outcomes[0];
-    return `<li><a href="#case-${p.slug}">
-      <span class="case-row__when">${esc(p.period)}</span>
-      <span class="case-row__title">${esc(p.title)}<small>${esc(p.org)}</small></span>
-      <span class="case-row__fact"><b>${esc(o.value)}</b>${esc(o.label)}</span>
-      <span class="case-row__go" aria-hidden="true">${arrow}</span>
-    </a></li>`;
-  }).join('');
-
-  /* ---------- Mega menu lists ---------- */
-  const megaItem = (p) => `<li><a href="#case-${p.slug}">${esc(p.title)}<small>${esc(p.org === 'Personal project' ? p.period : p.org)}</small></a></li>`;
-  $('#mega-stories').innerHTML = stories.map(megaItem).join('');
-  $('#mega-work').innerHTML = work.slice(0, 5).map(megaItem).join('');
-
-  /* ---------- Experience ---------- */
-  $('#roles').innerHTML = C.experience.map((r, i) => `<li class="role${i === 0 ? ' role--now' : ''}">
-      <p class="role__when">${esc(r.when)}</p>
-      <div><h3>${esc(r.role)}</h3><p class="role__org">${esc(r.org)}</p>
-      <ul>${r.points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
-    </li>`).join('');
-
-  /* ---------- About ---------- */
-  $('#book-title').textContent = C.book.title;
-  $('#book-note').textContent = C.book.note;
-  $('#doi-link').href = C.doi;
-  $('#edu').innerHTML = C.education.map((e) => `<span class="edu">${esc(e.degree)}, ${esc(e.school)}, ${esc(e.when)}</span>`).join('');
-
-  const film = $('#film'), video = $('#intro-video');
-  $('#play-intro').addEventListener('click', () => {
-    film.classList.add('is-playing');
-    video.controls = true;
-    video.play().catch(() => {});
-    video.focus();
-  });
-
-  /* ---------- Nav ---------- */
-  const nav = $('#nav'), mega = $('#mega');
-  const triggers = [$('#work-trigger'), $('#menu-trigger')];
-  const setMega = (open) => {
-    mega.hidden = !open;
-    nav.classList.toggle('is-open', open);
-    triggers.forEach((t) => t.setAttribute('aria-expanded', String(open)));
-    $('#menu-trigger').setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.documentElement.style.overflow = open && phone.matches ? 'hidden' : '';
-  };
-  triggers.forEach((t) => t.addEventListener('click', () => setMega(mega.hidden)));
-  mega.addEventListener('click', (e) => { if (e.target.closest('a')) setMega(false); });
-  document.addEventListener('click', (e) => { if (!mega.hidden && !nav.contains(e.target)) setMega(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mega.hidden) { setMega(false); triggers[phone.matches ? 1 : 0].focus(); } });
+  /* ---------- Nav and phone bar ---------- */
+  const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  /* ---------- Phone bar: after the hero, gone at the close ---------- */
-  const bar = $('#phonebar');
-  let heroOut = false, closeIn = false;
-  const syncBar = () => bar.classList.toggle('is-on', heroOut && !closeIn);
-  new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; syncBar(); }).observe($('.hero .actions'));
-  new IntersectionObserver(([e]) => { closeIn = e.isIntersecting; syncBar(); }).observe($('.closing'));
-
-  /* ---------- Hero live word ---------- */
-  const live = $('#live-word');
-  const slot = $('.live__slot', live);
-  const words = live.dataset.words.split('|');
-  const lockWidth = () => {
-    const probe = slot.cloneNode(); probe.style.cssText = 'position:absolute;visibility:hidden;';
-    live.appendChild(probe);
-    let w = 0; for (const t of words) { probe.textContent = t; w = Math.max(w, probe.getBoundingClientRect().width); }
-    probe.remove(); live.style.minWidth = Math.ceil(w) + 'px';
-  };
-  let timer = null, running = false;
-  const swap = (t) => new Promise((res) => {
-    slot.classList.remove('is-in'); slot.classList.add('is-out');
-    setTimeout(() => {
-      slot.textContent = t; slot.classList.remove('is-out'); void slot.offsetWidth; slot.classList.add('is-in');
-      res();
-    }, 260);
-  });
-  const playWords = () => {
-    if (running || reduce.matches || phone.matches) return;
-    running = true;
-    const seq = [...words.slice(1), ...words, words[0]].slice(0, words.length * 2);
-    let i = 0;
-    const step = () => {
-      if (i >= seq.length) { running = false; return; }
-      swap(seq[i++]).then(() => { timer = setTimeout(step, 2000); });
-    };
-    timer = setTimeout(step, 2000);
-  };
-  document.fonts.ready.then(() => { lockWidth(); playWords(); });
-  $('#hero-title').addEventListener('pointerenter', playWords);
-  addEventListener('resize', () => { live.style.minWidth = ''; lockWidth(); });
-
-  /* ---------- Flow wires and data packets ---------- */
-  const flow = $('#flow'), svg = $('#wires');
-  const NS = 'http://www.w3.org/2000/svg';
-  const edges = [['a', 'c'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['d', 'f'], ['d', 'g'], ['d', 'h']];
-  let paths = {};
-  const drawWires = () => {
-    const box = flow.getBoundingClientRect();
-    const stacked = phone.matches;
-    svg.innerHTML = ''; paths = {};
-    for (const [from, to] of edges) {
-      const a = $(`[data-n="${from}"]`, flow).getBoundingClientRect();
-      const b = $(`[data-n="${to}"]`, flow).getBoundingClientRect();
-      let d;
-      if (stacked) {
-        const x1 = a.left + a.width / 2 - box.left, y1 = a.bottom - box.top;
-        const x2 = b.left + b.width / 2 - box.left, y2 = b.top - box.top;
-        const my = (y1 + y2) / 2;
-        d = `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
-      } else {
-        const x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top;
-        const x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top;
-        const mx = (x1 + x2) / 2;
-        d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
-      }
-      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p);
-      paths[from + to] = p;
-    }
-  };
-  const packet = (key, delay, dur) => new Promise((res) => {
-    const p = paths[key]; if (!p) return res();
-    const len = p.getTotalLength();
-    const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '3.5'); c.style.opacity = '0'; svg.appendChild(c);
-    const t0 = performance.now() + delay;
-    const ease = (t) => 1 - Math.pow(1 - t, 3);
-    const tick = (now) => {
-      const t = Math.min(1, Math.max(0, (now - t0) / dur));
-      if (now >= t0) {
-        const pt = p.getPointAtLength(ease(t) * len);
-        c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.opacity = '1';
-      }
-      if (t < 1) requestAnimationFrame(tick); else { c.remove(); res(); }
-    };
-    requestAnimationFrame(tick);
-  });
-  let flowing = false;
-  const runFlow = async () => {
-    if (flowing || reduce.matches) return;
-    flowing = true;
-    await Promise.all([packet('ac', 0, 700), packet('bc', 120, 700)]);
-    await packet('cd', 0, 600);
-    const outs = ['e', 'f', 'g', 'h'];
-    await Promise.all(outs.map((o, i) => packet('d' + o, i * 70, 520).then(() => {
-      const el = $(`[data-n="${o}"]`, flow); el.classList.add('is-hit');
-      setTimeout(() => el.classList.remove('is-hit'), 1400);
-    })));
-    setTimeout(() => { flowing = false; }, 1600);
-  };
-  document.fonts.ready.then(drawWires);
-  addEventListener('resize', drawWires);
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) runFlow(); }, { threshold: 0.6 }).observe(flow);
-  flow.addEventListener('pointerenter', runFlow);
-
-  /* ---------- Statement: word by word on scroll ---------- */
-  const st = $('#statement');
-  const wrapWords = (node) => {
-    for (const n of [...node.childNodes]) {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(part));
-          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); }
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) wrapWords(n);
-    }
-  };
-  wrapWords(st);
-  const ws = $$('.w', st);
-  const paint = () => {
-    if (reduce.matches) { ws.forEach((w) => w.classList.add('on')); return; }
-    const r = st.getBoundingClientRect();
-    const mid = innerHeight * 0.62;
-    const prog = (mid - r.top) / Math.max(1, r.height);
-    const n = Math.round(Math.min(1, Math.max(0, prog)) * ws.length);
-    ws.forEach((w, i) => w.classList.toggle('on', i < n));
-  };
-  addEventListener('scroll', paint, { passive: true }); paint();
+  const bar_ = $('#phonebar'); let heroOut = false, closeIn = false;
+  const sync = () => bar_.classList.toggle('is-on', heroOut && !closeIn);
+  new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; sync(); }).observe($('.hero .actions'));
+  new IntersectionObserver(([e]) => { closeIn = e.isIntersecting; sync(); }).observe($('.closing'));
 
   /* ---------- Case dialog ---------- */
   const dlg = $('#case');
   const list = (a) => `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
   const fill = (p) => {
     const cs = p.case;
+    dlg.dataset.set = setOf(p);
     $('#case-meta').textContent = p.personal ? `Personal project, ${p.period}` : `${p.org}, ${p.period}`;
     const outs = p.outcomes.map((o) => `<div><dt>${esc(o.value)}</dt><dd>${esc(o.label)}</dd></div>`).join('');
     const gal = p.gallery ? `<div class="case__gallery" tabindex="0" aria-label="Charts">${p.gallery.map((g) =>
       `<figure><div class="pic"><img src="${g.src}" alt="${esc(g.caption)}" loading="lazy" decoding="async" /></div><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>` : '';
     const rows = [
-      ['Context', `<p>${esc(cs.context)}</p>`],
-      ['Problem', `<p>${esc(cs.problem)}</p>`],
-      ['Constraints', list(cs.constraints)],
-      ['Approach', list(cs.approach)],
-      ['How it works', `<p>${esc(cs.implementation)}</p>`],
-      ['Results', list(cs.results)],
-      ['What it means', `<p>${esc(cs.implications)}</p>`],
-      ['Lessons', list(cs.lessons)],
+      ['Context', `<p>${esc(cs.context)}</p>`], ['Problem', `<p>${esc(cs.problem)}</p>`],
+      ['Constraints', list(cs.constraints)], ['Approach', list(cs.approach)],
+      ['How it works', `<p>${esc(cs.implementation)}</p>`], ['Results', list(cs.results)],
+      ['What it means', `<p>${esc(cs.implications)}</p>`], ['Lessons', list(cs.lessons)],
       ['Tools', `<div class="case__tools">${p.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div>`],
     ];
     if (p.slug === 'agricultural-supply-chain-research') rows.push(['Paper', `<p><a href="${C.doi}" target="_blank" rel="noopener">Read it on Zenodo</a></p>`]);
@@ -262,14 +257,12 @@
   };
   addEventListener('hashchange', openFromHash);
   openFromHash();
-  const shut = () => dlg.close();
-  $('#case-close').addEventListener('click', shut);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) shut(); });
+  $('#case-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => {
     if (slugFromHash()) history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   });
-  // Clicking a case link while the hash already points at it should reopen it.
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#case-"]');
     if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); openFromHash(); }

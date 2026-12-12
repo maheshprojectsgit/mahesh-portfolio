@@ -18,7 +18,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Cpath d='M7 23V9h3.2l5.8 8.4L21.8 9H25v14h-3V14.6l-5 7.2h-.1l-5-7.2V23z' fill='%23f3eee3'/%3E%3Crect x='23' y='20' width='3' height='3' fill='%23d9541e'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -40,16 +40,19 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="now"><span class="pulse" aria-hidden="true"></span>Now in the Founder's Office at Tilicho Labs</p>
-        <h1 id="hero-title">Systems to solve real business problems.</h1>
-        <p class="lede">I combine AI, analytics and business operations to turn complex problems into practical systems, actionable insights and measurable improvements.</p>
+        <h1 id="hero-title"><span class="w"><span style="--i:0">Systems</span></span> <span class="w"><span style="--i:1">to</span></span> <span class="w"><span style="--i:2">solve</span></span> <span class="w"><span style="--i:3">real</span></span> <span class="w"><span style="--i:4">business</span></span> <span class="w"><span style="--i:5">problems.</span></span></h1>
+        <p class="lede"><b>Now in the Founder's Office at Tilicho Labs.</b> I combine AI, analytics and business operations to turn complex problems into practical systems, actionable insights and measurable improvements.</p>
         <div class="actions">
           <a class="btn" href="#work">See the work</a>
           <a class="btn btn-ghost" href="#contact">Get in touch</a>
         </div>
       </div>
 
-      <figure class="stage" id="stage" style="--pos:50%">
+      <div class="ba-toggle" role="group" aria-label="Show reporting">
+        <button type="button" data-to="100" aria-pressed="false">Before</button>
+        <button type="button" data-to="0" aria-pressed="true">After</button>
+      </div>
+      <figure class="stage" id="stage">
         <div class="side before" aria-hidden="true">
           <span class="tag">Before</span>
           <div class="desk">
@@ -82,6 +85,7 @@
               <div class="out">Employees</div>
             </div>
           </div>
+          <i class="packet" aria-hidden="true"></i>
           <p class="gain"><strong>≈20%</strong> less reporting time <strong>≈50%</strong> less time building visuals</p>
         </div>
         <div class="handle" aria-hidden="true"><span></span></div>

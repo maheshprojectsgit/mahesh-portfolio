@@ -56,12 +56,13 @@
       return svg(b, 'Three sources, CRM, ERP and finance, joined into one model feeding a seven-page dashboard');
     },
     'product-analytics-experimentation': (p) => {
-      const mid = 70; let b = `<line x1="10" x2="190" y1="${mid}" y2="${mid}" stroke="#111" stroke-width="2"/>`;
+      const short = ['efficiency', 'utilisation', 'costs', 'drop-offs']; const mid = 70; let b = `<line x1="10" x2="190" y1="${mid}" y2="${mid}" stroke="#111" stroke-width="2"/>`;
       p.outcomes.forEach((o, i) => {
         const v = parseFloat(String(o.value).replace('−', '-').replace('+', ''));
         const h = Math.abs(v) * 2.4, x = 18 + i * 44;
         b += bar(x, v > 0 ? mid - h : mid, 30, h, v > 0 ? F : '#fff', i);
         b += label(x + 15, v > 0 ? mid - h - 6 : mid + h + 16, o.value, 'middle', 14);
+        b += label(x + 15, v > 0 ? mid + 16 : mid - 8, short[i], 'middle', 9);
       });
       return svg(b, 'Bars: fulfilment efficiency +22%, utilisation +18%, variable costs −15%, process drop-offs −15%');
     },
@@ -71,12 +72,16 @@
 
   /* ---------- Hero: the fan behind the player card ---------- */
   const fanData = [
-    { c: 'var(--blue)', t: 'Europe in Motion', n: '+4.4%', x: '-185px', y: '-10px', r: '-16deg' },
-    { c: 'var(--sun)', t: 'Supply-chain research', n: '90', x: '-95px', y: '-75px', r: '-7deg', ink: true },
-    { c: 'var(--orange)', t: 'Operational reporting', n: '−80%', x: '105px', y: '-70px', r: '8deg' },
-    { c: 'var(--blue)', t: 'Flight fares', n: '2.3×', x: '185px', y: '5px', r: '17deg' },
+    { slug: 'europe-in-motion', c: 'var(--blue)', x: '-185px', y: '-10px', r: '-16deg' },
+    { slug: 'agricultural-supply-chain-research', c: 'var(--sun)', x: '-95px', y: '-75px', r: '-7deg', ink: true },
+    { slug: 'operational-reporting-mis', c: 'var(--orange)', x: '105px', y: '-70px', r: '8deg' },
+    { slug: 'india-flight-fares', c: 'var(--blue)', x: '185px', y: '5px', r: '17deg' },
   ];
-  $('#fan').innerHTML = fanData.map((f, i) => `<div class="fan__card${f.ink ? ' fan__card--ink' : ''}" style="--c:${f.c};--x:${f.x};--y:${f.y};--r:${f.r};--i:${i}"><b>${esc(f.t)}</b><i></i><em>${esc(f.n)}</em></div>`).join('');
+  $('#fan').innerHTML = fanData.map((f, i) => {
+    const p = bySlug[f.slug];
+    const art = p.gallery ? `<img src="${p.gallery[0].src}" alt=""${f.slug === 'europe-in-motion' ? ' class="crop"' : ''} />` : ART[f.slug](p);
+    return `<div class="fan__card${f.ink ? ' fan__card--ink' : ''}" style="--c:${f.c};--x:${f.x};--y:${f.y};--r:${f.r};--i:${i}"><b>${esc(p.title)}</b><i>${art}</i><em>${esc(p.outcomes[0].value)}</em></div>`;
+  }).join('');
 
   /* ---------- The deck ---------- */
   const order = ['ai-business-automation', 'europe-in-motion', 'operational-reporting-mis', 'india-flight-fares', 'product-analytics-experimentation', 'executive-bi-platform', 'agricultural-supply-chain-research', 'vendor-operations-analytics'];
@@ -185,8 +190,10 @@
   }));
 
   /* ---------- Scorecard ---------- */
+  const runs = { Recordent: '≈20%', 'Saint Louis University': '+22%', 'Shadowfax Technologies': '45+', 'KCP Industries': '−80%' };
   $('#score-rows').innerHTML = C.experience.map((r, i) => `<div class="score__row" role="row">
     <span class="score__years" role="cell">${esc(r.when)}</span>
+    <span class="score__runs" role="cell">${esc(runs[r.org] || '')}</span>
     <span class="score__role" role="cell">${esc(r.role)}${i === 0 ? '<span class="now">Now</span>' : ''}</span>
     <span class="score__team" role="cell">${esc(r.org)}</span>
     <span class="score__best" role="cell">${esc(r.points[0])}</span>

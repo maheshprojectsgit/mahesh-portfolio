@@ -1,348 +1,277 @@
 {
   const C = window.CONTENT;
   const $ = (s, r = document) => r.querySelector(s);
-  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width: 720px)');
+  const bySlug = Object.fromEntries(C.projects.map((p) => [p.slug, p]));
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  /* ---------- Before / after stage ---------- */
-  // One authored moment on load: the divider sweeps from "before" to its rest position,
-  // then a single data packet runs the pipeline. Any input cancels it.
-  const stage = $('#stage');
-  const range = $('#stage-range');
-  const after = $('.after', stage);
-  const handle = $('.handle', stage);
-  const disc = $('.handle span', stage);
-  const tagB = $('.before .tag', stage);
-  const tagA = $('.after .tag', stage);
-  const gain = $('.gain', stage);
-  const packet = $('.packet', stage);
-  const toggle = [...document.querySelectorAll('.ba-toggle button')];
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const phone = () => innerWidth <= 720;
-  const rest = () => (phone() ? 0 : innerWidth > 980 ? 50 : 40);
-  let W = stage.clientWidth || 1;
-  let pos = 50;
+  const stories = C.projects.filter((p) => p.personal);
+  const work = C.projects.filter((p) => !p.personal);
 
-  // Writes go straight to clip-path and transform: no inherited variable, no layout.
-  const setPos = (p) => {
-    pos = p;
-    const shown = clamp(p, 0, 100);
-    const x = (p / 100) * W;
-    after.style.clipPath = `inset(0 0 0 ${shown}%)`;
-    handle.style.transform = `translate3d(${x}px,0,0)`;
-    disc.style.translate = `calc(-50% + ${clamp(x, 29, W - 29) - x}px) -50%`;
-    tagB.style.opacity = clamp((p - 8) / 10, 0, 1);
-    tagA.style.opacity = clamp((92 - p) / 10, 0, 1);
-    gain.style.opacity = clamp((70 - p) / 20, 0, 1);
-    // On phones the toggle is the control; the handle fades out when it rests at an edge.
-    handle.style.opacity = phone() ? clamp(Math.min(shown, 100 - shown) / 6, 0, 1) : 1;
-    const r = Math.round(shown);
-    range.value = r;
-    range.setAttribute('aria-valuetext', r < 50 ? 'Mostly after: the automated pipeline' : r > 50 ? 'Mostly before: manual spreadsheets' : 'Half before, half after');
-    stage.dataset.pos = Math.round(p * 10) / 10;
-    toggle.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.to === '100' ? shown >= 50 : shown < 50)));
-  };
-  new ResizeObserver(() => { W = stage.clientWidth || 1; setPos(pos); }).observe(stage);
-
-  // Motion primitives
-  let anim = 0;
-  const stop = () => { cancelAnimationFrame(anim); anim = 0; };
-  const easeIO = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2); // ≈ cubic-bezier(.77,0,.175,1)
-  const easeOut = (t) => 1 - (1 - t) ** 5; // ≈ cubic-bezier(.23,1,.32,1)
-  const tween = (to, dur, ease, done) => {
-    stop();
-    const from = pos, t0 = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - t0) / dur);
-      setPos(from + (to - from) * ease(t));
-      if (t < 1) anim = requestAnimationFrame(step); else { anim = 0; if (done) done(); }
-    };
-    anim = requestAnimationFrame(step);
-  };
-  // Release is physics: a spring seeded with the hand's velocity (%/s). Slightly underdamped.
-  const spring = (to, v0, done) => {
-    stop();
-    let x = pos, v = v0, last = performance.now();
-    const k = 320, c = 32;
-    const step = (now) => {
-      const dt = Math.min(0.032, (now - last) / 1000); last = now;
-      for (let i = 0; i < 4; i++) { const h = dt / 4; v += (-k * (x - to) - c * v) * h; x += v * h; }
-      if (Math.abs(x - to) < 0.05 && Math.abs(v) < 0.5) { setPos(to); anim = 0; if (done) done(); }
-      else { setPos(x); anim = requestAnimationFrame(step); }
-    };
-    anim = requestAnimationFrame(step);
-  };
-
-  // The data packet: sources → Python + Zapier → Power BI → outputs, then the outputs light up.
-  let lastPulse = -1e9;
-  const pulse = () => {
-    const outs = [...after.querySelectorAll('.out')].filter((o) => o.offsetWidth);
-    const flash = () => outs.forEach((o, i) => {
-      setTimeout(() => o.classList.add('hit'), i * 40);
-      setTimeout(() => o.classList.remove('hit'), i * 40 + (reduce ? 1000 : 480));
-    });
-    if (pos > 60) return;
-    const now = performance.now();
-    if (now - lastPulse < 4000) return;
-    lastPulse = now;
-    if (reduce || !packet.animate) { flash(); return; }
-    const base = after.getBoundingClientRect();
-    const pts = [...after.querySelectorAll('.flow > .col')]
-      .filter((el) => el.offsetWidth)
-      .map((el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - base.left, r.top + r.height / 2 - base.top]; });
-    if (pts.length < 2) { flash(); return; }
-    const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
-    const total = seg.reduce((a, b) => a + b, 0);
-    let run = 0;
-    const frames = pts.map((p, i) => {
-      if (i) run += seg[i - 1];
-      return { transform: `translate(${p[0]}px,${p[1]}px)`, offset: run / total };
-    });
-    frames[0].opacity = 0; frames[frames.length - 1].opacity = 0;
-    if (frames.length > 2) frames[1].opacity = 1;
-    packet.animate(frames, { duration: 900, easing: 'cubic-bezier(.45,0,.55,1)' }).onfinish = flash;
-  };
-  const afterSettle = (to) => { if (to <= 40) pulse(); };
-  const settle = (to, v) => {
-    if (reduce) { stop(); setPos(to); afterSettle(to); }
-    else spring(to, v, () => afterSettle(to));
-  };
-  const snap = (t, dir) => {
-    if (phone()) return dir ? (dir > 0 ? 100 : 0) : t >= 50 ? 100 : 0;
-    for (const s of [0, 50, 100]) if (Math.abs(t - s) < 5) return s;
-    return t;
-  };
-
-  // Intro
-  let intro = !reduce;
-  let introTimer = 0;
-  const cancelIntro = () => { if (!intro) return; intro = false; clearTimeout(introTimer); stop(); };
-  if (reduce) setPos(rest());
-  else {
-    setPos(100);
-    const go = () => { if (intro) tween(rest(), 1100, easeIO, () => { intro = false; pulse(); }); };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { introTimer = setTimeout(go, phone() ? 900 : 600); });
-  }
-
-  // Drag: 1:1 while held, rubber-band past the ends, momentum + spring on release.
-  let drag = null;
-  const pct = (e) => ((e.clientX - stage.getBoundingClientRect().left) / W) * 100;
-  const band = (p) => (p < 0 ? p * 0.2 : p > 100 ? 100 + (p - 100) * 0.2 : p);
-  stage.addEventListener('pointerdown', (e) => {
-    if (drag || e.button !== 0) return;
-    cancelIntro();
-    const p = pct(e);
-    drag = { id: e.pointerId, x0: e.clientX, moved: false, tap: p, samples: [[performance.now(), e.clientX]] };
-    stage.setPointerCapture(e.pointerId);
-    stage.classList.add('dragging');
-    if (Math.abs(p - pos) > 4 && !reduce) tween(p, 200, easeOut); else { stop(); setPos(p); }
-  });
-  stage.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    if (!drag.moved && Math.abs(e.clientX - drag.x0) < 4) return;
-    drag.moved = true;
-    stop();
-    setPos(band(pct(e)));
-    const now = performance.now();
-    drag.samples.push([now, e.clientX]);
-    while (drag.samples.length > 2 && now - drag.samples[0][0] > 80) drag.samples.shift();
-  });
-  const release = (e, cancelled) => {
-    if (!drag || (e && e.pointerId !== drag.id)) return;
-    const d = drag;
-    drag = null;
-    stage.classList.remove('dragging');
-    if (stage.hasPointerCapture(d.id)) stage.releasePointerCapture(d.id);
-    if (cancelled) { settle(clamp(pos, 0, 100), 0); return; }
-    if (!d.moved) { const to = snap(clamp(d.tap, 0, 100), 0); reduce ? settle(to, 0) : tween(to, 260, easeOut, () => afterSettle(to)); return; }
-    const s = d.samples, [t0, x0] = s[0], [t1, x1] = s[s.length - 1];
-    // A hand that stopped before letting go has no velocity, whatever came earlier.
-    const vpx = t1 > t0 && performance.now() - t1 < 80 ? (x1 - x0) / (t1 - t0) : 0; // px per ms
-    const v = (vpx / W) * 100; // % per ms
-    const flick = Math.abs(vpx) > 0.11;
-    const target = snap(clamp(flick ? pos + v * 120 : pos, 0, 100), flick ? Math.sign(v) : 0);
-    settle(target, v * 1000);
-  };
-  stage.addEventListener('pointerup', (e) => release(e, false));
-  stage.addEventListener('pointercancel', (e) => release(e, true));
-  stage.addEventListener('lostpointercapture', (e) => release(e, true));
-
-  // Keyboard: instant, never animated. Arrows 2%, Shift+Arrows 10%, Home/End.
-  range.addEventListener('keydown', (e) => {
-    const step = e.shiftKey ? 10 : 2;
-    const moves = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
-    let to;
-    if (e.key in moves) to = clamp(pos + moves[e.key], 0, 100);
-    else if (e.key === 'Home') to = 0;
-    else if (e.key === 'End') to = 100;
-    else return;
-    e.preventDefault(); cancelIntro(); stop(); setPos(to);
-  });
-  range.addEventListener('input', () => { cancelIntro(); stop(); setPos(+range.value); });
-
-  // Phone: Before / After toggle
-  toggle.forEach((b) => b.addEventListener('click', () => {
-    cancelIntro();
-    const to = +b.dataset.to;
-    if (reduce) { setPos(to); afterSettle(to); } else tween(to, 420, easeIO, () => afterSettle(to));
-  }));
-
-  /* ---------- What changed: index bars (before = 100) ---------- */
-  const changes = [
-    { what: 'Manual reporting', where: 'KCP Industries', d: -80, label: '−80%' },
-    { what: 'Time spent building visuals', where: 'Recordent', d: -50, label: '≈ −50%' },
-    { what: 'Daily reporting time', where: 'Recordent', d: -20, label: '≈ −20%' },
-    { what: 'Variable costs', where: 'Saint Louis University', d: -15, label: '−15%' },
-    { what: 'Process drop-offs', where: 'Saint Louis University', d: -15, label: '−15%' },
-    { what: 'Vendor spend', where: 'Recordent', d: -13, label: '≈ −13%' },
-    { what: 'Partner retention', where: 'Shadowfax Technologies', d: 12, label: '+12%' },
-    { what: 'Utilisation', where: 'Saint Louis University', d: 18, label: '+18%' },
-    { what: 'Fulfilment efficiency', where: 'Saint Louis University', d: 22, label: '+22%' },
-  ];
-  $('#bars').innerHTML = changes.map((c) => `
-    <li class="bar-row">
-      <span class="what">${esc(c.what)}<small>${esc(c.where)}</small></span>
-      <span class="track" role="img" aria-label="${esc(c.what)}: from 100 to ${100 + c.d}">
-        <span class="was"></span><span class="now" style="--v:${100 + c.d}"></span>
-      </span>
-      <span class="delta">${esc(c.label)}</span>
-    </li>`).join('') + `<li class="bars-key" aria-hidden="true"><span><i class="k-was"></i>Before (100)</span><span><i class="k-now"></i>After</span></li>`;
-
-  /* ---------- Case visuals ---------- */
-  const cell = (t, s = '', cls = '') => `<div${cls ? ` class="${cls}"` : ''}>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</div>`;
-  const fig = (inner, cap) => `<figure class="visual">${inner}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
-  const gallery = (items, id) => `
-    <figure class="visual">
-      <div class="gallery" id="g-${id}" tabindex="0" aria-label="Charts, scroll sideways">
-        ${items.map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy" decoding="async" /><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}
-      </div>
-      ${items.length > 1 ? `<div class="gal-nav"><button type="button" data-g="${id}" data-dir="-1" aria-label="Previous chart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-g="${id}" data-dir="1" aria-label="Next chart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>` : ''}
-    </figure>`;
-
-  const visuals = {
-    workflow: () => fig(`<div class="d-flow">
-        <div class="d-stack">${cell('Zoho Books', 'Finance data')}${cell('Internal portals', 'Operational data')}</div>
-        ${cell('Python + Zapier', 'Connect and prepare', 'hot')}
-        ${cell('Power BI', 'Model and visualise')}
-        <div class="d-stack">${cell('Sales, revenue', 'Refreshed daily')}${cell('Profit, employees', 'Refreshed daily')}</div>
-      </div>`, 'The reporting pipeline: source systems feed Power BI automatically instead of by copy-paste.'),
-    dashboard: () => fig(`<div class="d-merge">
-        <div class="d-stack">${cell('CRM')}${cell('ERP')}${cell('Finance data')}</div>
-        <span class="d-arrow"></span>
-        ${cell('One data model', 'Three systems reconciled', 'hot')}
-        <span class="d-arrow"></span>
-        <div class="d-stack">${cell('KPI platform', 'Built for CEO decisions')}${cell('Benchmarking dashboard', 'Seven pages')}</div>
-      </div>`, 'Company figures are confidential, so this shows the structure, not the numbers.'),
-    experiments: (p) => fig(`<div class="d-div">${p.outcomes.map((o) => {
-        const n = parseFloat(o.value.replace('−', '-'));
-        const w = Math.abs(n) / 30 * 50;
-        return `<div class="r"><span>${esc(o.label[0].toUpperCase() + o.label.slice(1))}</span><span class="ax"><span class="${n >= 0 ? 'up' : 'down'}" style="width:${w}%"></span><b style="${n >= 0 ? `left:calc(50% + ${w}% + 8px)` : `right:calc(50% + ${w}% + 8px)`}">${esc(o.value)}</b></span></div>`;
-      }).join('')}</div>`, 'Documented outcomes, as % change. Costs and drop-offs went down, which is the goal.'),
-    operations: () => fig(`<div class="d-steps">${['Vendor onboarding', 'Dispatch and routes', 'Quality checks', 'Delivery', 'SLA monitoring'].map((s) => `<div>${s}</div>`).join('')}</div>`,
-      'The vendor and delivery chain I analysed with SQL and Tableau to find where fulfilment failed and SLAs broke.'),
-    beforeafter: () => fig(`<div class="d-ba">
-        <div><h5>Before: by hand</h5>${['Inventory sheet', 'Warehouse sheet', 'Dispatch sheet', 'Production sheet'].map((s) => `<div class="m">${s}<small>copy, paste, repeat</small></div>`).join('')}</div>
-        <div><h5>After: SQL KPI reporting</h5><div class="auto"><p>One reporting architecture</p>${['Inventory', 'Warehouse', 'Dispatch', 'Production'].map((s) => `<div>${s}</div>`).join('')}</div></div>
-      </div>`, 'Manual reporting fell by 80% and fed executive month-end planning. The work won a Best Data-Driven Strategy award.'),
-    research: () => {
-      const v = (r, c) => ((r * 37 + c * 61 + r * c * 13) % 100) / 100;
-      let cells = '';
-      for (let r = 0; r < 9; r++) for (let c = 0; c < 10; c++) cells += `<i style="opacity:${(0.08 + v(r, c) * 0.92).toFixed(2)}"></i>`;
-      return fig(`<div class="d-matrix" role="img" aria-label="Grid of 90 country and commodity pairs">${cells}</div>`,
-        'A 9 × 10 grid stands for the 90 country–commodity pairs. Shading is illustrative; the Zenodo record has the real results.');
-    },
-    aviation: (p) => gallery(p.gallery, p.slug),
-    fares: (p) => gallery(p.gallery, p.slug),
-  };
-
-  const list = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  const fullCase = (k) => {
-    const parts = [
-      ['Context', k.context && `<p>${esc(k.context)}</p>`],
-      ['The problem', k.problem && `<p>${esc(k.problem)}</p>`],
-      ['Constraints', k.constraints && list(k.constraints)],
-      ['What I did', k.approach && list(k.approach)],
-      ['How it works', k.implementation && `<p>${esc(k.implementation)}</p>`],
-      ['Results', k.results && list(k.results)],
-      ['What it means', k.implications && `<p>${esc(k.implications)}</p>`],
-      ['Lessons', k.lessons && list(k.lessons)],
-    ].filter(([, v]) => v);
-    return `<details class="full"><summary><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Read the full case study</summary><div class="full-body">${parts.map(([h, v]) => `<section><h4>${h}</h4>${v}</section>`).join('')}</div></details>`;
-  };
-
-  const year = (p) => (p.period.match(/\d{4}/g) || []).slice(-1)[0] || '';
-  $('#cases').innerHTML = C.projects.map((p, i) => `
-    <div class="case">
-      <button class="pick" type="button" id="pick-${p.slug}" aria-expanded="${i === 0}" aria-controls="panel-${p.slug}">
-        <span class="t">${esc(p.title)}</span><span class="o">${esc(p.org)}</span><span class="y">${esc(year(p))}</span>
-      </button>
-      <article class="panel${i === 0 ? ' open' : ''}" id="panel-${p.slug}" aria-labelledby="pick-${p.slug}">
-        <h3>${esc(p.title)}</h3>
-        <p class="meta">${p.personal ? `${esc(p.period)}<span class="personal">Personal project</span>` : `${esc(p.org)}, ${esc(p.period)}`}</p>
-        <p class="summary">${esc(p.summary)}</p>
-        ${p.kind === 'experiments' ? '' : `<ul class="outcomes">${p.outcomes.map((o) => `<li><strong>${esc(o.value)}</strong><span>${esc(o.label)}</span></li>`).join('')}</ul>`}
-        ${(visuals[p.kind] || (() => ''))(p)}
-        <p class="tools"><b>Tools:</b> ${p.tools.map(esc).join(', ')}</p>
-        ${p.slug === 'agricultural-supply-chain-research' ? `<p><a class="link" href="${esc(C.doi)}">Open the Zenodo record</a></p>` : ''}
-        ${p.case ? fullCase(p.case) : ''}
-      </article>
-    </div>`).join('');
-
-  const openCase = (slug, scroll) => {
-    const btn = document.getElementById('pick-' + slug);
-    if (!btn) return;
-    document.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-expanded', String(b === btn)));
-    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('open', p.id === 'panel-' + slug));
-    if (scroll) (innerWidth <= 980 ? btn : $('#work')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  };
-  $('#cases').addEventListener('click', (e) => {
-    const b = e.target.closest('.pick');
-    if (b) {
-      const slug = b.id.slice(5);
-      openCase(slug, innerWidth <= 980);
-      try { history.replaceState(null, '', '#case-' + slug); } catch (_) { /* sandboxed frames */ }
-      return;
-    }
-    const g = e.target.closest('.gal-nav button');
-    if (g) {
-      const el = document.getElementById('g-' + g.dataset.g);
-      el.scrollBy({ left: +g.dataset.dir * el.clientWidth * 0.9, behavior: reduce ? 'auto' : 'smooth' });
-    }
-  });
-  const fromHash = () => {
-    const h = decodeURIComponent(location.hash);
-    const m = h.match(/^#case-(.+)$/) || h.match(/^#\/work\/(.+)$/);
-    if (m) openCase(m[1], true);
-  };
-  addEventListener('hashchange', fromHash);
-  fromHash();
-
-  /* ---------- About, experience, writing, contact ---------- */
-  $('#caps').innerHTML = C.capabilities.map((c) => `<li><b>${esc(c.solves)}.</b><span>${c.tools.map(esc).join(', ')}</span></li>`).join('');
-  $('#timeline').innerHTML = C.experience.map((x) => `
-    <li><div><span class="org">${esc(x.org)}</span><span class="role">${esc(x.role)}</span></div>${list(x.points)}<span class="when">${esc(x.when)}</span></li>`).join('');
-  $('#edu').innerHTML = C.education.map((e) => `<div><b>${esc(e.degree)}</b><span>${esc(e.school)}, ${esc(e.when)}${e.note ? `. ${esc(e.note)}` : ''}</span></div>`).join('');
-  $('#doi-link').href = C.doi;
-  $('#book-title').textContent = C.book.title;
-  $('#book-note').textContent = C.book.note;
-
-  const email = C.profile.email;
-  const mail = $('#email-link');
-  mail.href = 'mailto:' + email;
-  mail.textContent = email;
+  /* ---------- Contact ---------- */
+  const mail = 'mailto:' + C.profile.email;
+  $$('[data-email]').forEach((a) => { a.href = mail; });
   $('#li-link').href = C.profile.linkedin;
   $('#copy-email').addEventListener('click', async () => {
     const out = $('#copied');
-    try { await navigator.clipboard.writeText(email); out.textContent = 'Email copied: ' + email; }
-    catch (_) { out.textContent = 'Copy blocked by the browser. The address is ' + email; }
+    try { await navigator.clipboard.writeText(C.profile.email); out.textContent = 'Email address copied.'; }
+    catch { out.textContent = 'Copy failed. Use the Email me button instead.'; }
+    clearTimeout(out._t); out._t = setTimeout(() => { out.textContent = ''; }, 2600);
   });
 
-  /* ---------- Video dialog ---------- */
-  const dlg = $('#video-dialog');
-  const vid = $('#intro-video');
-  $('#open-video').addEventListener('click', () => { dlg.showModal(); vid.play().catch(() => {}); });
-  const close = () => { vid.pause(); dlg.close(); };
-  $('#close-video').addEventListener('click', close);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => vid.pause());
+  /* ---------- Stories (photo pair) ---------- */
+  $('#stories').innerHTML = stories.map((p) => {
+    const g = p.gallery[0];
+    const outs = p.outcomes.slice(0, 2).map((o) => `<div><dt>${esc(o.value)}</dt><dd>${esc(o.label)}</dd></div>`).join('');
+    return `<a class="story" href="#case-${p.slug}">
+      <span class="story__pic"><img src="${g.src}" alt="${esc(g.caption)}" loading="lazy" decoding="async" /></span>
+      <span class="story__text">
+        <p class="story__meta">${esc(p.period)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p class="story__line">${esc(p.summary)}</p>
+        <dl class="story__facts">${outs}</dl>
+        <span class="story__more">Read the case ${arrow}</span>
+      </span>
+    </a>`;
+  }).join('');
+
+  /* ---------- Work rows ---------- */
+  $('#cases').innerHTML = work.filter((p) => p.slug !== 'ai-business-automation').map((p) => {
+    const o = p.outcomes[0];
+    return `<li><a href="#case-${p.slug}">
+      <span class="case-row__when">${esc(p.period)}</span>
+      <span class="case-row__title">${esc(p.title)}<small>${esc(p.org)}</small></span>
+      <span class="case-row__fact"><b>${esc(o.value)}</b>${esc(o.label)}</span>
+      <span class="case-row__go" aria-hidden="true">${arrow}</span>
+    </a></li>`;
+  }).join('');
+
+  /* ---------- Mega menu lists ---------- */
+  const megaItem = (p) => `<li><a href="#case-${p.slug}">${esc(p.title)}<small>${esc(p.org === 'Personal project' ? p.period : p.org)}</small></a></li>`;
+  $('#mega-stories').innerHTML = stories.map(megaItem).join('');
+  $('#mega-work').innerHTML = work.slice(0, 5).map(megaItem).join('');
+
+  /* ---------- Experience ---------- */
+  $('#roles').innerHTML = C.experience.map((r, i) => `<li class="role${i === 0 ? ' role--now' : ''}">
+      <p class="role__when">${esc(r.when)}</p>
+      <div><h3>${esc(r.role)}</h3><p class="role__org">${esc(r.org)}</p>
+      <ul>${r.points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    </li>`).join('');
+
+  /* ---------- About ---------- */
+  $('#book-title').textContent = C.book.title;
+  $('#book-note').textContent = C.book.note;
+  $('#doi-link').href = C.doi;
+  $('#edu').innerHTML = C.education.map((e) => `<span class="edu">${esc(e.degree)}, ${esc(e.school)}, ${esc(e.when)}</span>`).join('');
+
+  const film = $('#film'), video = $('#intro-video');
+  $('#play-intro').addEventListener('click', () => {
+    film.classList.add('is-playing');
+    video.controls = true;
+    video.play().catch(() => {});
+    video.focus();
+  });
+
+  /* ---------- Nav ---------- */
+  const nav = $('#nav'), mega = $('#mega');
+  const triggers = [$('#work-trigger'), $('#menu-trigger')];
+  const setMega = (open) => {
+    mega.hidden = !open;
+    nav.classList.toggle('is-open', open);
+    triggers.forEach((t) => t.setAttribute('aria-expanded', String(open)));
+    $('#menu-trigger').setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.documentElement.style.overflow = open && phone.matches ? 'hidden' : '';
+  };
+  triggers.forEach((t) => t.addEventListener('click', () => setMega(mega.hidden)));
+  mega.addEventListener('click', (e) => { if (e.target.closest('a')) setMega(false); });
+  document.addEventListener('click', (e) => { if (!mega.hidden && !nav.contains(e.target)) setMega(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mega.hidden) { setMega(false); triggers[phone.matches ? 1 : 0].focus(); } });
+  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- Phone bar: after the hero, gone at the close ---------- */
+  const bar = $('#phonebar');
+  let heroOut = false, closeIn = false;
+  const syncBar = () => bar.classList.toggle('is-on', heroOut && !closeIn);
+  new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; syncBar(); }).observe($('.hero .actions'));
+  new IntersectionObserver(([e]) => { closeIn = e.isIntersecting; syncBar(); }).observe($('.closing'));
+
+  /* ---------- Hero live word ---------- */
+  const live = $('#live-word');
+  const slot = $('.live__slot', live);
+  const words = live.dataset.words.split('|');
+  const lockWidth = () => {
+    const probe = slot.cloneNode(); probe.style.cssText = 'position:absolute;visibility:hidden;';
+    live.appendChild(probe);
+    let w = 0; for (const t of words) { probe.textContent = t; w = Math.max(w, probe.getBoundingClientRect().width); }
+    probe.remove(); live.style.minWidth = Math.ceil(w) + 'px';
+  };
+  let timer = null, running = false;
+  const swap = (t) => new Promise((res) => {
+    slot.classList.remove('is-in'); slot.classList.add('is-out');
+    setTimeout(() => {
+      slot.textContent = t; slot.classList.remove('is-out'); void slot.offsetWidth; slot.classList.add('is-in');
+      res();
+    }, 260);
+  });
+  const playWords = () => {
+    if (running || reduce.matches || phone.matches) return;
+    running = true;
+    const seq = [...words.slice(1), ...words, words[0]].slice(0, words.length * 2);
+    let i = 0;
+    const step = () => {
+      if (i >= seq.length) { running = false; return; }
+      swap(seq[i++]).then(() => { timer = setTimeout(step, 2000); });
+    };
+    timer = setTimeout(step, 2000);
+  };
+  document.fonts.ready.then(() => { lockWidth(); playWords(); });
+  $('#hero-title').addEventListener('pointerenter', playWords);
+  addEventListener('resize', () => { live.style.minWidth = ''; lockWidth(); });
+
+  /* ---------- Flow wires and data packets ---------- */
+  const flow = $('#flow'), svg = $('#wires');
+  const NS = 'http://www.w3.org/2000/svg';
+  const edges = [['a', 'c'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['d', 'f'], ['d', 'g'], ['d', 'h']];
+  let paths = {};
+  const drawWires = () => {
+    const box = flow.getBoundingClientRect();
+    const stacked = phone.matches;
+    svg.innerHTML = ''; paths = {};
+    for (const [from, to] of edges) {
+      const a = $(`[data-n="${from}"]`, flow).getBoundingClientRect();
+      const b = $(`[data-n="${to}"]`, flow).getBoundingClientRect();
+      let d;
+      if (stacked) {
+        const x1 = a.left + a.width / 2 - box.left, y1 = a.bottom - box.top;
+        const x2 = b.left + b.width / 2 - box.left, y2 = b.top - box.top;
+        const my = (y1 + y2) / 2;
+        d = `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
+      } else {
+        const x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top;
+        const x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top;
+        const mx = (x1 + x2) / 2;
+        d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+      }
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p);
+      paths[from + to] = p;
+    }
+  };
+  const packet = (key, delay, dur) => new Promise((res) => {
+    const p = paths[key]; if (!p) return res();
+    const len = p.getTotalLength();
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '3.5'); c.style.opacity = '0'; svg.appendChild(c);
+    const t0 = performance.now() + delay;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / dur));
+      if (now >= t0) {
+        const pt = p.getPointAtLength(ease(t) * len);
+        c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.opacity = '1';
+      }
+      if (t < 1) requestAnimationFrame(tick); else { c.remove(); res(); }
+    };
+    requestAnimationFrame(tick);
+  });
+  let flowing = false;
+  const runFlow = async () => {
+    if (flowing || reduce.matches) return;
+    flowing = true;
+    await Promise.all([packet('ac', 0, 700), packet('bc', 120, 700)]);
+    await packet('cd', 0, 600);
+    const outs = ['e', 'f', 'g', 'h'];
+    await Promise.all(outs.map((o, i) => packet('d' + o, i * 70, 520).then(() => {
+      const el = $(`[data-n="${o}"]`, flow); el.classList.add('is-hit');
+      setTimeout(() => el.classList.remove('is-hit'), 1400);
+    })));
+    setTimeout(() => { flowing = false; }, 1600);
+  };
+  document.fonts.ready.then(drawWires);
+  addEventListener('resize', drawWires);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) runFlow(); }, { threshold: 0.6 }).observe(flow);
+  flow.addEventListener('pointerenter', runFlow);
+
+  /* ---------- Statement: word by word on scroll ---------- */
+  const st = $('#statement');
+  const wrapWords = (node) => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(part));
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) wrapWords(n);
+    }
+  };
+  wrapWords(st);
+  const ws = $$('.w', st);
+  const paint = () => {
+    if (reduce.matches) { ws.forEach((w) => w.classList.add('on')); return; }
+    const r = st.getBoundingClientRect();
+    const mid = innerHeight * 0.62;
+    const prog = (mid - r.top) / Math.max(1, r.height);
+    const n = Math.round(Math.min(1, Math.max(0, prog)) * ws.length);
+    ws.forEach((w, i) => w.classList.toggle('on', i < n));
+  };
+  addEventListener('scroll', paint, { passive: true }); paint();
+
+  /* ---------- Case dialog ---------- */
+  const dlg = $('#case');
+  const list = (a) => `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  const fill = (p) => {
+    const cs = p.case;
+    $('#case-meta').textContent = p.personal ? `Personal project, ${p.period}` : `${p.org}, ${p.period}`;
+    const outs = p.outcomes.map((o) => `<div><dt>${esc(o.value)}</dt><dd>${esc(o.label)}</dd></div>`).join('');
+    const gal = p.gallery ? `<div class="case__gallery" tabindex="0" aria-label="Charts">${p.gallery.map((g) =>
+      `<figure><div class="pic"><img src="${g.src}" alt="${esc(g.caption)}" loading="lazy" decoding="async" /></div><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>` : '';
+    const rows = [
+      ['Context', `<p>${esc(cs.context)}</p>`],
+      ['Problem', `<p>${esc(cs.problem)}</p>`],
+      ['Constraints', list(cs.constraints)],
+      ['Approach', list(cs.approach)],
+      ['How it works', `<p>${esc(cs.implementation)}</p>`],
+      ['Results', list(cs.results)],
+      ['What it means', `<p>${esc(cs.implications)}</p>`],
+      ['Lessons', list(cs.lessons)],
+      ['Tools', `<div class="case__tools">${p.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div>`],
+    ];
+    if (p.slug === 'agricultural-supply-chain-research') rows.push(['Paper', `<p><a href="${C.doi}" target="_blank" rel="noopener">Read it on Zenodo</a></p>`]);
+    if (cs.visualNote && !p.gallery) rows.push(['Note', `<p class="case__note">${esc(cs.visualNote)}</p>`]);
+    $('#case-body').innerHTML = `<h2 id="case-title">${esc(p.title)}</h2><p class="case__summary">${esc(p.summary)}</p>
+      <dl class="case__outs">${outs}</dl>${gal}
+      <div class="case__grid">${rows.map(([h, b]) => `<h3>${h}</h3><div>${b}</div>`).join('')}</div>`;
+    dlg.scrollTop = 0;
+  };
+  let lastFocus = null;
+  const slugFromHash = () => {
+    const h = decodeURIComponent(location.hash);
+    const m = h.match(/^#case-(.+)$/) || h.match(/^#\/work\/(.+)$/);
+    return m && bySlug[m[1]] ? m[1] : null;
+  };
+  const openFromHash = () => {
+    const s = slugFromHash();
+    if (!s) { if (dlg.open) dlg.close(); return; }
+    fill(bySlug[s]);
+    if (!dlg.open) { lastFocus = document.activeElement; dlg.showModal(); $('#case-close').focus(); }
+  };
+  addEventListener('hashchange', openFromHash);
+  openFromHash();
+  const shut = () => dlg.close();
+  $('#case-close').addEventListener('click', shut);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) shut(); });
+  dlg.addEventListener('close', () => {
+    if (slugFromHash()) history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  });
+  // Clicking a case link while the hash already points at it should reopen it.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#case-"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); openFromHash(); }
+  });
 }

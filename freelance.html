@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Vercel Web Analytics -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahesh Chandra Kotapati — Freelance Automation &amp; Dashboards</title>
+  <meta name="description" content="Freelance reporting automation, workflow automation and KPI dashboards. Python, Zapier, Claude and Power BI, built by an analyst who has cut manual reporting by up to 80%." />
+  <meta property="og:title" content="Stop building reports by hand — Mahesh Chandra Kotapati" />
+  <meta property="og:description" content="Freelance reporting automation, workflow automation and KPI dashboards with Python, Zapier, Claude and Power BI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abouttmaheshk.vercel.app/freelance.html" />
+  <meta property="og:image" content="https://abouttmaheshk.vercel.app/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232146e0'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f6f2ea' font-family='Georgia' font-style='italic'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #f6f2ea; --paper: #fbf9f4; --ink: #1b1c1f; --cobalt: #2146e0; --muted: #5d5f66; --line: rgba(27,28,31,.16);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 52px); }
+    .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; margin: 0; }
+    h1 { font-size: clamp(2.9rem, 7vw, 6rem); line-height: .95; }
+    h2 { font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: .98; }
+    h3 { font-size: 1.75rem; line-height: 1.08; }
+    em { font-style: italic; color: var(--cobalt); }
+    section { padding: clamp(64px, 8vw, 120px) 0; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 12px; top: 12px; background: var(--ink); color: var(--ivory); padding: 8px 12px; z-index: 20; }
+
+    /* nav */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(246,242,234,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+    .brand { font-family: var(--serif); font-size: clamp(1.05rem, 4.2vw, 1.3rem); text-decoration: none; white-space: nowrap; }
+    .brand i { color: var(--cobalt); }
+    .nav nav { display: flex; align-items: center; gap: 26px; font-size: 14px; }
+    .nav nav a { text-decoration: none; }
+    .nav nav a:hover { color: var(--cobalt); }
+    .nav nav a.hide { display: none; }
+    @media (min-width: 820px) { .nav nav a.hide { display: inline; } }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 14px 20px; border: 1px solid var(--ink); background: var(--cobalt); color: #fff; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
+    .btn.ghost:hover { background: var(--ink); color: var(--ivory); transform: none; }
+    .btn.small { white-space: nowrap; padding: 9px 14px; font-size: 11.5px; box-shadow: 3px 3px 0 var(--ink); }
+
+    /* hero */
+    .hero { padding-top: clamp(48px, 6vw, 88px); }
+    .hero-grid { display: grid; gap: clamp(36px, 5vw, 72px); align-items: center; }
+    @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+    .hero p.lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 34rem; margin: 26px 0 0; color: #33353a; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+    .avail { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px rgba(31,157,85,.18); }
+
+    .flow { border: 1px solid var(--ink); background: var(--paper); box-shadow: 10px 10px 0 var(--cobalt); padding: clamp(18px, 2.4vw, 28px); }
+    .flow-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .flow-step { padding: 16px 0; border-bottom: 1px dashed var(--line); }
+    .flow-step:last-child { border-bottom: 0; padding-bottom: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; border: 1px solid var(--ink); padding: 5px 9px; background: var(--ivory); }
+    .chip.blue { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .arrow { font-family: var(--mono); color: var(--cobalt); font-size: 12px; margin-top: 12px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .tile { border: 1px solid var(--ink); padding: 10px 8px 8px; background: #fff; }
+    .tile b { display: block; font-family: var(--sans); font-size: 13px; font-weight: 600; }
+    .tile span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: var(--cobalt); }
+    .bars { display: flex; align-items: flex-end; gap: 3px; height: 26px; margin-top: 8px; }
+    .bars i { flex: 1; background: var(--cobalt); opacity: .85; }
+
+    /* stats band */
+    .band { background: var(--cobalt); color: #fff; padding: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 820px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { padding: 28px 20px; border-right: 1px solid rgba(255,255,255,.25); border-bottom: 1px solid rgba(255,255,255,.25); }
+    .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; }
+    .stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; display: block; margin-top: 10px; }
+
+    /* pains */
+    .two { display: grid; gap: clamp(28px, 4vw, 64px); }
+    @media (min-width: 900px) { .two { grid-template-columns: .8fr 1.2fr; } }
+    .pains { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+    .pains li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+    .pains li span { font-family: var(--mono); font-size: 12px; color: var(--cobalt); padding-top: 5px; }
+
+    /* services */
+    .alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .head { display: grid; gap: 18px; margin-bottom: clamp(32px, 4vw, 56px); }
+    .head p.sub { max-width: 38rem; margin: 0; color: #33353a; }
+    .cards { display: grid; gap: 22px; }
+    @media (min-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    .card { border: 1px solid var(--ink); background: var(--ivory); padding: clamp(22px, 2.6vw, 34px); display: flex; flex-direction: column; }
+    .card .num { font-family: var(--mono); font-size: 12px; color: var(--cobalt); letter-spacing: .1em; }
+    .card h3 { margin-top: 14px; }
+    .card p { margin: 12px 0 0; color: #33353a; }
+    .card ul { margin: 16px 0 0; padding: 0; list-style: none; }
+    .card li { padding: 7px 0 7px 22px; position: relative; font-size: 15.5px; border-top: 1px solid var(--line); }
+    .card li::before { content: "→"; position: absolute; left: 0; color: var(--cobalt); font-family: var(--mono); font-size: 13px; top: 9px; }
+    .card .chips { margin-top: auto; padding-top: 20px; }
+
+    /* proof */
+    .case { display: grid; gap: 14px 40px; padding: 30px 0; border-top: 1px solid var(--ink); }
+    @media (min-width: 900px) { .case { grid-template-columns: 210px 1fr 230px; align-items: start; } }
+    .case .big { font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.4rem); line-height: .9; color: var(--cobalt); }
+    .case .big small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+    .case p { margin: 10px 0 0; color: #33353a; max-width: 40rem; }
+    .case .meta { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.9; }
+    .note { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--muted); margin-top: 26px; }
+
+    /* process */
+    .steps { display: grid; gap: 0; border: 1px solid var(--ink); background: var(--ivory); }
+    @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+    .step { padding: 28px 24px 32px; border-bottom: 1px solid var(--ink); }
+    @media (min-width: 900px) { .step { border-bottom: 0; border-right: 1px solid var(--ink); } .step:last-child { border-right: 0; } }
+    .step:last-child { border-bottom: 0; }
+    .step .n { font-family: var(--serif); font-size: 3rem; line-height: 1; color: var(--cobalt); }
+    .step h3 { font-size: 1.45rem; margin-top: 14px; }
+    .step p { margin: 10px 0 0; font-size: 15.5px; color: #33353a; }
+
+    /* faq */
+    details { border-top: 1px solid var(--ink); padding: 20px 0; }
+    details:last-of-type { border-bottom: 1px solid var(--ink); }
+    summary { cursor: pointer; font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: var(--mono); color: var(--cobalt); }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 12px 0 0; max-width: 46rem; color: #33353a; }
+
+    /* contact */
+    .contact { background: var(--cobalt); color: #fff; }
+    .contact h2 { font-size: clamp(2.8rem, 7vw, 6rem); }
+    .contact em { color: #fff; }
+    .contact .label { color: rgba(255,255,255,.8); }
+    .contact p.lead { max-width: 34rem; font-size: 1.15rem; margin: 24px 0 0; }
+    .contact .btn { background: var(--ivory); color: var(--ink); }
+    .contact .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+    .contact .btn.ghost:hover { background: #fff; color: var(--cobalt); }
+    .ask { margin: 34px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; opacity: .9; }
+    .ask li { padding: 6px 0; }
+    footer { background: var(--cobalt); color: rgba(255,255,255,.8); border-top: 1px solid rgba(255,255,255,.3); font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 22px; padding-bottom: 22px; }
+    footer a { text-decoration: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#services">Skip to services</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Mahesh Chandra <i>Kotapati</i></a>
+      <nav aria-label="Primary">
+        <a class="hide" href="#services">Services</a>
+        <a class="hide" href="#proof">Results</a>
+        <a class="hide" href="#process">Process</a>
+        <a class="hide" href="#faq">FAQ</a>
+        <a class="btn small" href="#contact">Book a free call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="label avail"><span class="dot" aria-hidden="true"></span>Available for freelance projects</p>
+          <h1>Stop building reports <em>by hand.</em></h1>
+          <p class="lead">I connect your finance, CRM and spreadsheet data, automate the repetitive steps with Python, Zapier and AI, and deliver dashboards that update themselves — so your team gets its hours back.</p>
+          <div class="cta-row">
+            <a class="btn" href="#contact">Book a free 20-min call →</a>
+            <a class="btn ghost" href="#proof">See results</a>
+          </div>
+        </div>
+        <div class="flow" role="img" aria-label="Diagram: data sources flow through Python and Zapier automation into a Power BI dashboard that refreshes daily">
+          <div class="flow-head"><p class="label">How a typical build works</p><p class="label">Illustrative</p></div>
+          <div class="flow-step">
+            <p class="label">01 Your sources</p>
+            <div class="chips"><span class="chip">Zoho Books</span><span class="chip">CRM</span><span class="chip">Excel / Sheets</span><span class="chip">Internal portal</span></div>
+            <p class="arrow">↓ pulled automatically</p>
+          </div>
+          <div class="flow-step">
+            <p class="label">02 Automation</p>
+            <div class="chips"><span class="chip blue">Python</span><span class="chip blue">Zapier</span><span class="chip blue">Claude</span></div>
+            <p class="arrow">↓ cleaned, joined, scheduled</p>
+          </div>
+          <div class="flow-step">
+            <p class="label">03 A dashboard that refreshes itself</p>
+            <div class="tiles">
+              <div class="tile"><b>Sales</b><span>DAILY</span><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:80%"></i></div></div>
+              <div class="tile"><b>Revenue</b><span>DAILY</span><div class="bars"><i style="height:35%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:95%"></i></div></div>
+              <div class="tile"><b>Profit</b><span>DAILY</span><div class="bars"><i style="height:50%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:85%"></i></div></div>
+              <div class="tile"><b>Team</b><span>DAILY</span><div class="bars"><i style="height:60%"></i><i style="height:65%"></i><i style="height:62%"></i><i style="height:78%"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Results delivered in previous roles">
+      <div class="wrap stats">
+        <div class="stat"><b>−80%</b><span>Manual reporting, KCP Industries</span></div>
+        <div class="stat"><b>≈50%</b><span>Less dashboard-building time</span></div>
+        <div class="stat"><b>≈20%</b><span>Less daily reporting time</span></div>
+        <div class="stat"><b>3+ yrs</b><span>Analytics &amp; operations</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two">
+        <div>
+          <p class="label">(01) Sound familiar?</p>
+          <h2 style="margin-top:18px">The work nobody <em>should</em> be doing.</h2>
+        </div>
+        <ul class="pains">
+          <li><span>01</span>Someone spends every morning copying numbers from one system into a spreadsheet.</li>
+          <li><span>02</span>Finance, sales and operations each have their own version of the numbers.</li>
+          <li><span>03</span>The monthly report takes days, and it is out of date the moment it is sent.</li>
+          <li><span>04</span>Leads, invoices or follow-ups slip because the hand-off between tools is manual.</li>
+          <li><span>05</span>You know AI could help, but nobody has time to work out where.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" class="alt">
+      <div class="wrap">
+        <div class="head">
+          <p class="label">(02) Services</p>
+          <h2>Four things I <em>build.</em></h2>
+          <p class="sub">Every project is fixed-scope and fixed-price, agreed before work starts. You own everything I build.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="num">01 — REPORTING AUTOMATION</span>
+            <h3>Reports that build themselves</h3>
+            <p>Daily, weekly or monthly reports pulled straight from your systems, with no copy-paste in between.</p>
+            <ul><li>Scheduled data pulls from finance, CRM and sheets</li><li>Cleaning and joining done in code, not by hand</li><li>Delivered to a dashboard, email or shared folder</li></ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Zapier</span><span class="chip">Zoho Books</span><span class="chip">SQL</span></div>
+          </article>
+          <article class="card">
+            <span class="num">02 — WORKFLOW AUTOMATION</span>
+            <h3>Tools that talk to each other</h3>
+            <p>The hand-offs between your apps — form to CRM, invoice to tracker, alert to the right person — made automatic.</p>
+            <ul><li>Process mapped first, so we automate the right steps</li><li>Zapier for speed, Python where it needs more</li><li>Error alerts so failures never go unnoticed</li></ul>
+            <div class="chips"><span class="chip">Zapier</span><span class="chip">Python</span><span class="chip">No-code / low-code</span></div>
+          </article>
+          <article class="card">
+            <span class="num">03 — DASHBOARDS &amp; KPIs</span>
+            <h3>One version of the numbers</h3>
+            <p>CRM, ERP and finance data joined into one model, with a dashboard built for the decisions you actually make.</p>
+            <ul><li>KPI definitions agreed with you up front</li><li>Data model that stays correct as you grow</li><li>Executive view plus drill-downs for each team</li></ul>
+            <div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Zoho Analytics</span><span class="chip">Excel</span></div>
+          </article>
+          <article class="card">
+            <span class="num">04 — AI-BUILT INTERNAL TOOLS</span>
+            <h3>Small tools, built fast</h3>
+            <p>Internal portals, simple websites and documented procedures, built with Claude and ChatGPT in days instead of months.</p>
+            <ul><li>Internal portals and report generators</li><li>Business websites and landing pages</li><li>SOPs your team can follow without me</li></ul>
+            <div class="chips"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">HTML / JS</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="head">
+          <p class="label">(03) Results</p>
+          <h2>Proof, <em>not promises.</em></h2>
+          <p class="sub">Outcomes from systems I built in full-time roles. The same methods are what I bring to freelance projects.</p>
+        </div>
+
+        <div class="case">
+          <div class="big">≈20%<small>less reporting time<br>≈50% less visual-building time</small></div>
+          <div><h3>Daily business reporting, automated</h3><p>Sales, revenue, profit and employee reporting was assembled by hand every day. I connected Zoho Books and internal portals to Power BI using Python and Zapier, so the numbers arrive without anyone compiling them.</p></div>
+          <div class="meta">B2B credit intelligence<br>Python · Zapier · Power BI<br>Zoho Books</div>
+        </div>
+        <div class="case">
+          <div class="big">−80%<small>manual reporting<br>Best Data-Driven Strategy award</small></div>
+          <div><h3>Four spreadsheets replaced by one reporting system</h3><p>Inventory, warehouse, dispatch and production were tracked in separate copy-paste sheets. I built SQL-based KPI reporting that replaced them and supported executive month-end planning.</p></div>
+          <div class="meta">Manufacturing<br>SQL · KPI reporting · MIS</div>
+        </div>
+        <div class="case">
+          <div class="big">3 → 1<small>data sources in one model<br>7-page benchmarking dashboard</small></div>
+          <div><h3>An executive KPI platform for CEO decisions</h3><p>CRM, ERP and finance data joined into a single data model, with a Power BI platform on top built around the decisions the CEO makes each week.</p></div>
+          <div class="meta">B2B credit intelligence<br>Power BI · Data modelling<br>Zoho Analytics</div>
+        </div>
+        <div class="case">
+          <div class="big">2<small>tools shipped with Claude<br>plus SOPs for the team</small></div>
+          <div><h3>An internal portal and a website, built with AI</h3><p>An internal credit-report portal and a company website built with Claude, tested on sample data to keep real company data secure, and handed over with written procedures.</p></div>
+          <div class="meta">Internal tools<br>Claude · ChatGPT</div>
+        </div>
+        <p class="note">Company figures are confidential, so results are shown as percentages. <a href="index.html#work">See the full portfolio and case studies →</a></p>
+      </div>
+    </section>
+
+    <section id="process" class="alt">
+      <div class="wrap">
+        <div class="head">
+          <p class="label">(04) Process</p>
+          <h2>How we'll <em>work.</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Free call</h3><p>Twenty minutes. You show me the manual work; I tell you honestly whether it is worth automating.</p></div>
+          <div class="step"><div class="n">2</div><h3>Map &amp; quote</h3><p>I map the process and send a fixed scope, price and timeline. No hourly surprises.</p></div>
+          <div class="step"><div class="n">3</div><h3>Build</h3><p>I build and test on sample data first, with regular updates, then connect it to your live systems with you.</p></div>
+          <div class="step"><div class="n">4</div><h3>Handover</h3><p>You get the working system, a written SOP and a walkthrough, plus support after launch.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap two">
+        <div>
+          <p class="label">(05) About</p>
+          <h2 style="margin-top:18px">An analyst who has <em>run</em> the operations.</h2>
+        </div>
+        <div>
+          <p style="margin-top:0;font-size:1.15rem">I'm Mahesh. I have spent 3+ years in analytics and business operations, most recently in a founder's office, working across sales, finance, operations and HR teams.</p>
+          <p>That matters for automation: I understand the process behind the report before I touch the tools, so what I build fits how your business actually runs. I hold an MS in Analytics from Saint Louis University.</p>
+          <div class="chips" style="margin-top:22px"><span class="chip">Python</span><span class="chip">Zapier</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Zoho Books</span><span class="chip">Zoho Analytics</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="wrap two">
+        <div>
+          <p class="label">(06) FAQ</p>
+          <h2 style="margin-top:18px">Before you <em>ask.</em></h2>
+        </div>
+        <div>
+          <details open><summary>How do you price projects?</summary><p>Fixed price per project, agreed before I start. After the free call you get a written scope with the price and timeline, and nothing is billed until you approve it.</p></details>
+          <details><summary>Is my data safe?</summary><p>I build and test with sample data wherever possible, work inside your own accounts rather than copying data out, and I am happy to sign an NDA before seeing anything.</p></details>
+          <details><summary>We don't use Zoho or Power BI. Can you still help?</summary><p>Usually yes. The method is the same across tools: most finance, CRM and spreadsheet systems can be connected through Zapier, an API or a scheduled export. If your stack is a poor fit, I will say so on the first call.</p></details>
+          <details><summary>What happens after handover?</summary><p>Everything is yours: the automations, the dashboards and the documentation. You get a written SOP and a walkthrough so your team can run it without me, and I stay available for fixes and changes.</p></details>
+          <details><summary>Where are you based?</summary><p>India (IST). I work with clients in any time zone and overlap with US, UK, Gulf and Australian business hours for calls.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p class="label">(07) Contact</p>
+        <h2 style="margin-top:18px">Have a report you <em>dread</em> building?</h2>
+        <p class="lead">Tell me what it is and which tools it touches. I'll reply within one working day with whether I can automate it and how.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:maheshjobspace@gmail.com?subject=Freelance%20project%20%E2%80%94%20automation&body=Hi%20Mahesh%2C%0A%0AThe%20manual%20task%20we%20want%20to%20automate%3A%0A%0ATools%20involved%3A%0A%0AHow%20often%20it%20is%20done%20and%20how%20long%20it%20takes%3A%0A">Email me your problem →</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/maheshchandra7" target="_blank" rel="noopener">Message on LinkedIn</a>
+        </div>
+        <ul class="ask">
+          <li>→ maheshjobspace@gmail.com</li>
+          <li>→ Free 20-minute call · fixed-price quote · NDA on request</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><span>© 2026 Mahesh Chandra Kotapati</span><span><a href="index.html">Full portfolio</a> · <a href="#top">Back to top ↑</a></span></div>
+  </footer>
+</body>
+</html>

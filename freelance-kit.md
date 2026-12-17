@@ -18,23 +18,27 @@ Everything here uses only results already on the public portfolio.
 **Overview:**
 Is someone on your team still copying numbers into a spreadsheet every morning? I can make that report build itself.
 
-I am an analyst with an MS in Analytics and 3+ years in analytics and business operations. I connect finance, CRM and spreadsheet data, automate the manual steps with Python and Zapier, and deliver dashboards in Power BI, Tableau or Zoho Analytics that refresh automatically.
+I am an analyst with an MS in Analytics and 3+ years in analytics and business operations. I connect finance, CRM and spreadsheet data, automate the manual steps with Python and Zapier, and deliver dashboards in Power BI, Tableau or Zoho Analytics that refresh automatically. I also do forecasting, financial models, A/B test and funnel analysis, data stories and investor decks.
 
 What I have delivered:
 - 80% less manual reporting by replacing copy-paste spreadsheets with SQL KPI reporting
 - Daily sales, revenue and profit reporting automated from Zoho Books into Power BI
 - An executive KPI platform joining CRM, ERP and finance data in one model
+- 22% better fulfilment efficiency from A/B experiments, plus demand-forecasting and capacity models (18% better utilisation, 15% lower variable costs)
 
 How I work: a short call to understand the process, a fixed scope and price, a build tested on sample data, then handover with written documentation so you are never dependent on me.
 
 Send me the report or workflow that eats the most time and I will tell you how I would automate it.
 
-**Skills to add:** Power BI, Zapier, Python, Data Visualization, Automation, Dashboard, SQL, Zoho Books, Tableau, Microsoft Excel, Business Intelligence, Data Analysis, Claude, ChatGPT, API Integration.
+**Skills to add:** Power BI, Zapier, Python, Data Visualization, Automation, Dashboard, SQL, Zoho Books, Tableau, Microsoft Excel, Business Intelligence, Data Analysis, Claude, ChatGPT, API Integration, Forecasting, Financial Modeling, A/B Testing, Data Storytelling, Presentations, Canva.
 
 **Project Catalog offers (start with these three):**
 1. "I will automate one recurring report (Excel/Sheets/Zoho) so it updates itself"
 2. "I will build a Power BI KPI dashboard from your finance and sales data"
 3. "I will connect two business apps with a Zapier or Python automation"
+4. "I will build a demand or revenue forecast model in Excel or Python"
+5. "I will analyse your funnel, cohorts or A/B test results in SQL and write up what to do"
+6. "I will turn your data into a clear presentation or investor deck"
 
 ## 4. Fiverr gig titles
 
@@ -42,6 +46,9 @@ Send me the report or workflow that eats the most time and I will tell you how I
 - I will build an interactive Power BI dashboard for your business KPIs
 - I will set up Zapier workflows to automate your business processes
 - I will connect Zoho Books to Power BI with automated daily refresh
+- I will build a forecasting or financial model for your business in Excel or Python
+- I will analyse your A/B test, funnel or cohort data with SQL
+- I will turn your data into a clean presentation or investor deck
 
 ## 5. Starting prices (my suggestion — adjust freely)
 
@@ -51,6 +58,9 @@ Send me the report or workflow that eats the most time and I will tell you how I
 | One Zapier workflow | $150–300 | Good first review-builder |
 | One automated report | $300–600 | Depends on number of sources |
 | KPI dashboard (1 model, 3–5 pages) | $500–1,200 | |
+| Forecast or financial model | $300–800 | |
+| Funnel / cohort / A/B analysis with write-up | $250–600 | |
+| Data-story deck (10–20 slides) | $200–500 | |
 | Monthly support retainer | $150–400 / month | This is the recurring income |
 | Upwork hourly | $20–30 to start | Raise after the first 3–5 reviews |
 

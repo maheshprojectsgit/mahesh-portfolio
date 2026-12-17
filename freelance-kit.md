@@ -11,31 +11,6 @@ Everything here uses only results already on the public portfolio.
 
 **Link to send:** https://abouttmaheshk.vercel.app/freelance.html
 
-## 2. LinkedIn
-
-**Headline (220 chars max):**
-Reporting & Workflow Automation | I turn manual reports into self-updating dashboards | Python · Zapier · Claude · Power BI | Cut manual reporting by up to 80%
-
-**About:**
-Most teams I meet have someone who spends every morning copying numbers between systems. I remove that work.
-
-I connect finance, CRM and spreadsheet data, automate the repetitive steps with Python, Zapier and AI, and deliver dashboards that refresh on their own.
-
-Results from systems I have built:
-• Cut manual reporting by 80% by replacing four copy-paste spreadsheets with SQL KPI reporting (Best Data-Driven Strategy award)
-• Automated daily sales, revenue and profit reporting from Zoho Books into Power BI: about 20% less reporting time, about 50% less dashboard-building time
-• Joined CRM, ERP and finance data into one model behind an executive KPI platform
-• Built an internal portal and a company website with Claude
-
-What I take on as freelance projects:
-→ Reporting automation → Workflow automation (Zapier / Python) → Power BI, Tableau and Zoho dashboards → Small AI-built internal tools
-
-Fixed scope, fixed price, and a written SOP at handover. Message me with the report you dread building.
-
-**Services section (add via "Open to → Providing services"):** Business Analytics, Data Reporting, Automation consulting (listed under IT Consulting), Web Design.
-
-**Featured section:** pin the freelance page, then the main portfolio.
-
 ## 3. Upwork
 
 **Title:** Reporting Automation & Power BI Dashboards | Python, Zapier, Zoho
@@ -81,7 +56,7 @@ Send me the report or workflow that eats the most time and I will tell you how I
 
 Price low for the first three clients to get reviews, then raise by 25–30%.
 
-## 6. Cold outreach message (LinkedIn or email)
+## 6. Cold outreach message (email)
 
 Subject: the [weekly sales report] at [Company]
 
@@ -100,7 +75,7 @@ https://abouttmaheshk.vercel.app/freelance.html
 
 Hi [Name],
 
-You need [restate their problem in one line]. I have built this before: [closest matching result from section 2].
+You need [restate their problem in one line]. I have built this before: [closest matching result from the Upwork overview].
 
 How I would do it:
 1. [Step specific to their tools]
@@ -115,9 +90,8 @@ Mahesh
 
 ## 8. First two weeks
 
-- Day 1: merge the freelance page; update LinkedIn headline, About, Services and Featured.
+- Day 1: do not post about this on LinkedIn or any profile your employer can see.
 - Day 2: create the Upwork profile and the three Project Catalog offers.
-- Day 3: post the first LinkedIn post, a before/after of one automation (process diagram, no company data).
-- Days 4–14: send 10 Upwork proposals and 10 outreach messages a day; post on LinkedIn twice a week.
+- Days 3–14: send 10 Upwork proposals and 10 outreach emails a day.
 - Record a 60–90 second screen recording of one automation running on sample data. It converts better than any text.
 - Ask the first client for a review and a two-line testimonial, and add it to the page.

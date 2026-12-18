@@ -18,823 +18,404 @@
 <meta property="og:image:alt" content="Mahesh Chandra Kotapati — General Manager, Founder's Office" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#ffffff" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='20' r='8' fill='%23ff7a1a'/%3E%3Crect y='20' width='32' height='12' fill='%23000'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='16' cy='22' r='10' fill='%23ffd23f' stroke='%23111' stroke-width='2'/%3E%3Crect y='22' width='32' height='10' fill='%23fff'/%3E%3Cpath d='M2 22h28' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js');</script>
 <style>
-:root{
-  --paper:#ffffff;
-  --ink:#000000;
-  --soft:#5f5f66;
-  --line:#e9e9e4;
-  --mist:#f6f6f3;
-  --sun:#ff7a1a;
-  --ember:#ff4b2b;
-  --gold:#ffc21a;
-  --dawn:#ffe3d1;
-  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --wrap:1200px;
-  --pad:clamp(20px,4vw,40px);
-  --r-lg:28px; --r-md:18px; --r-sm:10px;
-}
+:root{--ink:#111;--text:#222;--soft:#555;--line:#dedede;--sun:#ffd23f;--orange:#f5821f;--pen:#1f4fd8;--grid:#e6edf5;
+--serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Segoe Print",cursive;--pad:clamp(20px,4vw,48px)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video,canvas,svg{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3,p,ul,ol,figure{margin:0}
-ul,ol{padding:0;list-style:none}
-:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:6px}
-.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
-.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;z-index:100;text-decoration:none}
+body{margin:0;background:#fff;color:var(--text);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:100}
 .skip:focus{top:12px}
+.defs{position:absolute;width:0;height:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:#000;letter-spacing:-.012em}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.12}
+.hand{font-family:var(--hand);font-weight:600;color:var(--pen)}
 
-/* ---------- type ---------- */
-.display{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:.98}
-h2.display{font-size:clamp(38px,5.6vw,76px)}
-.lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:56ch}
-.kicker{font-size:14px;font-weight:500;color:var(--soft);display:inline-flex;align-items:center;gap:10px}
-.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.stuck{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font:500 21px/1 var(--serif);color:#000;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav nav a{font-size:16px;text-decoration:none;color:var(--text)}
+.nav nav a:hover{text-decoration:underline}
+.nav nav a.cv{font-weight:600;border:1.5px solid #000;padding:7px 16px;border-radius:6px;color:#000}
+.nav nav a.cv:hover{background:#000;color:#fff;text-decoration:none}
+.menu-btn{display:none;font:600 16px var(--sans);background:none;border:1.5px solid #000;border-radius:6px;padding:7px 14px;cursor:pointer}
+@media (max-width:820px){.menu-btn{display:block}.nav nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--pad) 16px}.nav nav.open{display:flex}.nav nav a{padding:11px 0;font-size:18px}.nav nav a.cv{margin-top:8px}}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:1px solid var(--ink);transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;white-space:nowrap}
-.btn-solid{background:var(--ink);color:#fff}
-.btn-solid:hover{box-shadow:0 10px 30px -8px rgba(255,90,31,.65);transform:translateY(-2px)}
-.btn-line{background:rgba(255,255,255,.7);color:var(--ink);border-color:var(--line);backdrop-filter:blur(8px)}
-.btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
-.btn-text{border-color:transparent;padding:0 8px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--sun);text-decoration-thickness:2px}
-.btn-text:hover{text-decoration-color:var(--ink)}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:-340px;width:900px;height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,210,63,.42),rgba(255,190,90,.16) 55%,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100svh - 64px);padding-block:clamp(20px,4vh,48px) clamp(96px,15vh,140px)}
+.hello{font-size:30px;line-height:1;display:inline-block;transform:rotate(-3deg);margin-bottom:10px}
+.hero h1{font-size:clamp(38px,min(5.3vw,9.4vh),78px);line-height:1.04;max-width:12ch}
+.hero .lede{font-size:clamp(18px,1.5vw,21px);max-width:34em;margin-top:clamp(14px,2.4vh,24px)}
+.role{margin-top:clamp(10px,1.6vh,16px);color:var(--soft);font-size:16.5px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(18px,3vh,30px)}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:6px;font:600 17px var(--sans);text-decoration:none;border:1.5px solid #000;color:#000;background:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sun);color:#000}
+.btn.solid{background:#000;color:#fff}.btn.solid:hover{color:#fff}
+.notice{display:flex;align-items:center;gap:9px;margin-top:clamp(12px,2vh,20px);font-size:16px;color:var(--soft)}
+.notice i{width:9px;height:9px;border-radius:50%;background:#1a9d55;flex:none}
+.film{position:relative;padding-top:clamp(96px,15vh,140px)}
+.sun{position:absolute;left:50%;top:0;height:clamp(100px,15.6vh,146px);width:auto;aspect-ratio:2;transform:translateX(-50%);overflow:visible}
+.sun-in{animation:sunrise 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sunrise{from{transform:translateY(120px)}}
+.rays{transform-origin:200px 200px;animation:sway 7s ease-in-out 2.4s infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.ray{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:drawin .5s ease-out both;animation-delay:calc(1.5s + var(--i)*70ms)}
+@keyframes drawin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.card{position:relative;background:#fff;border:1.5px solid #000;border-radius:6px;padding:10px 10px 12px;box-shadow:7px 8px 0 rgba(0,0,0,.9);transform:rotate(1.2deg)}
+.card video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:2px}
+.card p{font-size:26px;line-height:1.1;padding:10px 6px 0}
+.tape{position:absolute;top:-13px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(255,210,63,.75);transform:rotate(-2deg)}
+.steps{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(18px,3.4vh,34px);display:flex;align-items:center;gap:clamp(8px,1.6vw,22px);border-top:1px solid var(--line);padding-top:clamp(12px,2vh,20px)}
+.steps li{display:flex;flex-direction:column;line-height:1.3}
+.steps b{font:500 clamp(20px,1.9vw,26px)/1.15 var(--serif);color:#000}
+.steps span{font-size:15.5px;color:var(--soft)}
+.harrow{width:clamp(40px,6vw,90px);flex:none}
+.harrow path{stroke-dasharray:1;animation:drawin .7s ease-out 2.2s both}
+.steps li:nth-of-type(4) .harrow path{animation-delay:2.6s}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-bottom:28px}.steps{position:static;flex-wrap:wrap;margin-top:8px}.harrow{width:34px}.film{max-width:520px}}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
-.nav-in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1080px;margin-inline:auto;width:calc(100% - 28px);height:58px;padding:0 8px 0 20px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(0,0,0,.07);box-shadow:0 8px 30px -14px rgba(0,0,0,.18)}
-.brand{font:600 17px/1 var(--display);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand b{font-weight:600}
-.brand i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 50% 60%,var(--gold),var(--sun) 55%,var(--ember));flex:none}
-.nav-links{display:flex;gap:4px}
-.nav-links a{font-size:15px;font-weight:500;text-decoration:none;padding:9px 13px;border-radius:999px;color:#2a2a2e;transition:background .2s}
-.nav-links a:hover{background:rgba(0,0,0,.06)}
-.nav-right{display:flex;align-items:center;gap:6px}
-.nav-cta{height:42px;padding:0 18px;font-size:15px}
-.menu-btn{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
-.menu-btn span,.menu-btn span::before{display:block;width:16px;height:2px;background:var(--ink);border-radius:2px;position:relative}
-.menu-btn span::before{content:"";position:absolute;top:6px;left:0}
-.menu-btn span{top:-3px}
-@media (max-width:860px){
-  .menu-btn{display:inline-flex}
-  .nav-links{position:absolute;top:66px;left:14px;right:14px;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 20px 50px -20px rgba(0,0,0,.25);display:none}
-  .nav-links.open{display:flex}
-  .nav-links a{padding:13px 16px;font-size:17px}
-  .brand span{display:none}
-}
-@media (max-width:420px){.brand{font-size:15px}}
+/* sections */
+.sec{padding-block:clamp(30px,5.4vh,76px);border-top:1px solid var(--line);scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(14px,2.6vh,30px)}
+.sec-head p{color:var(--soft);max-width:36em}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding-top:clamp(240px,27vw,356px);padding-bottom:clamp(48px,6vw,80px);text-align:center;isolation:isolate}
-.hero-glow{position:absolute;inset:0 0 auto 0;height:min(900px,110vh);z-index:-2;background:
-  radial-gradient(60% 46% at 50% 0%,rgba(255,170,60,.5),rgba(255,122,26,.2) 42%,rgba(255,227,209,.12) 64%,transparent 78%),
-  radial-gradient(34% 30% at 22% 4%,rgba(255,75,43,.14),transparent 70%),
-  radial-gradient(34% 30% at 78% 4%,rgba(255,194,26,.2),transparent 70%)}
-.sun-canvas{position:absolute;top:0;left:0;width:100%;height:min(820px,100vh);z-index:-1}
-.status{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.08);backdrop-filter:blur(8px);margin-bottom:26px}
-.status b{font-weight:600}
-.pulse{width:9px;height:9px;border-radius:50%;background:#12b76a;position:relative;flex:none}
-.pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #12b76a;animation:ping 2s ease-out infinite}
-@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-.hero h1{font-size:clamp(44px,7.4vw,108px);max-width:17ch;margin-inline:auto;text-wrap:balance}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.hero h1 .w>span{display:inline-block}
-.js .hero h1 .w>span{transform:translateY(110%);animation:rise .95s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.55s + var(--i)*70ms)}
-@keyframes rise{to{transform:none}}
-.hero .lede{margin:28px auto 0;text-align:center;color:#3c3c42}
-.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
-.js .hero .fade{opacity:0;animation:fadeup .8s ease forwards;animation-delay:var(--d,1.2s)}
-@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.who{margin-top:22px;font-size:14.5px;color:var(--soft)}
-
-/* flow strip */
-.flow{margin-top:clamp(48px,6vw,76px);display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:left;border:1px solid var(--line);border-radius:var(--r-lg);background:rgba(255,255,255,.86);backdrop-filter:blur(10px);padding:10px;box-shadow:0 30px 80px -50px rgba(255,90,31,.55)}
-.flow-step{padding:20px 22px;border-radius:20px;background:var(--mist);height:100%}
-.flow-step small{display:block;font-size:13.5px;color:var(--soft);font-weight:500}
-.flow-step strong{display:block;font:600 clamp(22px,2.4vw,30px)/1.1 var(--display);letter-spacing:-.03em;margin:6px 0 8px}
-.flow-step span{font-size:15px;color:#3c3c42}
-.flow-step:last-child{background:var(--ink);color:#fff}
-.flow-step:last-child small,.flow-step:last-child span{color:rgba(255,255,255,.72)}
-.wire{width:clamp(36px,6vw,84px);height:2px;background:repeating-linear-gradient(90deg,#cfcfc8 0 4px,transparent 4px 9px);position:relative}
-.wire::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 5px rgba(255,122,26,.18);animation:travel 2.4s cubic-bezier(.6,0,.4,1) infinite}
-.wire.b::after{animation-delay:1.2s}
-@keyframes travel{0%{left:-6px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 4px);opacity:0}}
-@media (max-width:760px){
-  .flow{grid-template-columns:1fr;gap:0}
-  .wire{width:2px;height:34px;margin-inline:auto;background:repeating-linear-gradient(180deg,#cfcfc8 0 4px,transparent 4px 9px)}
-  .wire::after{left:-4px;top:0;animation-name:travel-v}
-  @keyframes travel-v{0%{top:-6px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 4px);opacity:0}}
-}
-
-/* ---------- ticker ---------- */
-.ticker{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:#fff}
-.ticker-track{display:flex;width:max-content;animation:slide 46s linear infinite}
-.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
-.ticker ul{display:flex;flex:none}
-.ticker li{display:flex;align-items:baseline;gap:12px;padding:0 34px;border-right:1px solid var(--line);white-space:nowrap}
-.ticker b{font:600 clamp(30px,3.4vw,46px)/1 var(--display);letter-spacing:-.04em}
-.ticker span{font-size:15px;color:var(--soft)}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* ---------- sections ---------- */
-.section{padding-block:clamp(72px,10vw,140px)}
-.head{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
-.head.split{grid-template-columns:1.2fr 1fr;align-items:end;gap:40px}
-@media (max-width:860px){.head.split{grid-template-columns:1fr}}
-
-/* intro video */
-.intro{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:center}
-.intro h2{font-size:clamp(34px,4.4vw,60px)}
-.intro p{margin-top:18px;color:var(--soft);max-width:38ch}
-.frame{position:relative;border-radius:var(--r-lg);padding:8px;background:linear-gradient(140deg,var(--gold),var(--sun) 45%,var(--ember));box-shadow:0 40px 90px -40px rgba(255,90,31,.7)}
-.frame video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:21px;background:#000}
-@media (max-width:860px){.intro{grid-template-columns:1fr}}
+.res{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid #000}
+.res div{padding:clamp(16px,2.6vh,26px) 20px clamp(16px,2.6vh,26px) 0;border-bottom:1px solid var(--line)}
+.res dt{font:500 clamp(38px,4.4vw,60px)/1 var(--serif);color:#000;letter-spacing:-.02em}
+.res dd{margin-top:8px;font-size:17px;max-width:20ch}
+.res div:first-child dt{background:linear-gradient(transparent 62%,var(--sun) 62%);display:inline-block}
+@media (max-width:760px){.res{grid-template-columns:repeat(2,1fr)}}
 
 /* work */
-.feature{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;background:#fff}
-.feature-copy{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:16px}
-.feature-art{background:var(--mist);border-left:1px solid var(--line);padding:clamp(16px,2.4vw,32px);display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
-.diagram-scroll{overflow-x:auto}
-.diagram{min-width:560px;width:100%;height:auto}
-.diagram .box{fill:#fff;stroke:#dcdcd5}
-.diagram .box.dark{fill:#000;stroke:#000}
-.diagram text{font-family:var(--body);font-size:15px;font-weight:600;fill:#000}
-.diagram text.sub{font-size:11.5px;font-weight:500;fill:#77777d}
-.diagram .dark-t{fill:#fff}
-.diagram .dark-s{fill:rgba(255,255,255,.7)}
-.diagram .track{fill:none;stroke:#d8d8d1;stroke-width:1.5}
-.diagram .cur{fill:none;stroke:var(--sun);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 22;animation:dash 1.6s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-48}}
-.art-note{font-size:14px;color:var(--soft)}
-.art-note b{color:var(--ink);font-weight:600}
-.meta{font-size:14.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 14px}
-.meta b{color:var(--ink);font-weight:600}
-.card h3,.feature h3{font:600 clamp(24px,2.6vw,34px)/1.08 var(--display);letter-spacing:-.03em}
-.feature h3{font-size:clamp(28px,3.4vw,44px)}
-.desc{color:#3c3c42;font-size:16.5px}
-.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
-.stats div{display:flex;flex-direction:column}
-.stats b{font:600 clamp(26px,2.6vw,34px)/1.05 var(--display);letter-spacing:-.04em}
-.stats span{font-size:13.5px;color:var(--soft);max-width:22ch}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags li{font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--mist);border:1px solid var(--line)}
-.more{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px 20px}
-.more a{font-weight:600;font-size:15.5px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.more a svg{transition:transform .25s ease}
-.more a:hover svg{transform:translate(3px,-3px)}
-.more a span{border-bottom:2px solid var(--sun)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
-.card{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,transform .25s}
-.card:hover{border-color:#cfcfc8;box-shadow:0 30px 70px -45px rgba(255,90,31,.6);transform:translateY(-3px)}
-.card figure{aspect-ratio:16/9;overflow:hidden;background:var(--mist);position:relative}
-.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.card:hover figure img{transform:scale(1.045)}
-.card figure.top img{object-position:top}
-.card figcaption{position:absolute;left:14px;bottom:14px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.92);padding:5px 10px;border-radius:999px}
-.card-body{padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:14px;flex:1}
-.aside{font-size:15px;color:#3c3c42;padding:14px 16px;border-radius:var(--r-sm);background:var(--mist)}
-.aside b{font-weight:600}
-@media (min-width:901px){.grid .card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.grid .card:last-child:nth-child(odd) .viz{flex:0 0 50%;aspect-ratio:auto;display:flex;align-items:center}.grid .card:last-child:nth-child(odd) .card-body{justify-content:center}}
-@media (max-width:900px){.feature{grid-template-columns:1fr}.feature-art{border-left:0;border-top:1px solid var(--line)}.grid{grid-template-columns:1fr}}
+.work{display:grid;grid-template-columns:290px 1fr;gap:clamp(20px,3vw,44px);align-items:start}
+.plist{display:flex;flex-direction:column;border-top:1.5px solid #000}
+.plist button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:clamp(5px,.9vh,9px) 10px clamp(5px,.9vh,9px) 0;border-bottom:1px solid var(--line);line-height:1.3}
+.plist b{font:500 18px/1.22 var(--serif);color:#000}
+.plist span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plist button:hover b{text-decoration:underline}
+.plist button[aria-selected=true] b{background:linear-gradient(transparent 58%,var(--sun) 58%)}
+.plist button:focus-visible{outline:3px solid var(--pen);outline-offset:-3px}
+html:not(.js) .plist{display:none}
+.js .panel:not(.on){display:none}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(20px,2.6vw,40px);align-items:start}
+html:not(.js) .panel{margin-bottom:56px}
+.meta{font-size:15.5px;color:var(--soft)}
+.panel h3{font-size:clamp(26px,2.5vw,34px);line-height:1.12;margin:4px 0 12px}
+.p-text p{font-size:17px;line-height:1.55}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0}
+.stats dt{font:500 32px/1 var(--serif);color:#000}
+.stats dd{font-size:15px;color:var(--soft);max-width:19ch;line-height:1.3;margin-top:4px}
+.p-text .extra,.p-text .tools{font-size:16px;color:var(--text);margin-top:8px}
+.p-text b{font-weight:600;color:#000}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
+.links a{font-weight:600;color:#000;display:inline-flex;align-items:center;gap:6px}
+.links a:hover{color:var(--pen)}
+.viz{border:1.5px solid #000;border-radius:6px;padding:14px;background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px}
+.viz svg{width:100%;height:auto}
+.photo{border:1.5px solid #000;border-radius:6px;padding:8px;background:#fff;box-shadow:6px 7px 0 rgba(0,0,0,.9);transform:rotate(.6deg)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.photo.top img{object-position:top}
+.viz text{font:600 16px var(--sans);fill:#111}
+.viz text.sm{font-size:15px;font-weight:500}.viz text.g{fill:#555}
+.viz text.w{fill:#fff}
+.viz text.num{font:500 24px var(--serif)}
+.viz text.hand{font:600 23px var(--hand);fill:var(--pen)}
+.viz .bx{fill:#fff;stroke:#111;stroke-width:1.8}
+.viz .bx.ink{fill:#111}
+.viz .fl{fill:none;stroke:#111;stroke-width:1.8;stroke-dasharray:5 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.bar,.hbar,.shrink{transform-box:fill-box}
+.bar.up{transform-origin:bottom}.bar.dn{transform-origin:top}.hbar,.shrink{transform-origin:left}
+.panel.on .bar{animation:growY .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.1s)}
+.panel.on .hbar{animation:growX .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.08s)}
+.shrink{transform:scaleX(.2)}
+.panel.on .shrink{animation:shrinkX 1.6s cubic-bezier(.4,0,.2,1) .3s both}
+@keyframes growY{from{transform:scaleY(0)}}@keyframes growX{from{transform:scaleX(0)}}@keyframes shrinkX{from{transform:scaleX(1)}to{transform:scaleX(.2)}}
+.draw{stroke-dasharray:1}
+.panel.on .draw{animation:drawin 1.8s ease-out both}
+.runner{animation:run 4.5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes run{0%{transform:translateX(0)}90%,100%{transform:translateX(440px)}}
+@media (max-height:800px) and (min-width:1001px){.photo img{aspect-ratio:3/2}.p-text p{font-size:16.5px}.stats{margin:10px 0}}
+@media (max-width:1000px){.work{grid-template-columns:1fr}.plist{flex-direction:row;overflow-x:auto;border-top:0;gap:8px;padding-bottom:6px}.plist button{flex:none;width:auto;max-width:240px;border:1.5px solid var(--line);border-radius:6px;padding:9px 12px}.plist button[aria-selected=true]{border-color:#000}.plist span{display:none}.panel{grid-template-columns:1fr}}
 
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
-.about-text p{font-size:clamp(18px,1.7vw,22px);line-height:1.5}
-.about-text p+p{margin-top:20px;color:#3c3c42}
-.now{margin-top:28px;display:inline-flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:var(--r-md);border:1px solid var(--line)}
-.now small{font-size:13.5px;color:var(--soft);display:flex;align-items:center;gap:8px}
-.now b{font:600 20px/1.2 var(--display);letter-spacing:-.02em}
-.now span{font-size:14.5px;color:var(--soft)}
-@media (max-width:860px){.about{grid-template-columns:1fr}}
-
-/* capabilities */
-.band{background:var(--ink);color:#fff;isolation:isolate;border-radius:clamp(24px,4vw,48px);margin-inline:clamp(8px,1.6vw,20px);position:relative;overflow:hidden}
-.band .lede{color:rgba(255,255,255,.66)}
-.band .kicker{color:rgba(255,255,255,.66)}
-.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-lg);overflow:hidden}
-.cap{background:var(--ink);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:14px;transition:background .3s}
-.cap:hover{background:#121212}
-.cap small{font-size:14px;color:var(--sun);font-weight:600}
-.cap h3{font:600 clamp(24px,2.7vw,36px)/1.08 var(--display);letter-spacing:-.03em;max-width:16ch}
-.cap .tags li{background:transparent;border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.86)}
-@media (max-width:760px){.caps{grid-template-columns:1fr}}
-
-/* experience */
-.xp li{display:grid;grid-template-columns:200px 1fr 1.4fr;gap:10px 32px;padding:28px 0;border-top:1px solid var(--line);align-items:start}
-.xp li:last-child{border-bottom:1px solid var(--line)}
-.xp time{font-size:14.5px;color:var(--soft);padding-top:6px}
-.xp h3{font:600 clamp(22px,2.2vw,28px)/1.1 var(--display);letter-spacing:-.03em}
-.xp .role{font-size:15.5px;color:var(--soft);margin-top:4px}
-.xp ul{display:grid;gap:8px}
-.xp ul li{display:block;padding:0 0 0 18px;border:0;position:relative;color:#3c3c42;font-size:16px}
-.xp ul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sun)}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
-.edu div{padding:24px 26px;border-radius:var(--r-md);background:var(--mist);border:1px solid var(--line)}
-.edu small{font-size:14px;color:var(--soft)}
-.edu h3{font:600 26px/1.1 var(--display);letter-spacing:-.03em;margin:6px 0}
-.edu p{font-size:15.5px;color:#3c3c42}
-@media (max-width:860px){.xp li{grid-template-columns:1fr}.xp time{padding:0}.edu{grid-template-columns:1fr}}
+/* about / caps / xp */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px)}
+.about p+p{margin-top:14px}
+.now{margin-top:18px;font-size:17px}.now b{color:#000;font-weight:600}
+.now .hand{font-size:25px;display:block;line-height:1.1}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,36px);border-top:1.5px solid #000;padding-top:clamp(16px,2.6vh,26px)}
+.cap-k{font-size:15.5px;color:var(--soft)}
+.caps h3{font-size:clamp(21px,1.9vw,26px);line-height:1.18;margin:6px 0 10px}
+.caps p:last-child{font-size:16.5px;line-height:1.5}
+.xp{border-top:1.5px solid #000}
+.xp>li{display:grid;grid-template-columns:190px 270px 1fr;gap:6px 28px;padding:clamp(7px,1.3vh,15px) 0;border-bottom:1px solid var(--line);align-items:start}
+.xp time{font-size:15.5px;color:var(--soft);padding-top:4px}
+.xp h3{font-size:22px;line-height:1.2}
+.xp div p{font-size:15.5px;color:var(--soft);line-height:1.35}
+.xp ul li{font-size:16.5px;line-height:1.45;padding-left:16px;position:relative}
+.xp ul li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.edu{display:flex;flex-wrap:wrap;gap:10px 56px;margin-top:clamp(14px,2.4vh,22px);font-size:17px}
+.edu b{color:#000;font-weight:600}
+@media (max-width:900px){.about{grid-template-columns:1fr}.caps{grid-template-columns:1fr 1fr}.xp>li{grid-template-columns:1fr}}
+@media (max-width:520px){.caps{grid-template-columns:1fr}}
 
 /* contact */
-.contact{position:relative;text-align:center;padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(240px,30vw,400px);isolation:isolate;overflow:hidden}
-.contact h2{font-size:clamp(44px,8vw,116px);max-width:12ch;margin-inline:auto;text-wrap:balance}
-.contact .lede{margin:24px auto 0}
-.contact-glow{position:absolute;inset:auto 0 0 0;height:720px;z-index:-2;background:radial-gradient(60% 52% at 50% 100%,rgba(255,170,60,.5),rgba(255,122,26,.2) 42%,rgba(255,227,209,.12) 64%,transparent 78%)}
-.contact .sun-canvas{top:auto;bottom:0;height:640px}
-.mail{display:inline-block;margin-top:34px;font:600 clamp(20px,3vw,36px)/1.2 var(--display);letter-spacing:-.03em;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
-.mail:hover{text-decoration-color:var(--ink)}
-.foot{border-top:1px solid var(--line);padding:22px 0;font-size:14.5px;color:var(--soft)}
-.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.foot a{text-underline-offset:4px}
-
-/* ===== v2: built graphics ===== */
-.stage{position:relative;margin-top:clamp(44px,6vw,72px);border-radius:clamp(22px,3vw,36px);padding:clamp(14px,4vw,56px) clamp(12px,4vw,56px) 18px;overflow:hidden;isolation:isolate;background:#ffd9b0;text-align:left;box-shadow:0 50px 120px -60px rgba(255,90,31,.8)}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;animation:drift 16s ease-in-out infinite alternate}
-.b1{width:60%;aspect-ratio:1;left:-12%;bottom:-40%;background:#ff6a1a}
-.b2{width:55%;aspect-ratio:1;right:-10%;top:-45%;background:#6f9bff;animation-duration:20s}
-.b3{width:42%;aspect-ratio:1;left:38%;top:20%;background:#ff4f8b;animation-duration:24s;animation-direction:alternate-reverse}
-@keyframes drift{to{transform:translate(8%,-10%) scale(1.15)}}
-.win{background:#0b0b0d;color:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset}
-.win-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.09);font-size:13.5px;color:rgba(255,255,255,.7)}
-.win-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
-.win-bar span{margin-left:10px}
-.win-bar em{margin-left:auto;font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,122,26,.18);color:#ffb37a;white-space:nowrap}
-.win-body{display:grid;grid-template-columns:230px 1fr}
-.win-side{padding:14px;display:grid;gap:8px;align-content:start;border-right:1px solid rgba(255,255,255,.09)}
-.win-side li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:14px;border-radius:12px;transition:background .5s,color .5s;color:rgba(255,255,255,.55)}
-.win-side small{grid-row:span 2;font-size:13px;padding-top:4px}
-.win-side b{font:600 21px/1.1 var(--display);letter-spacing:-.02em;color:#fff}
-.win-side span{font-size:13.5px}
-.win-side li.on{background:linear-gradient(120deg,#ffc21a,#ff7a1a 50%,#ff4b2b);color:rgba(0,0,0,.72)}
-.win-side li.on b{color:#000}
-.win-main{padding:16px;display:grid;gap:12px;min-width:0}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.tiles div,.chart{background:rgba(255,255,255,.06);border-radius:12px;padding:14px}
-.tiles small,.chart small{display:block;font-size:12.5px;color:rgba(255,255,255,.55)}
-.tiles b{font:600 clamp(22px,2.6vw,32px)/1.1 var(--display);letter-spacing:-.03em;margin-right:8px}
-.tiles em{font-style:normal;font-size:12.5px;color:#4ade80}.tiles em.dn{color:#ff8a6a}
-.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
-.bars{display:flex;align-items:flex-end;gap:6%;height:150px;margin-top:12px;padding-bottom:20px}
-.bars span{flex:1;height:100%;display:flex;align-items:flex-end;gap:3px;position:relative}
-.bars i{flex:1;border-radius:4px 4px 0 0;transform-origin:bottom;animation:live 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.4s)}
-.bars i:first-child{height:var(--a);background:linear-gradient(#ffc21a,#ff5a1f)}
-.bars i:nth-child(2){height:var(--p);background:rgba(255,255,255,.2);animation-delay:calc(var(--i)*-.7s)}
-@keyframes live{from{transform:scaleY(.82)}to{transform:scaleY(1)}}
-.bars u{position:absolute;bottom:-20px;left:0;right:0;text-align:center;text-decoration:none;font-size:11px;color:rgba(255,255,255,.5)}
-.hbars{display:grid;gap:12px;margin-top:14px}
-.hbars span{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:8px}
-.hbars u{text-decoration:none;font-size:12px;color:rgba(255,255,255,.55)}
-.hbars i{height:12px;border-radius:6px;width:var(--v);background:linear-gradient(90deg,#ff5a1f,#ffc21a);transform-origin:left;animation:liveh 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.6s)}
-@keyframes liveh{from{transform:scaleX(.8)}to{transform:scaleX(1)}}
-.stage-note{font-size:13px;color:rgba(0,0,0,.62);text-align:center;margin-top:14px}
-@media (max-width:820px){.win-body{grid-template-columns:1fr}.win-side{grid-template-columns:repeat(3,1fr);border-right:0;border-bottom:1px solid rgba(255,255,255,.09);padding:10px;gap:6px}.win-side li{grid-template-columns:1fr;padding:10px}.win-side small{grid-row:auto;padding:0}.win-side b{font-size:16px}.win-side span{display:none}.tiles{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.win-bar span{display:none}.bars{height:110px}}
-
-.marquee{padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
-.mq-row{overflow:hidden;white-space:nowrap}
-.mq-row>div{display:inline-flex;animation:slide 40s linear infinite}
-.mq-row.rev>div{animation-direction:reverse;animation-duration:52s}
-.mq-row span{font:600 clamp(54px,10vw,150px)/1.02 var(--display);letter-spacing:-.045em;padding-right:.5em;display:inline-flex;align-items:center;gap:.5em}
-.mq-row span::after{content:"";width:.22em;height:.22em;border-radius:50%;background:var(--sun)}
-.mq-row.rev span{background:linear-gradient(90deg,#ffc21a,#ff7a1a 40%,#ff3d6e 75%,#8a5bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(250px,auto);gap:14px}
-.tile{position:relative;border-radius:24px;padding:22px;background:var(--mist);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-width:0}
-.tile b{font:600 clamp(34px,4vw,54px)/1 var(--display);letter-spacing:-.045em}
-.tile p{font-size:14.5px;color:var(--soft);margin-top:6px;max-width:26ch}
-.t-hero{grid-column:span 2;grid-row:span 2;background:linear-gradient(140deg,#ffc21a,#ff7a1a 45%,#ff3d2e);border:0;color:#000}
-.t-hero b{font-size:clamp(72px,11vw,150px)}
-.t-hero p{color:rgba(0,0,0,.75);font-size:17px;max-width:30ch}
-.ba{position:absolute;top:26px;right:26px;display:flex;align-items:flex-end;gap:14px;height:38%}
-.ba span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:8px}
-.ba i{width:clamp(40px,5vw,64px);border-radius:10px;background:rgba(0,0,0,.85);height:100%;transform-origin:bottom;transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .3s}
-.ba .after i{background:#fff;height:20%}
-.ba u{text-decoration:none;font-size:13px;font-weight:600}
-.js .rv:not(.in) .ba i{transform:scaleY(0)}
-.t-line svg{position:absolute;inset:18px 18px auto 18px;height:42%;width:calc(100% - 36px)}
-.draw{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 2s ease .3s}
-.js .rv:not(.in) .draw{stroke-dashoffset:1}
-.dots{position:absolute;top:20px;left:20px;right:20px;display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
-.dots i{aspect-ratio:1;border-radius:50%;background:#000;max-width:11px;animation:tw 3s ease-in-out infinite;animation-delay:calc(var(--n,0)*1s)}
-.dots i:nth-child(3n){--n:-.7}.dots i:nth-child(4n+1){--n:-1.6}.dots i:nth-child(5n+2){--n:-2.3;background:var(--sun)}
-.dots.big{grid-template-columns:repeat(10,1fr)}.dots.big i{max-width:12px}
-@keyframes tw{50%{opacity:.25;transform:scale(.7)}}
-.t-dark{background:#000;color:#fff;border-color:#000}.t-dark p{color:rgba(255,255,255,.65)}
-.t-dark::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;left:-25%;top:-110%;background:radial-gradient(circle,#ff7a1a,transparent 62%);animation:drift 9s ease-in-out infinite alternate}
-.pair{position:absolute;top:22px;left:22px;display:flex;align-items:flex-end;gap:8px;height:30%}
-.pair i{width:30px;border-radius:8px;background:#000;height:78%}.pair i+i{height:100%;background:linear-gradient(#ffc21a,#ff5a1f)}
-.ring{position:absolute;top:20px;left:22px;width:68px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ff7a1a 0 50%,#e3e3de 0);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%);mask:radial-gradient(circle,transparent 52%,#000 54%);animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.t-matrix{grid-column:span 2;flex-direction:row;align-items:flex-end;gap:22px;background:linear-gradient(140deg,#fff4e0,#ffd9b8)}
-.matrix{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-self:center}
-.matrix i{aspect-ratio:1.6;border-radius:4px;background:#000;opacity:var(--o);animation:tw 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
-@media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.t-matrix{flex-direction:column;align-items:stretch;justify-content:flex-end}.matrix{flex:none;width:100%;align-self:auto}}
-@media (max-width:480px){.tile{padding:16px}.t-hero{grid-row:auto;min-height:300px}}
-
-.viz{position:relative;overflow:hidden}
-.viz svg{width:100%;height:100%;display:block}
-.viz text{font-family:var(--body);font-size:16px;font-weight:600;fill:#000}
-.viz text.sm{font-size:13.5px;font-weight:500}.viz text.big{font-family:var(--display);font-size:22px}
-.viz text.w{fill:#fff}
-.viz .gl{fill:rgba(255,255,255,.9)}
-.viz .wl{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2}
-.viz .wf{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 20;animation:dash 1.5s linear infinite}
-.g1{background:linear-gradient(135deg,#ffb21a,#ff6a1a 55%,#ff3d2e)}
-.g2{background:linear-gradient(135deg,#ff9a3c,#ff4f7a 60%,#c44bff)}
-.g3{background:linear-gradient(135deg,#ff8a3c,#d85bd0 50%,#5b7bff)}
-.g5{background:linear-gradient(135deg,#ff5a2e,#e0356f 60%,#7a2bd6)}
-.g6{background:linear-gradient(135deg,#ffd24a,#ff9a2e 60%,#ff6a3c)}
-.g7{background:linear-gradient(160deg,#3b3fd6,#5b8bff 55%,#ff9a6a)}
-.g8{background:linear-gradient(135deg,#8a5bff,#ff5fa2 60%,#ffb05a)}
-.bar,.hbar,.shrink{transform-box:fill-box;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.2s + var(--i,0)*.12s)}
-.bar.up{transform-origin:bottom}.bar.dn{transform-origin:top}.hbar,.shrink{transform-origin:left}
-.js .rv:not(.in) .bar{transform:scaleY(0)}
-.js .rv:not(.in) .hbar{transform:scaleX(0)}
-.shrink{transform:scaleX(.2);transition-duration:1.8s;transition-delay:.5s}
-.js .rv:not(.in) .shrink{transform:scaleX(1)}
-.pop{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .5s;transition-delay:calc(.3s + var(--i)*.08s)}
-.js .rv:not(.in) .pop{transform:scale(.6);opacity:0}
-.tw{animation:tw 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.38s);transform-box:fill-box;transform-origin:center}
-.runner{animation:run 4.2s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes run{0%{transform:translateX(0)}90%,100%{transform:translateX(420px)}}
-.ping{animation:ping2 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes ping2{50%{transform:scale(1.5)}}
-.card .viz{aspect-ratio:16/9}
-.award{align-self:flex-start;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:linear-gradient(120deg,#ffc21a,#ff7a1a);margin-top:-4px}
-
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
-.o1{width:520px;aspect-ratio:1;left:-160px;bottom:-200px;background:#ff5a1f}
-.o2{width:420px;aspect-ratio:1;right:-120px;top:-160px;background:#ff9a1a;opacity:.35;animation-duration:24s}
-.band .wrap{position:relative}
-.caprow{border-top:1px solid rgba(255,255,255,.18)}
-.caprow:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
-.caprow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:220px 1fr auto;align-items:center;gap:20px;padding:clamp(18px,2.6vw,34px) 0}
-.caprow summary::-webkit-details-marker{display:none}
-.caprow small{font-size:15px;color:var(--sun);font-weight:600}
-.caprow h3{font:600 clamp(26px,4.6vw,64px)/1.02 var(--display);letter-spacing:-.04em;color:rgba(255,255,255,.42);transition:color .3s}
-.caprow[open] h3,.caprow summary:hover h3{color:#fff}
-.caprow summary i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);position:relative;transition:transform .3s,background .3s}
-.caprow summary i::before,.caprow summary i::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:#fff;transform:translate(-50%,-50%)}
-.caprow summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
-.caprow[open] summary i{transform:rotate(45deg);background:var(--sun);border-color:var(--sun)}
-.caprow .tags{padding:0 0 clamp(20px,3vw,36px) 240px}
-.caprow .tags li{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;font-size:15px;padding:8px 15px}
-@media (max-width:760px){.caprow summary{grid-template-columns:1fr auto}.caprow small{grid-column:1/-1}.caprow .tags{padding-left:0}}
-@media (prefers-reduced-motion:reduce){.shrink{transform:scaleX(.2)!important}}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .hero h1 .w>span{transform:none}
-  .js .hero .fade,.js .rv{opacity:1;transform:none}
-  .ticker{overflow-x:auto}
-  .wire::after{left:calc(50% - 5px);opacity:1}
-}
+.contact{position:relative;overflow:hidden;padding-bottom:0}
+.contact .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.contact h2{font-size:clamp(36px,4.6vw,64px);line-height:1.05;max-width:12ch}
+.contact .lede{margin-top:14px;max-width:32em}
+.mail{display:inline-block;margin-top:18px;font:500 clamp(22px,2.6vw,34px)/1.2 var(--serif);color:#000;overflow-wrap:anywhere}
+.contact .cta{margin-bottom:clamp(36px,7vh,72px)}
+.sunset{position:relative;height:200px;align-self:end}
+.sunset .sun{top:auto;bottom:0;height:auto;width:min(100%,400px)}
+.sunset .sun-in{animation:none}
+.foot{border-top:1.5px solid #000;font-size:15.5px;color:var(--soft)}
+.foot .wrap{display:flex;justify-content:space-between;padding-block:16px;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){.contact .wrap{grid-template-columns:1fr}.sunset{height:150px;max-width:300px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.shrink{transform:scaleX(.2)}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#work">Skip to work</a>
+<svg class="defs" aria-hidden="true"><defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2"/></filter>
+  <radialGradient id="sunfill" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#ffe680"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#f9a826"/></radialGradient>
+</defs></svg>
 
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top" aria-label="Mahesh Chandra Kotapati, back to top"><i aria-hidden="true"></i><b>Mahesh<span> Chandra Kotapati</span></b></a>
-    <nav class="nav-links" id="menu" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <a class="btn btn-solid nav-cta" href="Mahesh-Chandra-Kotapati-Resume.pdf">Résumé</a>
-      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
-    </div>
-  </div>
-</header>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Mahesh Chandra Kotapati</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Sections">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a class="cv" href="Mahesh-Chandra-Kotapati-Resume.pdf">Résumé</a>
+  </nav>
+</div></header>
 
 <main>
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <canvas class="sun-canvas" data-sun="top" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="status fade" style="--d:.35s"><i class="pulse" aria-hidden="true"></i><span>Available on a <b>15-day notice period</b></span></p>
-    <h1 class="display" aria-label="Systems to solve real business problems.">
-      <span class="w" aria-hidden="true"><span style="--i:0">Systems</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:1">to</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:2">solve</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:3">real</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:4">business</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:5">problems.</span></span>
-    </h1>
-    <p class="lede fade" style="--d:1.15s">I combine AI, analytics, and business operations to turn complex problems into practical systems, actionable insights, and measurable improvements.</p>
-    <div class="hero-cta fade" style="--d:1.3s">
-      <a class="btn btn-solid" href="#work">Explore my work</a>
-      <a class="btn btn-line" href="#contact">Get in touch</a>
-      <a class="btn btn-text" href="Mahesh-Chandra-Kotapati-Resume.pdf">Résumé (PDF)</a>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="hand hello">hi, I'm Mahesh</span>
+    <h1>Systems to solve real business problems.</h1>
+    <p class="lede">I combine AI, analytics, and business operations to turn complex problems into practical systems, actionable insights, and measurable improvements.</p>
+    <p class="role">General Manager, Founder's Office at Recordent</p>
+    <div class="cta">
+      <a class="btn solid" href="#work">Explore my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+      <a href="Mahesh-Chandra-Kotapati-Resume.pdf">Résumé (PDF)</a>
     </div>
-    <p class="who fade" style="--d:1.4s">Mahesh Chandra Kotapati, General Manager, Founder's Office at Recordent</p>
-
-    <div class="stage fade" style="--d:1.55s">
-      <i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i><i class="blob b3" aria-hidden="true"></i>
-      <div class="win">
-        <div class="win-bar"><i></i><i></i><i></i><span>Executive KPI, page 1 of 7</span><em>Synthetic sample data</em></div>
-        <div class="win-body">
-          <ol class="win-side" aria-label="How I work: from data to decision">
-            <li class="on"><small>01</small><b>Data</b><span>CRM, ERP and finance</span></li>
-            <li><small>02</small><b>Automation</b><span>Python, Zapier and AI</span></li>
-            <li><small>03</small><b>Decision</b><span>Power BI, KPIs and OKRs</span></li>
-          </ol>
-          <div class="win-main" aria-hidden="true">
-            <div class="tiles"><div><small>Metric A</small><b>72</b><em class="up">+8%</em></div><div><small>Metric B</small><b>1.4k</b><em class="up">+3%</em></div><div><small>Metric C</small><b>38%</b><em class="dn">−2%</em></div><div><small>Metric D</small><b>9.1</b><em class="up">+0.4</em></div></div>
-            <div class="charts">
-              <div class="chart"><small>Actual vs plan</small><div class="bars"><span style="--a:48%;--p:55%;--i:0"><i></i><i></i><u>Jan</u></span><span style="--a:56%;--p:58%;--i:1"><i></i><i></i><u>Feb</u></span><span style="--a:52%;--p:62%;--i:2"><i></i><i></i><u>Mar</u></span><span style="--a:66%;--p:64%;--i:3"><i></i><i></i><u>Apr</u></span><span style="--a:71%;--p:68%;--i:4"><i></i><i></i><u>May</u></span><span style="--a:64%;--p:72%;--i:5"><i></i><i></i><u>Jun</u></span><span style="--a:82%;--p:76%;--i:6"><i></i><i></i><u>Jul</u></span><span style="--a:90%;--p:80%;--i:7"><i></i><i></i><u>Aug</u></span></div></div>
-              <div class="chart"><small>By segment</small><div class="hbars"><span style="--v:82%;--i:0"><u>A</u><i></i></span><span style="--v:64%;--i:1"><u>B</u><i></i></span><span style="--v:71%;--i:2"><u>C</u><i></i></span><span style="--v:45%;--i:3"><u>D</u><i></i></span><span style="--v:58%;--i:4"><u>E</u><i></i></span></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="stage-note">Illustrative dashboard with synthetic data. Real company figures are confidential.</p>
+    <p class="notice"><i aria-hidden="true"></i>Available on a 15-day notice period</p>
+  </div>
+  <div class="film">
+    <svg class="sun " viewBox="0 0 400 200" aria-hidden="true"><g class="sun-in"><g class="rays" filter="url(#rough)"><path class="ray" pathLength="1" style="--i:0" d="M104.9 186.6 L83.1 183.6"/><path class="ray" pathLength="1" style="--i:1" d="M112.6 160.3 L78.0 144.6"/><path class="ray" pathLength="1" style="--i:2" d="M127.3 137.3 L86.5 102.0"/><path class="ray" pathLength="1" style="--i:3" d="M148.0 119.3 L136.1 100.8"/><path class="ray" pathLength="1" style="--i:4" d="M172.9 107.9 L162.2 71.5"/><path class="ray" pathLength="1" style="--i:5" d="M200.0 104.0 L200.0 50.0"/><path class="ray" pathLength="1" style="--i:6" d="M227.1 107.9 L233.3 86.8"/><path class="ray" pathLength="1" style="--i:7" d="M252.0 119.3 L272.6 87.4"/><path class="ray" pathLength="1" style="--i:8" d="M272.7 137.3 L313.5 102.0"/><path class="ray" pathLength="1" style="--i:9" d="M287.4 160.3 L307.5 151.3"/><path class="ray" pathLength="1" style="--i:10" d="M295.1 186.6 L332.7 181.4"/></g><circle cx="200" cy="200" r="80" fill="url(#sunfill)" stroke="#111" stroke-width="2.5" filter="url(#rough)"/></g></svg>
+    <div class="card">
+      <i class="tape" aria-hidden="true"></i>
+      <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Animated 30-second intro to Mahesh Chandra Kotapati"><source src="intro.mp4" type="video/mp4" /></video>
+      <p class="hand">Not in the mood to read? Watch this, 30 seconds.</p>
     </div>
   </div>
-</section>
+  <ol class="steps" aria-label="How I work: from data to decision">
+    <li><b>Data</b><span>CRM, ERP and finance</span></li>
+    <li aria-hidden="true"><svg class="harrow" viewBox="0 0 90 30" aria-hidden="true"><path pathLength="1" d="M4 16 C24 8 50 22 80 14 M70 6 l11 8 -9 10" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/></svg></li>
+    <li><b>Automation</b><span>Python, Zapier and AI</span></li>
+    <li aria-hidden="true"><svg class="harrow" viewBox="0 0 90 30" aria-hidden="true"><path pathLength="1" d="M4 16 C24 8 50 22 80 14 M70 6 l11 8 -9 10" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/></svg></li>
+    <li><b>Decision</b><span>Power BI, KPIs and OKRs</span></li>
+  </ol>
+</div></section>
 
-<!-- ================= MARQUEE ================= -->
-<div class="marquee" aria-hidden="true">
-  <div class="mq-row"><div><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span></div></div>
-  <div class="mq-row rev"><div><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span><span>AI</span><span>Analytics</span><span>Operations</span><span>Automation</span></div></div>
-</div>
+<section class="sec" id="results"><div class="wrap">
+  <div class="sec-head"><h2>Results at a glance</h2></div>
+  <dl class="res"><div><dt>−80%</dt><dd>manual reporting at KCP, with a SQL KPI architecture</dd></div><div><dt>+22%</dt><dd>fulfilment efficiency</dd></div><div><dt>45+</dt><dd>vendors managed</dd></div><div><dt>₹10 Cr+</dt><dd>client accounts</dd></div><div><dt>38</dt><dd>employees on my OKRs</dd></div><div><dt>+12%</dt><dd>partner retention</dd></div><div><dt>≈50%</dt><dd>less visual-building time</dd></div><div><dt>90</dt><dd>country-commodity pairs</dd></div></dl>
+</div></section>
 
-<!-- ================= RESULTS ================= -->
-<section class="section" id="results" aria-labelledby="results-h" style="padding-top:clamp(40px,6vw,80px)">
-  <div class="wrap">
-    <div class="head rv"><span class="kicker">Results at a glance</span><h2 class="display" id="results-h">Numbers I can stand behind.</h2></div>
-    <div class="bento rv">
-      <div class="tile t-hero">
-        <div class="ba" aria-hidden="true"><span class="before"><i></i><u>Before</u></span><span class="after"><i></i><u>After</u></span></div>
-        <b>−80%</b><p>manual reporting at KCP Industries, with a SQL KPI architecture</p>
-      </div>
-      <div class="tile t-line">
-        <svg viewBox="0 0 200 80" aria-hidden="true" preserveAspectRatio="none"><path class="draw" d="M4 70 C40 66 52 58 76 52 S118 44 138 28 176 12 196 8" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round" pathLength="1"/></svg>
-        <b>+22%</b><p>fulfilment efficiency</p>
-      </div>
-      <div class="tile t-dots"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>45+</b><p>vendors managed</p></div>
-      <div class="tile t-dark"><b>₹10 Cr+</b><p>client accounts</p></div>
-      <div class="tile t-people"><div class="dots big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>38</b><p>employees on my OKRs</p></div>
-      <div class="tile t-pair"><div class="pair" aria-hidden="true"><i></i><i></i></div><b>+12%</b><p>partner retention</p></div>
-      <div class="tile t-ring"><div class="ring" aria-hidden="true"></div><b>≈50%</b><p>less visual-building time</p></div>
-      <div class="tile t-matrix"><div class="matrix" aria-hidden="true"><i style="--o:0.45;--i:0"></i><i style="--o:0.30;--i:1"></i><i style="--o:0.60;--i:2"></i><i style="--o:1.00;--i:3"></i><i style="--o:0.18;--i:4"></i><i style="--o:0.18;--i:5"></i><i style="--o:0.80;--i:6"></i><i style="--o:0.18;--i:7"></i><i style="--o:0.45;--i:8"></i><i style="--o:0.80;--i:9"></i><i style="--o:0.18;--i:0"></i><i style="--o:0.80;--i:1"></i><i style="--o:0.30;--i:2"></i><i style="--o:0.18;--i:3"></i><i style="--o:0.18;--i:4"></i><i style="--o:0.60;--i:5"></i><i style="--o:0.60;--i:6"></i><i style="--o:0.18;--i:7"></i><i style="--o:0.30;--i:8"></i><i style="--o:0.18;--i:9"></i><i style="--o:0.80;--i:0"></i><i style="--o:0.60;--i:1"></i><i style="--o:0.18;--i:2"></i><i style="--o:0.80;--i:3"></i><i style="--o:0.18;--i:4"></i><i style="--o:0.30;--i:5"></i><i style="--o:1.00;--i:6"></i><i style="--o:1.00;--i:7"></i><i style="--o:0.80;--i:8"></i><i style="--o:0.18;--i:9"></i><i style="--o:0.80;--i:0"></i><i style="--o:0.80;--i:1"></i><i style="--o:0.60;--i:2"></i><i style="--o:0.18;--i:3"></i><i style="--o:0.30;--i:4"></i><i style="--o:0.18;--i:5"></i><i style="--o:0.80;--i:6"></i><i style="--o:0.30;--i:7"></i><i style="--o:0.45;--i:8"></i><i style="--o:0.60;--i:9"></i><i style="--o:0.30;--i:0"></i><i style="--o:0.80;--i:1"></i><i style="--o:0.18;--i:2"></i><i style="--o:0.80;--i:3"></i><i style="--o:0.45;--i:4"></i><i style="--o:0.80;--i:5"></i><i style="--o:1.00;--i:6"></i><i style="--o:0.30;--i:7"></i><i style="--o:0.18;--i:8"></i><i style="--o:0.80;--i:9"></i><i style="--o:0.80;--i:0"></i><i style="--o:1.00;--i:1"></i><i style="--o:0.30;--i:2"></i><i style="--o:0.45;--i:3"></i><i style="--o:0.18;--i:4"></i><i style="--o:0.80;--i:5"></i><i style="--o:1.00;--i:6"></i><i style="--o:0.18;--i:7"></i><i style="--o:0.80;--i:8"></i><i style="--o:0.18;--i:9"></i><i style="--o:0.80;--i:0"></i><i style="--o:0.30;--i:1"></i><i style="--o:0.60;--i:2"></i><i style="--o:1.00;--i:3"></i><i style="--o:0.80;--i:4"></i><i style="--o:0.60;--i:5"></i><i style="--o:0.45;--i:6"></i><i style="--o:0.60;--i:7"></i><i style="--o:0.80;--i:8"></i><i style="--o:0.60;--i:9"></i><i style="--o:0.45;--i:0"></i><i style="--o:0.45;--i:1"></i><i style="--o:0.30;--i:2"></i><i style="--o:0.30;--i:3"></i><i style="--o:1.00;--i:4"></i><i style="--o:0.30;--i:5"></i><i style="--o:0.18;--i:6"></i><i style="--o:0.80;--i:7"></i><i style="--o:0.45;--i:8"></i><i style="--o:0.80;--i:9"></i><i style="--o:0.60;--i:0"></i><i style="--o:0.45;--i:1"></i><i style="--o:1.00;--i:2"></i><i style="--o:0.60;--i:3"></i><i style="--o:0.45;--i:4"></i><i style="--o:0.80;--i:5"></i><i style="--o:0.18;--i:6"></i><i style="--o:0.18;--i:7"></i><i style="--o:0.80;--i:8"></i><i style="--o:0.60;--i:9"></i></div><div><b>90</b><p>country-commodity pairs in my research index</p></div></div>
+<section class="sec" id="work"><div class="wrap">
+  <div class="sec-head"><h2>Proof, not promises.</h2><p>Eight projects. Pick one to see what I built and what it changed.</p></div>
+  <div class="work">
+    <div class="plist" role="tablist" aria-label="Projects" aria-orientation="vertical">
+<button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0"><b>AI-Powered Business Automation</b><span>Recordent, Feb 2026 – present</span></button>
+<button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><b>Executive Business Intelligence Platform</b><span>Recordent, Feb 2026 – present</span></button>
+<button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>Product Analytics &amp; Experimentation</b><span>Saint Louis University, Mar 2023 – Sep 2024</span></button>
+<button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>Vendor &amp; Operations Analytics</b><span>Shadowfax Technologies, Jun 2022 – Jan 2023</span></button>
+<button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><b>Operational Reporting &amp; MIS</b><span>KCP Industries, Jun 2021 – Dec 2021</span></button>
+<button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><b>Agricultural Supply-Chain Disruption</b><span>Independent research, 2026</span></button>
+<button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1"><b>Europe in Motion</b><span>Personal project, Oct 2026</span></button>
+<button type="button" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1"><b>Why Indian Flight Fares Vary</b><span>Personal project, Nov 2026</span></button>
+    </div>
+    <div class="panels">
+<article class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+  <div class="p-text">
+    <p class="meta">Recordent, Feb 2026 – present</p>
+    <h3>AI-Powered Business Automation</h3>
+    <p>Daily sales, revenue, profit and employee reporting used to be assembled by hand. I connected Zoho Books and internal portals to Power BI with Python and Zapier, and built internal tools with Claude.</p>
+    <dl class="stats"><div><dt>≈20%</dt><dd>less reporting time</dd></div><div><dt>≈50%</dt><dd>less visual-building time</dd></div></dl>
+    <p class="extra"><b>Also built with Claude:</b> internal credit-report portal, website, and SOPs for team execution.</p>
+    <p class="tools"><b>Built with</b> Python, Zapier, Power BI, Zoho Books, Claude, ChatGPT.</p>
+    <p class="links"><a href="classic.html#/work/ai-business-automation">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="viz"><svg viewBox="0 0 560 300" role="img" aria-label="Zoho Books and internal portals feed Python and Zapier, then Power BI, which produces daily sales, revenue, profit and employee reports."><g filter="url(#rough)"><rect class="bx" x="16" y="58" width="138" height="58" rx="9"/><rect class="bx" x="16" y="184" width="138" height="58" rx="9"/><rect class="bx" x="192" y="116" width="134" height="68" rx="9"/><rect class="bx ink" x="362" y="116" width="92" height="68" rx="9"/><rect class="bx" x="466" y="24" width="90" height="44" rx="9"/><path class="fl" d="M454 150 C462 150 458 46 466 46"/><rect class="bx" x="466" y="92" width="90" height="44" rx="9"/><path class="fl" d="M454 150 C462 150 458 114 466 114"/><rect class="bx" x="466" y="160" width="90" height="44" rx="9"/><path class="fl" d="M454 150 C462 150 458 182 466 182"/><rect class="bx" x="466" y="228" width="90" height="44" rx="9"/><path class="fl" d="M454 150 C462 150 458 250 466 250"/><path class="fl" d="M154 87 C176 87 170 150 192 150"/><path class="fl" d="M154 213 C176 213 170 150 192 150"/><path class="fl" d="M326 150 H362"/></g><text class="" x="85" y="84" text-anchor="middle">Zoho Books</text><text class="sm " x="85" y="102" text-anchor="middle">finance data</text><text class="" x="85" y="210" text-anchor="middle">Internal portals</text><text class="sm " x="85" y="228" text-anchor="middle">operational data</text><text class="" x="259" y="147" text-anchor="middle">Python + Zapier</text><text class="sm " x="259" y="165" text-anchor="middle">connect, prepare</text><text class="w" x="408" y="156" text-anchor="middle">Power BI</text><text class="sm" x="511" y="52" text-anchor="middle">Sales</text><text class="sm" x="511" y="120" text-anchor="middle">Revenue</text><text class="sm" x="511" y="188" text-anchor="middle">Profit</text><text class="sm" x="511" y="256" text-anchor="middle">Employees</text><text class="hand" x="196" y="236">reports now build</text><text class="hand" x="196" y="260">themselves, daily</text></svg></figure>
+</article>
+<article class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+  <div class="p-text">
+    <p class="meta">Recordent, Feb 2026 – present</p>
+    <h3>Executive Business Intelligence Platform</h3>
+    <p>CRM, ERP and finance data joined into one data model, with a Power BI KPI platform built for CEO decision-making and a seven-page benchmarking dashboard.</p>
+    <dl class="stats"><div><dt>7</dt><dd>page benchmarking dashboard</dd></div><div><dt>3</dt><dd>data sources in one model</dd></div></dl>
+    
+    <p class="tools"><b>Built with</b> Power BI, data modelling, CRM, ERP, finance data, Zoho Analytics.</p>
+    <p class="links"><a href="classic.html#/work/executive-bi-platform">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="photo "><img src="img/3dd81a0ba4.webp" alt="Laptop showing an analytics dashboard" loading="lazy" /></figure>
+</article>
+<article class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+  <div class="p-text">
+    <p class="meta">Saint Louis University, Mar 2023 – Sep 2024</p>
+    <h3>Product Analytics &amp; Experimentation</h3>
+    <p>As the main metrics contact between supply-chain operations and executives, I built KPI frameworks, ran A/B experiments, and modelled demand and capacity.</p>
+    <dl class="stats"><div><dt>+22%</dt><dd>fulfilment efficiency</dd></div><div><dt>+18%</dt><dd>utilisation</dd></div><div><dt>−15%</dt><dd>variable costs</dd></div><div><dt>−15%</dt><dd>process drop-offs</dd></div></dl>
+    
+    <p class="tools"><b>Built with</b> SQL, A/B testing, forecasting, simulation, KPI frameworks, OKRs.</p>
+    <p class="links"><a href="classic.html#/work/product-analytics-experimentation">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="photo "><img src="img/0979c91c68.webp" alt="Sticky notes mapping problems and experiments on a wall" loading="lazy" /></figure>
+</article>
+<article class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+  <div class="p-text">
+    <p class="meta">Shadowfax Technologies, Jun 2022 – Jan 2023</p>
+    <h3>Vendor &amp; Operations Analytics</h3>
+    <p>Managed 45+ vendors, analysed retention and fulfilment failures, and built automated KPI dashboards on top of SAP ERP, dispatch and inventory data.</p>
+    <dl class="stats"><div><dt>45+</dt><dd>vendors managed</dd></div><div><dt>+12%</dt><dd>partner retention</dd></div></dl>
+    
+    <p class="tools"><b>Built with</b> SQL, Tableau, SAP ERP, A/B test design, KPI dashboards.</p>
+    <p class="links"><a href="classic.html#/work/vendor-operations-analytics">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="photo "><img src="img/e6a8056339.webp" alt="A warehouse aisle lined with stocked shelves" loading="lazy" /></figure>
+</article>
+<article class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+  <div class="p-text">
+    <p class="meta">KCP Industries, Jun 2021 – Dec 2021</p>
+    <h3>Operational Reporting &amp; MIS</h3>
+    <p>SQL-based KPI reporting for inventory, warehouse tracking, dispatch and production replaced manual reporting and supported executive month-end planning.</p>
+    <dl class="stats"><div><dt>−80%</dt><dd>manual reporting</dd></div></dl>
+    <p class="extra"><b>Recognition:</b> Best Data-Driven Strategy award.</p>
+    <p class="tools"><b>Built with</b> SQL, KPI reporting.</p>
+    <p class="links"><a href="classic.html#/work/operational-reporting-mis">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="photo "><img src="img/3c40baf8e2.webp" alt="An engineer working on a laptop in an industrial lab" loading="lazy" /></figure>
+</article>
+<article class="panel" role="tabpanel" id="p5" aria-labelledby="t5">
+  <div class="p-text">
+    <p class="meta">Independent research, 2026</p>
+    <h3>Agricultural Supply-Chain Disruption</h3>
+    <p>Sole-authored research building a vulnerability index across 90 country-commodity pairs, with data and code published openly on Zenodo.</p>
+    <dl class="stats"><div><dt>90</dt><dd>country-commodity pairs</dd></div><div><dt>1</dt><dd>sole author, open data and code</dd></div></dl>
+    <p class="extra"><b>Publication at Recordent, Indian SME Receivables:</b> lead author. I wrote the book and managed the editing team, and it was published to market.</p>
+    <p class="tools"><b>Built with</b> Research design, vulnerability index, data analysis, Zenodo.</p>
+    <p class="links"><a href="classic.html#/work/agricultural-supply-chain-research">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://doi.org/10.5281/zenodo.22867344" rel="noopener">Zenodo record <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="photo "><img src="img/074318da3a.webp" alt="A golden crop field at sunrise" loading="lazy" /></figure>
+</article>
+<article class="panel" role="tabpanel" id="p6" aria-labelledby="t6">
+  <div class="p-text">
+    <p class="meta">Personal project, Oct 2026</p>
+    <h3>Europe in Motion</h3>
+    <p>A 20-slide data story on how traffic recovery, delays, flight efficiency and emissions interact across the EUROCONTROL network, from 2014 to September 2026.</p>
+    <dl class="stats"><div><dt>17.63M</dt><dd>flights, 2025</dd></div><div><dt>+4.4%</dt><dd>flight CO₂ vs 2019, with flat traffic</dd></div><div><dt>36%</dt><dd>of en-route delay in French airspace</dd></div></dl>
+    
+    <p class="tools"><b>Built with</b> EUROCONTROL PRU open data, time-series analysis, maps and chart design, data storytelling.</p>
+    <p class="links"><a href="classic.html#/work/europe-in-motion">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="photo "><img src="img/9e3049acdd.webp" alt="An airliner on final approach over a runway with the Alps behind" loading="lazy" /></figure>
+</article>
+<article class="panel" role="tabpanel" id="p7" aria-labelledby="t7">
+  <div class="p-text">
+    <p class="meta">Personal project, Nov 2026</p>
+    <h3>Why Indian Flight Fares Vary</h3>
+    <p>Two Tableau dashboards on 300,259 domestic flight fares listed on EaseMyTrip: how booking window, departure day, time of day, journey length and airline move the price you pay.</p>
+    <dl class="stats"><div><dt>2.3×</dt><dd>economy fare booked 1–3 days out vs 15–21 days</dd></div><div><dt>+11%</dt><dd>Fri–Sun fares vs Tue–Thu</dd></div><div><dt>6–7×</dt><dd>business vs economy</dd></div></dl>
+    
+    <p class="tools"><b>Built with</b> Tableau Public, Python (pandas), data cleaning, data storytelling.</p>
+    <p class="links"><a href="classic.html#/work/india-flight-fares">Read the case study <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+  <figure class="photo top"><img src="img/ac4c26acc9.webp" alt="Indian flight fare insights from two Tableau dashboards" loading="lazy" /></figure>
+</article>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- ================= INTRO VIDEO ================= -->
-<section class="section" id="intro">
-  <div class="wrap intro">
-    <div class="rv">
-      <span class="kicker">The 30-second version</span>
-      <h2 class="display" style="margin-top:16px">Not in the mood to read? Watch this.</h2>
-      <p>Who I am, what I've delivered, the projects below and where I want to work next, in half a minute.</p>
-    </div>
-    <div class="frame rv">
-      <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Animated 30-second intro to Mahesh Chandra Kotapati">
-        <source src="intro.mp4" type="video/mp4" />
-      </video>
-    </div>
+<section class="sec" id="about"><div class="wrap about">
+  <div>
+    <h2>I work where data meets execution.</h2>
+    <p class="now"><span class="hand">currently</span><b>General Manager, Founder's Office</b><br />Recordent, B2B credit intelligence</p>
   </div>
-</section>
-
-<!-- ================= WORK ================= -->
-<section class="section" id="work" style="padding-top:0">
-  <div class="wrap">
-    <div class="head split rv">
-      <div>
-        <span class="kicker">Selected work, eight projects</span>
-        <h2 class="display" style="margin-top:16px">Proof, not promises.</h2>
-      </div>
-      <p class="lede">Each project names the problem, what I built, and the result it produced.</p>
-    </div>
-
-    <article class="feature rv">
-      <div class="feature-copy">
-        <p class="meta"><b>Recordent</b><span>Feb 2026 – present</span></p>
-        <h3>AI-Powered Business Automation</h3>
-        <p class="desc">Daily sales, revenue, profit and employee reporting used to be assembled by hand. I connected Zoho Books and internal portals to Power BI with Python and Zapier, and built internal tools with Claude.</p>
-        <div class="stats">
-          <div><b>≈20%</b><span>less reporting time</span></div>
-          <div><b>≈50%</b><span>less visual-building time</span></div>
-        </div>
-        <ul class="tags"><li>Python</li><li>Zapier</li><li>Power BI</li><li>Zoho Books</li><li>Claude</li><li>ChatGPT</li></ul>
-        <p class="more"><a href="classic.html#/work/ai-business-automation"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-      </div>
-      <div class="feature-art">
-        <div class="diagram-scroll">
-        <svg class="diagram" viewBox="0 0 760 330" role="img" aria-label="Zoho Books and internal portals feed Python and Zapier, which feed Power BI, which produces daily sales, revenue, profit and employee reports.">
-          <g>
-            <path class="track" d="M170 95 C215 95 205 165 250 165"/><path class="cur" d="M170 95 C215 95 205 165 250 165"/>
-            <path class="track" d="M170 235 C215 235 205 165 250 165"/><path class="cur" d="M170 235 C215 235 205 165 250 165"/>
-            <path class="track" d="M400 165 H450"/><path class="cur" d="M400 165 H450"/>
-            <path class="track" d="M590 165 C625 165 610 48 645 48"/><path class="cur" d="M590 165 C625 165 610 48 645 48"/>
-            <path class="track" d="M590 165 C620 165 615 126 645 126"/><path class="cur" d="M590 165 C620 165 615 126 645 126"/>
-            <path class="track" d="M590 165 C620 165 615 204 645 204"/><path class="cur" d="M590 165 C620 165 615 204 645 204"/>
-            <path class="track" d="M590 165 C625 165 610 282 645 282"/><path class="cur" d="M590 165 C625 165 610 282 645 282"/>
-          </g>
-          <rect class="box" x="10" y="60" width="160" height="70" rx="14"/><text x="28" y="92">Zoho Books</text><text class="sub" x="28" y="112">Finance data</text>
-          <rect class="box" x="10" y="200" width="160" height="70" rx="14"/><text x="28" y="232">Internal portals</text><text class="sub" x="28" y="252">Operational data</text>
-          <rect class="box" x="250" y="125" width="150" height="80" rx="14"/><text x="268" y="160">Python + Zapier</text><text class="sub" x="268" y="181">Connect, prepare</text>
-          <rect class="box dark" x="450" y="125" width="140" height="80" rx="14"/><text class="dark-t" x="468" y="160">Power BI</text><text class="sub dark-s" x="468" y="181">Model, visualise</text>
-          <rect class="box" x="645" y="24" width="105" height="48" rx="12"/><text x="661" y="46" style="font-size:14px">Sales</text><text class="sub" x="661" y="62">Daily</text>
-          <rect class="box" x="645" y="102" width="105" height="48" rx="12"/><text x="661" y="124" style="font-size:14px">Revenue</text><text class="sub" x="661" y="140">Daily</text>
-          <rect class="box" x="645" y="180" width="105" height="48" rx="12"/><text x="661" y="202" style="font-size:14px">Profit</text><text class="sub" x="661" y="218">Daily</text>
-          <rect class="box" x="645" y="258" width="105" height="48" rx="12"/><text x="661" y="280" style="font-size:14px">Employees</text><text class="sub" x="661" y="296">Daily</text>
-        </svg>
-        </div>
-        <p class="art-note"><b>Also built with Claude:</b> internal credit-report portal, website, and SOPs for team execution.</p>
-      </div>
-    </article>
-
-    <div class="grid">
-      <article class="card rv">
-        <div class="viz g3"><svg viewBox="0 0 560 315" role="img" aria-label="CRM, ERP and finance data flow into one data model that feeds a seven-page dashboard."><path class="wl" d="M146 72 C190 72 180 157 226 157"/><path class="wf" d="M146 72 C190 72 180 157 226 157"/><path class="wl" d="M146 157 C190 157 180 157 226 157"/><path class="wf" d="M146 157 C190 157 180 157 226 157"/><path class="wl" d="M146 242 C190 242 180 157 226 157"/><path class="wf" d="M146 242 C190 242 180 157 226 157"/><path class="wl" d="M330 157 H366"/><path class="wf" d="M330 157 H366"/><rect class="gl" x="30" y="45" width="116" height="54" rx="14"/><text x="88" y="78" text-anchor="middle">CRM</text><rect class="gl" x="30" y="130" width="116" height="54" rx="14"/><text x="88" y="163" text-anchor="middle">ERP</text><rect class="gl" x="30" y="215" width="116" height="54" rx="14"/><text x="88" y="248" text-anchor="middle">Finance</text><circle cx="278" cy="157" r="54" fill="#000"/><text class="w" x="278" y="152" text-anchor="middle">One data</text><text class="w" x="278" y="172" text-anchor="middle">model</text><g class="pop" style="--i:0"><rect class="gl" x="372" y="88" width="38" height="60" rx="7"/><rect x="379" y="126" width="6" height="14" fill="#000"/><rect x="388" y="118" width="6" height="22" fill="#ff7a1a"/><rect x="397" y="131" width="6" height="9" fill="#000"/></g><g class="pop" style="--i:1"><rect class="gl" x="418" y="88" width="38" height="60" rx="7"/><rect x="425" y="126" width="6" height="14" fill="#000"/><rect x="434" y="118" width="6" height="22" fill="#ff7a1a"/><rect x="443" y="131" width="6" height="9" fill="#000"/></g><g class="pop" style="--i:2"><rect class="gl" x="464" y="88" width="38" height="60" rx="7"/><rect x="471" y="126" width="6" height="14" fill="#000"/><rect x="480" y="118" width="6" height="22" fill="#ff7a1a"/><rect x="489" y="131" width="6" height="9" fill="#000"/></g><g class="pop" style="--i:3"><rect class="gl" x="510" y="88" width="38" height="60" rx="7"/><rect x="517" y="126" width="6" height="14" fill="#000"/><rect x="526" y="118" width="6" height="22" fill="#ff7a1a"/><rect x="535" y="131" width="6" height="9" fill="#000"/></g><g class="pop" style="--i:4"><rect class="gl" x="372" y="162" width="38" height="60" rx="7"/><rect x="379" y="200" width="6" height="14" fill="#000"/><rect x="388" y="192" width="6" height="22" fill="#ff7a1a"/><rect x="397" y="205" width="6" height="9" fill="#000"/></g><g class="pop" style="--i:5"><rect class="gl" x="418" y="162" width="38" height="60" rx="7"/><rect x="425" y="200" width="6" height="14" fill="#000"/><rect x="434" y="192" width="6" height="22" fill="#ff7a1a"/><rect x="443" y="205" width="6" height="9" fill="#000"/></g><g class="pop" style="--i:6"><rect class="gl" x="464" y="162" width="38" height="60" rx="7"/><rect x="471" y="200" width="6" height="14" fill="#000"/><rect x="480" y="192" width="6" height="22" fill="#ff7a1a"/><rect x="489" y="205" width="6" height="9" fill="#000"/></g></svg></div>
-        <div class="card-body">
-          <p class="meta"><b>Recordent</b><span>Feb 2026 – present</span></p>
-          <h3>Executive Business Intelligence Platform</h3>
-          <p class="desc">CRM, ERP and finance data joined into one data model, with a Power BI KPI platform built for CEO decision-making and a seven-page benchmarking dashboard.</p>
-          <div class="stats"><div><b>7</b><span>page benchmarking dashboard</span></div><div><b>3</b><span>data sources in one model</span></div></div>
-          <ul class="tags"><li>Power BI</li><li>Data modelling</li><li>CRM</li><li>ERP</li><li>Finance data</li><li>Zoho Analytics</li></ul>
-          <p class="more"><a href="classic.html#/work/executive-bi-platform"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="viz g2"><svg viewBox="0 0 560 315" role="img" aria-label="Documented outcomes: fulfilment efficiency up 22 percent, utilisation up 18 percent, variable costs down 15 percent, process drop-offs down 15 percent."><rect class="gl" x="24" y="20" width="512" height="275" rx="20"/><text class="sm" x="46" y="48">Documented outcomes, % change</text><path d="M46 180 H514" stroke="#000" stroke-opacity=".25" stroke-dasharray="3 5"/><rect class="bar up" style="--i:0" x="70" y="103" width="64" height="77" rx="8" fill="#000"/><text x="102" y="93" text-anchor="middle" class="big">+22%</text><text class="sm" x="102" y="283" text-anchor="middle">Fulfilment</text><rect class="bar up" style="--i:1" x="182" y="117" width="64" height="63" rx="8" fill="#000"/><text x="214" y="107" text-anchor="middle" class="big">+18%</text><text class="sm" x="214" y="283" text-anchor="middle">Utilisation</text><rect class="bar dn" style="--i:2" x="294" y="180" width="64" height="52" rx="8" fill="#ff5a1f"/><text x="326" y="256" text-anchor="middle" class="big">−15%</text><text class="sm" x="326" y="283" text-anchor="middle">Variable costs</text><rect class="bar dn" style="--i:3" x="406" y="180" width="64" height="52" rx="8" fill="#ff5a1f"/><text x="438" y="256" text-anchor="middle" class="big">−15%</text><text class="sm" x="438" y="283" text-anchor="middle">Drop-offs</text></svg></div>
-        <div class="card-body">
-          <p class="meta"><b>Saint Louis University</b><span>Mar 2023 – Sep 2024</span></p>
-          <h3>Product Analytics &amp; Experimentation</h3>
-          <p class="desc">As the main metrics contact between supply-chain operations and executives, I built KPI frameworks, ran A/B experiments, and modelled demand and capacity.</p>
-          <div class="stats"><div><b>+22%</b><span>fulfilment efficiency</span></div><div><b>+18%</b><span>utilisation</span></div><div><b>−15%</b><span>variable costs</span></div><div><b>−15%</b><span>process drop-offs</span></div></div>
-          <ul class="tags"><li>SQL</li><li>A/B testing</li><li>Forecasting</li><li>Simulation</li><li>KPI frameworks</li><li>OKRs</li></ul>
-          <p class="more"><a href="classic.html#/work/product-analytics-experimentation"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="viz g1"><svg viewBox="0 0 560 315" role="img" aria-label="Vendor and delivery chain: vendor onboarding, dispatch and routes, quality checks, delivery, SLA monitoring. 45 dots stand for the vendors managed."><path d="M70 92 H490" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle class="runner" cx="70" cy="92" r="8" fill="#000"/><circle cx="70" cy="92" r="24" fill="#fff"/><text x="70" y="98" text-anchor="middle">1</text><text class="w sm" x="70" y="142" text-anchor="middle">Vendor</text><text class="w sm" x="70" y="159" text-anchor="middle">onboarding</text><circle cx="175" cy="92" r="24" fill="#fff"/><text x="175" y="98" text-anchor="middle">2</text><text class="w sm" x="175" y="142" text-anchor="middle">Dispatch</text><text class="w sm" x="175" y="159" text-anchor="middle">& routes</text><circle cx="280" cy="92" r="24" fill="#fff"/><text x="280" y="98" text-anchor="middle">3</text><text class="w sm" x="280" y="142" text-anchor="middle">Quality</text><text class="w sm" x="280" y="159" text-anchor="middle">checks</text><circle cx="385" cy="92" r="24" fill="#fff"/><text x="385" y="98" text-anchor="middle">4</text><text class="w sm" x="385" y="142" text-anchor="middle">Delivery</text><text class="w sm" x="385" y="159" text-anchor="middle"></text><circle cx="490" cy="92" r="24" fill="#fff"/><text x="490" y="98" text-anchor="middle">5</text><text class="w sm" x="490" y="142" text-anchor="middle">SLA</text><text class="w sm" x="490" y="159" text-anchor="middle">monitoring</text><circle class="tw" style="--i:0" cx="46" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:1" cx="69" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:2" cx="93" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:3" cx="116" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:4" cx="140" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:5" cx="163" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:6" cx="187" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:7" cx="210" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:8" cx="234" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:0" cx="257" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:1" cx="281" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:2" cx="304" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:3" cx="328" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:4" cx="351" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:5" cx="375" cy="204" r="6.5" fill="#fff"/><circle class="tw" style="--i:6" cx="46" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:7" cx="69" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:8" cx="93" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:0" cx="116" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:1" cx="140" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:2" cx="163" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:3" cx="187" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:4" cx="210" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:5" cx="234" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:6" cx="257" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:7" cx="281" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:8" cx="304" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:0" cx="328" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:1" cx="351" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:2" cx="375" cy="227" r="6.5" fill="#fff"/><circle class="tw" style="--i:3" cx="46" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:4" cx="69" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:5" cx="93" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:6" cx="116" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:7" cx="140" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:8" cx="163" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:0" cx="187" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:1" cx="210" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:2" cx="234" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:3" cx="257" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:4" cx="281" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:5" cx="304" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:6" cx="328" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:7" cx="351" cy="250" r="6.5" fill="#fff"/><circle class="tw" style="--i:8" cx="375" cy="250" r="6.5" fill="#fff"/><text class="w sm" x="420" y="232" >45+ vendors</text><text class="w sm" x="420" y="250">managed</text></svg></div>
-        <div class="card-body">
-          <p class="meta"><b>Shadowfax Technologies</b><span>Jun 2022 – Jan 2023</span></p>
-          <h3>Vendor &amp; Operations Analytics</h3>
-          <p class="desc">Managed 45+ vendors, analysed retention and fulfilment failures, and built automated KPI dashboards on top of SAP ERP, dispatch and inventory data.</p>
-          <div class="stats"><div><b>45+</b><span>vendors managed</span></div><div><b>+12%</b><span>partner retention</span></div></div>
-          <ul class="tags"><li>SQL</li><li>Tableau</li><li>SAP ERP</li><li>A/B test design</li><li>KPI dashboards</li></ul>
-          <p class="more"><a href="classic.html#/work/vendor-operations-analytics"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="viz g5"><svg viewBox="0 0 560 315" role="img" aria-label="Before: four manual sheets copied and pasted. After: one SQL KPI reporting architecture covering inventory, warehouse, dispatch and production, with 80 percent less manual reporting."><text class="w sm" x="34" y="40">Before: copy, paste, repeat</text><g class="pop" style="--i:0"><rect x="34" y="56" width="170" height="40" rx="10" fill="#fff" fill-opacity=".55"/><text class="sm" x="50" y="81">Inventory sheet</text></g><g class="pop" style="--i:1"><rect x="34" y="104" width="170" height="40" rx="10" fill="#fff" fill-opacity=".55"/><text class="sm" x="50" y="129">Warehouse sheet</text></g><g class="pop" style="--i:2"><rect x="34" y="152" width="170" height="40" rx="10" fill="#fff" fill-opacity=".55"/><text class="sm" x="50" y="177">Dispatch sheet</text></g><g class="pop" style="--i:3"><rect x="34" y="200" width="170" height="40" rx="10" fill="#fff" fill-opacity=".55"/><text class="sm" x="50" y="225">Production sheet</text></g><path class="wf" d="M214 150 H290"/><path d="M282 142 l10 8 -10 8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="304" y="56" width="232" height="150" rx="18" fill="#000"/><text class="w" x="322" y="88">SQL KPI reporting</text><text class="w sm" x="322" y="106" opacity=".7">One architecture</text><rect x="322" y="120" width="96" height="30" rx="15" fill="#fff" fill-opacity=".16"/><text class="w sm" x="370" y="140" text-anchor="middle">Inventory</text><rect x="426" y="120" width="96" height="30" rx="15" fill="#fff" fill-opacity=".16"/><text class="w sm" x="474" y="140" text-anchor="middle">Warehouse</text><rect x="322" y="158" width="96" height="30" rx="15" fill="#fff" fill-opacity=".16"/><text class="w sm" x="370" y="178" text-anchor="middle">Dispatch</text><rect x="426" y="158" width="96" height="30" rx="15" fill="#fff" fill-opacity=".16"/><text class="w sm" x="474" y="178" text-anchor="middle">Production</text><rect x="304" y="232" width="232" height="14" rx="7" fill="#fff" fill-opacity=".35"/><rect class="shrink" x="304" y="232" width="232" height="14" rx="7" fill="#fff"/><text class="w sm" x="304" y="270">Manual reporting, −80%</text></svg></div>
-        <div class="card-body">
-          <p class="meta"><b>KCP Industries</b><span>Jun 2021 – Dec 2021</span></p>
-          <h3>Operational Reporting &amp; MIS</h3>
-          <p class="award">Best Data-Driven Strategy award</p>
-          <p class="desc">SQL-based KPI reporting for inventory, warehouse tracking, dispatch and production replaced manual reporting and supported executive month-end planning.</p>
-          <div class="stats"><div><b>−80%</b><span>manual reporting</span></div></div>
-          <ul class="tags"><li>SQL</li><li>KPI reporting</li><li>Inventory</li><li>Warehouse</li><li>Dispatch</li><li>Production</li></ul>
-          <p class="more"><a href="classic.html#/work/operational-reporting-mis"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="viz g6"><svg viewBox="0 0 560 315" role="img" aria-label="An illustrative 9 by 10 matrix standing for the 90 country-commodity pairs. Not real results."><rect class="gl" x="24" y="20" width="512" height="275" rx="20"/><rect class="tw" style="--i:0" x="50" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:1" x="96" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:2" x="142" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:3" x="188" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:4" x="234" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:5" x="280" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:6" x="326" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:7" x="372" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:8" x="418" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:0" x="464" y="48" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:1" x="50" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:2" x="96" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:3" x="142" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:4" x="188" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:5" x="234" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:6" x="280" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:7" x="326" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:8" x="372" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:0" x="418" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:1" x="464" y="73" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:2" x="50" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:3" x="96" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:4" x="142" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:5" x="188" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:6" x="234" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:7" x="280" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:8" x="326" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:0" x="372" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:1" x="418" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:2" x="464" y="98" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:3" x="50" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:4" x="96" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:5" x="142" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:6" x="188" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:7" x="234" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:8" x="280" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:0" x="326" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:1" x="372" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:2" x="418" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:3" x="464" y="123" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:4" x="50" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:5" x="96" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:6" x="142" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:7" x="188" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:8" x="234" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:0" x="280" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:1" x="326" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:2" x="372" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:3" x="418" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:4" x="464" y="148" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:5" x="50" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:6" x="96" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:7" x="142" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:8" x="188" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:0" x="234" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:1" x="280" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:2" x="326" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:3" x="372" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:4" x="418" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:5" x="464" y="173" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:6" x="50" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:7" x="96" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:8" x="142" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:0" x="188" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:1" x="234" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:2" x="280" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:3" x="326" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:4" x="372" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:5" x="418" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:6" x="464" y="198" width="40" height="20" rx="5" fill="#000" fill-opacity="0.42"/><rect class="tw" style="--i:7" x="50" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:8" x="96" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:0" x="142" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:1" x="188" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:2" x="234" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:3" x="280" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:4" x="326" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:5" x="372" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:6" x="418" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:7" x="464" y="223" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:8" x="50" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:0" x="96" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.28"/><rect class="tw" style="--i:1" x="142" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:2" x="188" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:3" x="234" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.60"/><rect class="tw" style="--i:4" x="280" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.08"/><rect class="tw" style="--i:5" x="326" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:6" x="372" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><rect class="tw" style="--i:7" x="418" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.16"/><rect class="tw" style="--i:8" x="464" y="248" width="40" height="20" rx="5" fill="#000" fill-opacity="0.82"/><text class="sm" x="50" y="284">Illustrative matrix, 9 × 10 = 90 pairs. Not real results.</text></svg></div>
-        <div class="card-body">
-          <p class="meta"><b>Independent research</b><span>2026</span></p>
-          <h3>Agricultural Supply-Chain Disruption</h3>
-          <p class="desc">Sole-authored research building a vulnerability index across 90 country-commodity pairs, with data and code published openly on Zenodo.</p>
-          <div class="stats"><div><b>90</b><span>country-commodity pairs</span></div><div><b>1</b><span>sole author, open data and code</span></div></div>
-          <p class="aside"><b>Publication at Recordent: Indian SME Receivables.</b> Lead author. I wrote the book and managed the editing team, and it was published to market.</p>
-          <ul class="tags"><li>Research design</li><li>Vulnerability index</li><li>Data analysis</li><li>Zenodo</li></ul>
-          <p class="more"><a href="classic.html#/work/agricultural-supply-chain-research"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://doi.org/10.5281/zenodo.22867344" rel="noopener"><span>Zenodo record</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="viz g7"><svg viewBox="0 0 560 315" role="img" aria-label="Illustrative traffic curve: flights fell 90 percent in April 2020 and only matched the 2019 level again in April 2025."><path d="M40 86 H520" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 7"/><text class="w sm" x="40" y="62" opacity=".8">2019 level</text><path class="draw" pathLength="1" d="M40 130 C90 122 130 108 180 98 S236 88 250 86 L262 250 C290 214 300 176 330 160 S380 132 410 116 470 92 520 84" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262" cy="250" r="8" fill="#000" stroke="#fff" stroke-width="3"/><text class="w" x="278" y="262">−90%, April 2020</text><circle class="ping" cx="520" cy="84" r="8" fill="#ffc21a" stroke="#fff" stroke-width="3"/><text class="w sm" x="504" y="62" text-anchor="end">Back to 2019, April 2025</text><text class="w sm" x="40" y="292" opacity=".8">2014</text><text class="w sm" x="520" y="292" text-anchor="end" opacity=".8">2026</text><text class="w sm" x="280" y="292" text-anchor="middle" opacity=".8">Illustrative shape</text></svg></div>
-        <div class="card-body">
-          <p class="meta"><b>Personal project</b><span>Oct 2026</span></p>
-          <h3>Europe in Motion</h3>
-          <p class="desc">A 20-slide data story on how traffic recovery, delays, flight efficiency and emissions interact across the EUROCONTROL network, from 2014 to September 2026.</p>
-          <div class="stats"><div><b>17.63M</b><span>flights, 2025</span></div><div><b>+4.4%</b><span>flight CO₂ vs 2019, with flat traffic</span></div><div><b>36%</b><span>of en-route delay in French airspace</span></div></div>
-          <ul class="tags"><li>EUROCONTROL PRU open data</li><li>Time-series analysis</li><li>Maps &amp; chart design</li><li>Data storytelling</li></ul>
-          <p class="more"><a href="classic.html#/work/europe-in-motion"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="viz g8"><svg viewBox="0 0 560 315" role="img" aria-label="Fare comparisons: economy fares booked 1 to 3 days out are 2.3 times those booked 15 to 21 days out; Friday to Sunday fares are 11 percent above Tuesday to Thursday; business is 6 to 7 times economy."><rect class="gl" x="24" y="14" width="512" height="287" rx="20"/><text class="sm" x="46" y="44">Booked 15–21 days out</text><rect class="hbar" style="--i:0" x="46" y="51" width="100" height="12" rx="6" fill="#000"/><text class="sm" x="46" y="84">Booked 1–3 days out</text><rect class="hbar" style="--i:1" x="46" y="91" width="230" height="12" rx="6" fill="#ff5a1f"/><text class="big" x="286" y="104">2.3×</text><text class="sm" x="46" y="134">Tue–Thu</text><rect class="hbar" style="--i:2" x="46" y="141" width="200" height="12" rx="6" fill="#000"/><text class="sm" x="46" y="174">Fri–Sun</text><rect class="hbar" style="--i:3" x="46" y="181" width="222" height="12" rx="6" fill="#ff5a1f"/><text class="big" x="278" y="194">+11%</text><text class="sm" x="46" y="224">Economy</text><rect class="hbar" style="--i:4" x="46" y="231" width="58" height="12" rx="6" fill="#000"/><text class="sm" x="46" y="264">Business</text><rect class="hbar" style="--i:5" x="46" y="271" width="380" height="12" rx="6" fill="#ff5a1f"/><text class="big" x="436" y="284">6–7×</text></svg></div>
-        <div class="card-body">
-          <p class="meta"><b>Personal project</b><span>Nov 2026</span></p>
-          <h3>Why Indian Flight Fares Vary</h3>
-          <p class="desc">Two Tableau dashboards on 300,259 domestic flight fares listed on EaseMyTrip: how booking window, departure day, time of day, journey length and airline move the price you pay.</p>
-          <div class="stats"><div><b>2.3×</b><span>economy fare booked 1–3 days out vs 15–21 days</span></div><div><b>+11%</b><span>Fri–Sun fares vs Tue–Thu</span></div><div><b>6–7×</b><span>business vs economy</span></div></div>
-          <ul class="tags"><li>Tableau Public</li><li>Python (pandas)</li><li>Data cleaning</li><li>Data storytelling</li></ul>
-          <p class="more"><a href="classic.html#/work/india-flight-fares"><span>Read the case study</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        </div>
-      </article>
-    </div>
+  <div>
+    <p>My work spans analytics, business operations, and practical AI implementation. I enjoy understanding how a business works, identifying friction, and building systems that make decisions and execution more effective.</p>
+    <p>Today I work directly with the founder, coordinating Sales, Operations, Finance, HR and Customer teams. I use Claude and ChatGPT daily to build and improve workflows, including an internal portal and a website built with Claude.</p>
+    <p>Before that: business intelligence and operational analytics at KCP, Shadowfax and Saint Louis University, where I completed my MS in Analytics.</p>
   </div>
-</section>
+</div></section>
 
-<!-- ================= ABOUT ================= -->
-<section class="section" id="about" style="padding-top:0">
-  <div class="wrap about">
-    <div class="rv">
-      <span class="kicker">About</span>
-      <h2 class="display" style="margin-top:16px">I work where data meets execution.</h2>
-      <div class="now">
-        <small><i class="pulse" aria-hidden="true"></i>Currently</small>
-        <b>General Manager, Founder's Office</b>
-        <span>Recordent, B2B credit intelligence</span>
-      </div>
-    </div>
-    <div class="about-text rv">
-      <p>My work spans analytics, business operations, and practical AI implementation. I enjoy understanding how a business works, identifying friction, and building systems that make decisions and execution more effective.</p>
-      <p>Today I work directly with the founder, coordinating Sales, Operations, Finance, HR and Customer teams. I use Claude and ChatGPT daily to build and improve workflows, including an internal portal and a website built with Claude.</p>
-      <p>Before that: business intelligence and operational analytics at KCP, Shadowfax and Saint Louis University, where I completed my MS in Analytics.</p>
-      <ul class="tags" style="margin-top:24px"><li>MS Analytics, Saint Louis University</li><li>BI &amp; operational analytics</li><li>AI-assisted workflows</li><li>Cross-functional leadership</li></ul>
-    </div>
-  </div>
-</section>
+<section class="sec" id="capabilities"><div class="wrap">
+  <div class="sec-head"><h2>How I create value.</h2><p>Each capability is shown against the problem it solves, not as a skill bar.</p></div>
+  <div class="caps"><div><p class="cap-k">AI and automation</p><h3>Automate repetitive reporting.</h3><p>Claude, ChatGPT, Python, Zapier, AI-assisted workflows, no-code and low-code.</p></div><div><p class="cap-k">Business operations</p><h3>Identify bottlenecks and coordinate teams.</h3><p>Process improvement, root-cause analysis, SOPs, OKRs, action tracking, vendor management, cross-functional coordination, investor decks, founder pitches.</p></div><div><p class="cap-k">Business intelligence</p><h3>Turn fragmented data into dashboards.</h3><p>Power BI, SQL, Excel, Tableau, Zoho Analytics, data modelling, KPI dashboards, forecasting.</p></div><div><p class="cap-k">Product and business analytics</p><h3>Translate analysis into recommendations.</h3><p>Funnel analysis, cohort analysis, segmentation, A/B testing, retention analysis, demand forecasting, financial modelling.</p></div></div>
+</div></section>
 
-<!-- ================= CAPABILITIES ================= -->
-<section class="section band" id="capabilities">
-  <i class="orb o1" aria-hidden="true"></i><i class="orb o2" aria-hidden="true"></i>
-  <div class="wrap">
-    <div class="head split rv">
-      <div>
-        <span class="kicker">Capabilities</span>
-        <h2 class="display" style="margin-top:16px">How I create value.</h2>
-      </div>
-      <p class="lede">Each capability is shown against the problem it solves, not as a skill bar.</p>
-    </div>
-    <div class="caplist rv">
-      <details class="caprow" name="cap" open>
-        <summary><small>AI &amp; automation</small><h3>Automate repetitive reporting.</h3><i aria-hidden="true"></i></summary>
-        <ul class="tags"><li>Claude</li><li>ChatGPT</li><li>Python</li><li>Zapier</li><li>AI-assisted workflows</li><li>No-code / low-code</li></ul>
-      </details>
-      <details class="caprow" name="cap">
-        <summary><small>Business operations</small><h3>Identify bottlenecks and coordinate teams.</h3><i aria-hidden="true"></i></summary>
-        <ul class="tags"><li>Process improvement</li><li>Root-cause analysis</li><li>SOPs</li><li>OKRs</li><li>Action tracking</li><li>Vendor management</li><li>Cross-functional coordination</li><li>Investor decks</li><li>Founder pitches</li></ul>
-      </details>
-      <details class="caprow" name="cap">
-        <summary><small>Business intelligence</small><h3>Turn fragmented data into dashboards.</h3><i aria-hidden="true"></i></summary>
-        <ul class="tags"><li>Power BI</li><li>SQL</li><li>Excel</li><li>Tableau</li><li>Zoho Analytics</li><li>Data modelling</li><li>KPI dashboards</li><li>Forecasting</li></ul>
-      </details>
-      <details class="caprow" name="cap">
-        <summary><small>Product &amp; business analytics</small><h3>Translate analysis into recommendations.</h3><i aria-hidden="true"></i></summary>
-        <ul class="tags"><li>Funnel analysis</li><li>Cohort analysis</li><li>Segmentation</li><li>A/B testing</li><li>Retention analysis</li><li>Demand forecasting</li><li>Financial modelling</li></ul>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= EXPERIENCE ================= -->
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker">Experience</span>
-      <h2 class="display">Five environments, one thread.</h2>
-    </div>
-    <ol class="xp">
-      <li class="rv"><time>Feb 2026 – present</time><div><h3>Recordent</h3><p class="role">General Manager, Founder's Office</p></div>
-        <ul><li>Connected Zoho Books and internal portals to Power BI with Python and Zapier; reporting time down ≈20%.</li><li>Lead a team of 5 and set OKRs for all 38 employees; cut vendor spend by ≈13%.</li></ul></li>
-      <li class="rv"><time>Feb 2025 – Sep 2025</time><div><h3>DataPent Inc.</h3><p class="role">Data Analyst Intern</p></div>
-        <ul><li>Analysed operational data and worked with business and IT teams on reporting and decision support.</li></ul></li>
-      <li class="rv"><time>Mar 2023 – Sep 2024</time><div><h3>Saint Louis University</h3><p class="role">Product Analyst</p></div>
-        <ul><li>Improved fulfilment efficiency by 22% through A/B experiments on resource-allocation algorithms.</li><li>Built forecasting and capacity simulation models: +18% utilisation, −15% variable costs.</li></ul></li>
-      <li class="rv"><time>Jun 2022 – Jan 2023</time><div><h3>Shadowfax Technologies</h3><p class="role">Senior Lead Analyst, Product Analytics</p></div>
-        <ul><li>Managed 45+ vendors and improved partner retention by 12%.</li><li>Root-caused fulfilment failures and SLA breaches with SQL and Tableau.</li></ul></li>
-      <li class="rv"><time>Jun 2021 – Dec 2021</time><div><h3>KCP Industries</h3><p class="role">Operations Analyst, MIS &amp; Reporting</p></div>
-        <ul><li>Cut manual reporting by 80% with SQL KPI reporting.</li><li>Received a Best Data-Driven Strategy award.</li></ul></li>
-    </ol>
-    <div class="edu rv">
-      <div><small>Education, Dec 2024</small><h3>MS, Analytics</h3><p>Saint Louis University. GPA 3.50 / 4.00</p></div>
-      <div><small>Education, 2019 – 2022</small><h3>BBA, Aviation Operations</h3><p>University of Petroleum and Energy Studies</p></div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="experience"><div class="wrap">
+  <div class="sec-head"><h2>Five environments, one thread.</h2></div>
+  <ol class="xp"><li><time>Feb 2026 – present</time><div><h3>Recordent</h3><p>General Manager, Founder's Office</p></div><ul><li>Connected Zoho Books and internal portals to Power BI with Python and Zapier; reporting time down ≈20%.</li><li>Lead a team of 5 and set OKRs for all 38 employees; cut vendor spend by ≈13%.</li></ul></li><li><time>Feb 2025 – Sep 2025</time><div><h3>DataPent Inc.</h3><p>Data Analyst Intern</p></div><ul><li>Analysed operational data and worked with business and IT teams on reporting and decision support.</li></ul></li><li><time>Mar 2023 – Sep 2024</time><div><h3>Saint Louis University</h3><p>Product Analyst</p></div><ul><li>Improved fulfilment efficiency by 22% through A/B experiments on resource-allocation algorithms.</li><li>Built forecasting and capacity simulation models: +18% utilisation, −15% variable costs.</li></ul></li><li><time>Jun 2022 – Jan 2023</time><div><h3>Shadowfax Technologies</h3><p>Senior Lead Analyst, Product Analytics</p></div><ul><li>Managed 45+ vendors and improved partner retention by 12%.</li><li>Root-caused fulfilment failures and SLA breaches with SQL and Tableau.</li></ul></li><li><time>Jun 2021 – Dec 2021</time><div><h3>KCP Industries</h3><p>Operations Analyst, MIS &amp; Reporting</p></div><ul><li>Cut manual reporting by 80% with SQL KPI reporting.</li><li>Received a Best Data-Driven Strategy award.</li></ul></li></ol>
+  <p class="edu"><span><b>MS, Analytics</b>, Saint Louis University, Dec 2024. GPA 3.50 / 4.00</span><span><b>BBA, Aviation Operations</b>, University of Petroleum and Energy Studies, 2019 – 2022</span></p>
+</div></section>
 </main>
 
-<!-- ================= CONTACT ================= -->
 <footer>
-  <section class="contact" id="contact">
-    <div class="contact-glow" aria-hidden="true"></div>
-    <canvas class="sun-canvas" data-sun="bottom" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <span class="kicker rv">Contact</span>
-      <h2 class="display rv" style="margin-top:16px">Have a problem worth solving?</h2>
-      <p class="lede rv">I'm interested in conversations around analytics, intelligent automation, business operations, and building better systems.</p>
-      <a class="mail rv" href="mailto:maheshjobspace@gmail.com">maheshjobspace@gmail.com</a>
-      <div class="hero-cta rv">
-        <a class="btn btn-solid" href="https://www.linkedin.com/in/maheshchandra7" rel="noopener">LinkedIn</a>
-        <a class="btn btn-line" href="Mahesh-Chandra-Kotapati-Resume.pdf">Résumé (PDF)</a>
-      </div>
-    </div>
-  </section>
-  <div class="foot"><div class="wrap"><span>© 2026 Mahesh Chandra Kotapati</span><a href="#top">Back to top</a></div></div>
+<section class="sec contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Have a problem worth solving?</h2>
+    <p class="lede">I'm interested in conversations around analytics, intelligent automation, business operations, and building better systems.</p>
+    <a class="mail" href="mailto:maheshjobspace@gmail.com">maheshjobspace@gmail.com</a>
+    <div class="cta"><a class="btn solid" href="https://www.linkedin.com/in/maheshchandra7" rel="noopener">LinkedIn</a><a class="btn" href="Mahesh-Chandra-Kotapati-Resume.pdf">Résumé (PDF)</a></div>
+  </div>
+  <div class="sunset"><svg class="sun " viewBox="0 0 400 200" aria-hidden="true"><g class="sun-in"><g class="rays" filter="url(#rough)"><path class="ray" pathLength="1" style="--i:0" d="M104.9 186.6 L83.1 183.6"/><path class="ray" pathLength="1" style="--i:1" d="M112.6 160.3 L78.0 144.6"/><path class="ray" pathLength="1" style="--i:2" d="M127.3 137.3 L86.5 102.0"/><path class="ray" pathLength="1" style="--i:3" d="M148.0 119.3 L136.1 100.8"/><path class="ray" pathLength="1" style="--i:4" d="M172.9 107.9 L162.2 71.5"/><path class="ray" pathLength="1" style="--i:5" d="M200.0 104.0 L200.0 50.0"/><path class="ray" pathLength="1" style="--i:6" d="M227.1 107.9 L233.3 86.8"/><path class="ray" pathLength="1" style="--i:7" d="M252.0 119.3 L272.6 87.4"/><path class="ray" pathLength="1" style="--i:8" d="M272.7 137.3 L313.5 102.0"/><path class="ray" pathLength="1" style="--i:9" d="M287.4 160.3 L307.5 151.3"/><path class="ray" pathLength="1" style="--i:10" d="M295.1 186.6 L332.7 181.4"/></g><circle cx="200" cy="200" r="80" fill="url(#sunfill)" stroke="#111" stroke-width="2.5" filter="url(#rough)"/></g></svg></div>
+</div></section>
+<div class="foot"><div class="wrap"><span>© 2026 Mahesh Chandra Kotapati</span><a href="#top">Back to top</a></div></div>
 </footer>
 
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav=document.querySelector('.nav'),btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+  function onScroll(){nav.classList.toggle('stuck',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setMenu(o){menu.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)}
+  btn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 
-  /* menu */
-  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
-  function setMenu(open){ menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
-  btn.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
-  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') setMenu(false); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
-
-  /* reveal */
-  var rv = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
-    rv.forEach(function(el){ io.observe(el); });
-  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
-
-  /* cycle the dashboard steps */
-  var steps = document.querySelectorAll('.win-side li'), si = 0;
-  if (steps.length && !reduce) setInterval(function(){ steps[si].classList.remove('on'); si = (si + 1) % steps.length; steps[si].classList.add('on'); }, 2400);
-
-  /* halftone sun */
-  var STOPS = [[255,206,48],[255,150,26],[255,96,32],[255,70,44]];
-  function mix(k){ k = Math.max(0, Math.min(1, k)) * (STOPS.length - 1); var i = Math.min(STOPS.length - 2, k | 0), f = k - i, a = STOPS[i], b = STOPS[i+1];
-    return [a[0]+(b[0]-a[0])*f | 0, a[1]+(b[1]-a[1])*f | 0, a[2]+(b[2]-a[2])*f | 0]; }
-  var LUT = []; for (var q = 0; q <= 24; q++){ var c = mix(q/24); LUT.push('rgb('+c[0]+','+c[1]+','+c[2]+')'); }
-
-  function Sun(cv){
-    var ctx = cv.getContext('2d'), bottom = cv.dataset.sun === 'bottom';
-    var w = 0, h = 0, R = 0, g = 12, cyEnd = 0, start = 0, visible = false, raf = 0, px = -999, py = -999;
-    function size(){
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-      R = Math.max(120, Math.min(w * 0.2, 280));
-      g = w < 700 ? 9 : 12;
-      cyEnd = bottom ? h - R * 0.12 : R * 0.12;
-    }
-    function draw(now){
-      if (!start) start = now;
-      var t = (now - start) / 1000, p = reduce ? 1 : Math.min(1, t / 2.4), e = 1 - Math.pow(1 - p, 4);
-      var from = bottom ? h + R * 1.2 : -R * 1.2, cy = from + (cyEnd - from) * e, cx = w / 2;
-      var reach = R * 3.3, ox = (w / 2) % g;
-      ctx.clearRect(0,0,w,h);
-      for (var y = g/2; y < h; y += g){
-        var dy = y - cy; if (Math.abs(dy) > reach) continue;
-        for (var x = ox - g; x < w + g; x += g){
-          var dx = x - cx; if (Math.abs(dx) > reach) continue;
-          var d = Math.sqrt(dx*dx + dy*dy), r, col, al = 1;
-          if (d < R){
-            var k = d / R;
-            r = g * 0.48 * (1 - 0.3 * k * k) * (0.92 + 0.08 * Math.sin(t * 1.6 + x * 0.05 + y * 0.07));
-            col = LUT[(k * k * 18) | 0];
-          } else {
-            var ee = (d - R) / R; if (ee > 2.3) continue;
-            var wave = 0.5 + 0.5 * Math.sin(ee * 12 - t * 1.9);
-            var amp = Math.exp(-ee * 1.55) * (0.34 + 0.66 * wave * wave);
-            if (amp <= 0.04) continue;
-            r = g * 0.42 * Math.min(1, amp * 1.15); al = Math.min(1, amp * 1.7) * e;
-            col = LUT[18 + Math.min(6, (ee * 4) | 0)];
-          }
-          var pd = Math.abs(x - px) + Math.abs(y - py);
-          if (pd < 150){ var pk = 1 - pd / 150; r *= 1 + 0.9 * pk; al = Math.min(1, al + pk * 0.5); }
-          if (r < 0.4) continue;
-          ctx.globalAlpha = al; ctx.fillStyle = col;
-          ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
-        }
-      }
-      ctx.globalAlpha = 1;
-      if (visible && !reduce) raf = requestAnimationFrame(draw);
-    }
-    size();
-    window.addEventListener('resize', function(){ size(); if (reduce || !visible) requestAnimationFrame(draw); });
-    cv.parentElement.addEventListener('pointermove', function(ev){ var b = cv.getBoundingClientRect(); px = ev.clientX - b.left; py = ev.clientY - b.top; });
-    cv.parentElement.addEventListener('pointerleave', function(){ px = py = -999; });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(draw); }).observe(cv);
-    } else { visible = true; raf = requestAnimationFrame(draw); }
+  var tabs=[].slice.call(document.querySelectorAll('.plist [role=tab]')),panels=document.querySelectorAll('.panel');
+  function pick(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[k].classList.toggle('on',on)});
+    if(focus)tabs[i].focus();
   }
-  document.querySelectorAll('canvas[data-sun]').forEach(Sun);
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(i)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowDown'||e.key==='ArrowRight'?i+1:e.key==='ArrowUp'||e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(n===null)return;e.preventDefault();pick((n+tabs.length)%tabs.length,true);
+    });
+  });
 })();
 </script>
 </body>
